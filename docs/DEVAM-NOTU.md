@@ -1,6 +1,6 @@
 # BOOMPUFF — Devam notu (yeni sohbet için)
 
-**Durum (23.11.2026):** sürüm **11.8.0**. Ayrıntılar CHANGELOG-v11'de (11.3–11.8).
+**Durum (30.11.2026):** sürüm **11.10.0**. Ayrıntılar CHANGELOG-v11'de (11.3–11.10). 11.10: ikmal sandığı, kafa atma, harita olayları, günün haritası ×2, en iyi atış videosu. Uygulama kimliği (`com.boompuff.game`) kesinleşmedi — ilk Play yüklemesinden önce kullanıcıya tekrar sorulacak. Yükleme anahtarı (upload.jks) henüz oluşturulmadı; kullanıcı kendisi oluşturacak. 11.9: takılı yön hatası, sıvı uyarısı, mini kompas, kolay ◀ ▶ ZIPLA kontrolü, şimşek/portal kamerası, tek sonuç ekranı (MVP tacı), tünel zıplaması. Android imza ayarı `android/keystore.properties` üzerinden (build.gradle).
 - Yayın akışı: `boompuff-v10` → `C:\Users\erdem.onat\Desktop\BoomPuff` deposuna kopyala → commit → kullanıcı GitHub Desktop'tan push eder → Render kurar. Her sürümde `server/package.json` sürümü artırılıyor, böylece Render kurulumu kesin tetikleniyor.
 - Gemini ham görselleri `www/assets/*/_kaynak/` içinde, yalnızca yerelde.
 - 11.4.0: resimli ana menü (Gemini arka planları, karakter taş kaidede, sağda geniş butonlar, taş yuvarlak butonlar).

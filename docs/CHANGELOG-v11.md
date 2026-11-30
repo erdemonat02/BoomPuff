@@ -1,5 +1,25 @@
 # BOOMPUFF 11.0.0 — Yeni ana menü, karakter ilerlemesi, mağaza, sohbet, 200 HP, skorbord
 
+## 11.10.0 — İkmal sandığı, kafa atma, harita olayları, günün haritası, en iyi atış videosu
+- **İkmal sandığı (`dropTurn`):** 4. turdan itibaren 3–5 turda bir gökten paraşütle (90 px/sn, hafif salınarak) mavi bir ikmal sandığı iniyor; ilk dokunan alıyor. İçinden: +40 can (canı eksikse) / güçlü bir silaha +1 hak (Ağır Füze, Çoklu Roket, Hava Saldırısı, Şimşek, Yapışkan) / ULTİ dolar. Oda sahibi hesaplıyor; istemciler konumu anlık görüntüden canlı alıyor (`ch` dizisine paraşüt/ikmal bayrakları eklendi). Her maçın sandık/küre zamanlaması artık kendi tohumundan başlıyor.
+- **Kafa atma (`headbutt`):** rakip ~42 px yanındayken alt ortada zıplayan **🐏 KAFA AT** düğmesi (klavye: F). Turu harcıyor (atış sayılıyor): 15 hasar (Kaplan/Mega çarpanlarıyla) + güçlü itme. Online'da `hb` komutu, oda sahibi uyguluyor. Skorbordda "Kafa Atma" olarak sayılıyor.
+- **Harita olayları (`mapEvent`):** volkan dışındaki haritalarda 7–9 turda bir, iki tur arasında haritaya özel olay. Orman: hindistan cevizi yağmuru. Neon Şehir: asit yağmuru (çatılar korur). Buzul: sarkıtlar düşüyor. Kayıp Çöl: kaya çığı (yuvarlanan, seken kayalar). Lanetli Liman: dev dalga (kıyıdakileri savurur). Volkandaki patlama aynen kalıyor. Duyurular istemcilere `mev` olayıyla gidiyor.
+- **Günün haritası:** her gün (cihaz tarihine göre) sıradaki harita; harita kartlarında ve önizlemede 🌟 ×2 etiketi. O haritada kazanılan maçın XP ve altını ×2.
+- **En iyi atış tekrarı ve video:** maçta en çok hasar veren turun kaydı (atış öncesi ve sonrası arazi kopyasıyla) saklanıyor. Sonuç ekranında **🎬 EN İYİ ATIŞ** ağır çekimde oynatıyor (en fazla 7 sn). **📤 VİDEO KAYDET** tekrarı oynatırken oyun tuvalini kaydediyor (MediaRecorder, BOOMPUFF filigranı, ses yok). Sonra düğme **📤 VİDEOYU PAYLAŞ** oluyor: paylaşım destekleniyorsa paylaşım penceresi açılıyor, yoksa dosya indiriliyor.
+- `APP_VER` 11.10.0, service worker önbelleği `boompuff-v11.10.0`, `server/package.json` 11.10.0, Android versionCode 13.
+
+## 11.9.0 — Arkadaş testi düzeltmeleri, kolay kontrol, yeni sonuç ekranı
+- **Takılı kalan yön (hata):** atıştan sonraki 2 sn'lik KAÇ süresinde yürürken tur biterse, yürüme yönü yalnızca sıradaki karakter için sıfırlanıyordu. Eski karakter bir sonraki turuna kadar yürüyüp uçurumdan/suya düşüyordu. Artık sırası olmayan her karakterin yönü her karede sıfırlanıyor (online'da oda sahibinde de).
+- **Sıvı uyarısı:** Ani Ölüm'de sıvı her yükseldiğinde üstte yanıp sönen şerit: SU / LAV / ASİT / KUM SEVİYESİ YÜKSELİYOR !! (`UI.liqWarn`, harita sıvı türüne göre renkli). İstemcilerde de görünüyor.
+- **Mini kompas:** büyük Atış Kompası paneli kaldırıldı. Yerine yalnızca geri çekerken görünen küçük hap (silah ikonu · güç % · açı · rüzgâr +/−). Güç halkası ve açı yayı karakterin yanında kalıyor.
+- **Portal kamerası:** sıradaki karakter portaldan geçince kamera elle kaydırılmış olsa bile onu takip ediyor (istemcide `pt` olayıyla). Yürümeye başlamak da kamerayı karaktere döndürüyor.
+- **Kolay kontrol (mobil):** dairesel joystick yerine iki büyük ◀ ▶ butonu ve üstte büyük ZIPLA. Basılı tut = tam hızla yürü (ölü bölge ve kademeli hız yok), parmağı öbür butona kaydır = yön değiştir, yukarı kaydır = zıpla. Yön değişiminde kısa titreşim. Sağ/sol tercihi aynı.
+- **Şimşek:** mermisi olmadığı için kamera hemen atış yapana dönüyordu. Artık kamera vuruş noktasında 1,8 sn kalıyor ve tur bu süre dolmadan bitmiyor (`Game.camHold`).
+- **Ulti menüsü:** butonlar sağdayken menünün üstüne binmiyor (menü üstte, açıkken butonlar soluk ve dokunulmaz). İpucu satırı butonlar sağdayken sola geçiyor.
+- **Tek sonuç ekranı:** tüm karakterler yan yana. Kazanan(lar) ortada zıplayarak seviniyor, kaybedenler iki yanda üzgün (gözyaşıyla). Tekli maçta kazanan ve MVP = son hayatta kalan; başında MVP yazılı kral tacı var. Takım Savaşı'nda kazanan takımın tamamı seviniyor, taç takımın en iyisinde. Skorbord da aynı MVP kuralını kullanıyor.
+- **Tünel/sığınak zıplaması:** yön tuşu basılı değilken dik zıplama (yatay hız 150 → 45), havada yön kontrolü, duvara doğru basılıyken 18 px'e kadar çıkıntıya tutunma, duvara çarpınca geri sekme yerine duvarda kayma. Patlamayla savrulurken bunlar devre dışı.
+- `APP_VER` 11.9.0, service worker önbelleği `boompuff-v11.9.0`, `server/package.json` 11.9.0, Android versionCode 12.
+
 ## 11.8.0 — Sıra odağı ve menzil
 - **Sıra odağı (`Game.turnFocus`):** her yeni turda kamera sırası gelen oyuncuya yakınlaşıyor (oyuncunun yakınlaştırma ayarının 1,8 katı, en az 1,7, en fazla 2,6). Yaklaşık 1,35 sn bekliyor, sonra 0,85 sn'de oyuncunun normal görünümüne geri açılıyor.
   - Nişan almaya başlanır, kamera elle kaydırılır ya da atış yapılırsa odak hemen bitiyor.

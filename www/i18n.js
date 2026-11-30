@@ -20,6 +20,14 @@ const EN={
 'Maç<br>süresi':'Match<br>length','Maç süresi':'Match length','Zorluk':'Difficulty','Kolay':'Easy','Normal':'Normal','Zor':'Hard','Orta':'Medium','Tam':'Full','Kısa':'Short',
 'Karakter Seçimi':'Character','Harita Seçimi':'Map','Yardımcı nişan':'Aim assist','SAVAŞA BAŞLA':'START BATTLE','NASIL OYNANIR?':'HOW TO PLAY?','Önceki karakter':'Previous character','Sonraki karakter':'Next character','Önceki harita':'Previous map','Sonraki harita':'Next map',
 '# sn':'# s','Rastgele':'Random','Dil':'Language',
+// v11.9: sıvı uyarısı, maç sonu
+'SU SEVİYESİ YÜKSELİYOR !!':'WATER IS RISING !!','LAV SEVİYESİ YÜKSELİYOR !!':'LAVA IS RISING !!','ASİT SEVİYESİ YÜKSELİYOR !!':'ACID IS RISING !!','KUM SEVİYESİ YÜKSELİYOR !!':'QUICKSAND IS RISING !!',
+// v11.10: ikmal, kafa atma, harita olayları, günün haritası, en iyi atış
+'İKMAL SANDIĞI!':'SUPPLY DROP!','Paraşütle iniyor — ilk kapan alır':'Parachuting down — first to grab it wins','KAFA AT':'HEADBUTT','KAFA!':'BONK!','Kafa Atma':'Headbutt',
+'HİNDİSTAN CEVİZİ YAĞMURU!':'COCONUT RAIN!','Palmiyeler sallanıyor…':'The palms are shaking…','ASİT YAĞMURU!':'ACID RAIN!','Çatılar seni korur':'Roofs keep you safe',
+'SARKITLAR DÜŞÜYOR!':'ICICLES FALLING!','Buzul çatlıyor…':'The glacier is cracking…','KAYA ÇIĞI!':'ROCKSLIDE!','Piramitten kayalar yuvarlanıyor':'Boulders roll off the pyramid','DEV DALGA!':'GIANT WAVE!','Kıyıdakiler savruluyor':'Everyone on the shore gets swept',
+'🌟 Günün Haritası':'🌟 Map of the Day','Galibiyet ödülü ×2 (XP ve altın)':'Win reward ×2 (XP and gold)','🎬 EN İYİ ATIŞ':'🎬 BEST SHOT','📤 VİDEO KAYDET':'📤 RECORD VIDEO','📤 VİDEOYU PAYLAŞ':'📤 SHARE VIDEO','EN İYİ ATIŞ':'BEST SHOT',
+'ZAFER!':'VICTORY!','MAĞLUBİYET':'DEFEAT','BERABERE':'DRAW','KAZANAN':'WINNER','KAZANAN TAKIM':'WINNING TEAM','Son hayatta kalan':'Last one standing',
 // karakterler
 'Tavşan':'Rabbit','Maymun':'Monkey','Ayı':'Bear','Arı':'Bee','Kaplan':'Tiger','Tilki':'Fox',
 'Süper zıplama':'Super jump','Tırmanıcı':'Climber','Çevik tırmanış':'Agile climber','+# can':'+# HP','+# can (#)':'+# HP (#)','Süzülür':'Glides','Süzülür, düşme hasarı almaz':'Glides, takes no fall damage','+%# hasar':'+#% damage','+#% hasar':'+#% damage','Hızlı koşu':'Fast runner',
@@ -122,6 +130,9 @@ const EN={
 // eğitim
 'Eğitim · hareket, nişan, rüzgâr, silahlar ve savunma':'Training · movement, aiming, wind, weapons and defense','Yürü:':'Walk:','Zıpla:':'Jump:','Nişan al ve ateş et:':'Aim and fire:','Hedefi vur:':'Hit the target:','Rüzgâr:':'Wind:','Silah değiştir:':'Switch weapons:','Savunma — +50 HP:':'Defense — +50 HP:','Savunma — Enerji Kalkanı:':'Defense — Energy Shield:','ULTİ:':'ULTI:','Tebrikler!':'Well done!',
 'Joystick\'i sağa/sola sürükle (ya da A / D tuşları) ve biraz yürü. Az sürüklersen yavaş, çok sürüklersen hızlı yürürsün.':'Drag the joystick right or left (or use A / D) and walk a little. Drag a little to walk slowly, a lot to walk fast.',
+'◀ ya da ▶ butonuna basılı tut (ya da A / D tuşları) ve biraz yürü. Parmağını öbür butona kaydırırsan yön değişir.':'Hold the ◀ or ▶ button (or A / D) and walk a little. Slide your finger to the other button to turn around.',
+'Turuncu':'Press the orange','butonuna bas (ya da Boşluk) — yürürken parmağını yukarı kaydırmak da zıplatır. Havadayken tekrar basarsan çift zıplama!':'button (or Space) — swiping up while walking also jumps. Press again in mid-air for a double jump!',
+'ZIPLA':'JUMP','Yürüme ve zıplama butonları':'Walk and jump buttons',
 'Joystick\'in ortasındaki':'Use the','(ya da Boşluk) ile zıpla. Havadayken tekrar basarsan çift zıplama!':'button in the middle of the joystick (or Space) to jump. Press again in mid-air for a double jump!',
 'Karakterinden geriye çek, güç topla, bırak. Beyaz noktalar atış yönünü gösterir.':'Pull back from your character, build up power, release. The white dots show the shot direction.','Kuklaya bir isabet kaydet. Patlama yarıçapı içinde kalması yeterli.':'Land a hit on the dummy. Catching it inside the blast radius is enough.',
 'Kırmızı kesikli çizgi rüzgârın mermiyi nereye savuracağını gösterir. Rüzgârda bir':'The red dashed line shows where the wind will carry your shot. Fire a','at.':'into the wind.','Alttaki panelden':'From the bottom panel pick the','nı (2) seç ve at. Rüzgârdan etkilenmez, 3 sn sonra patlar.':'(2) and throw it. It ignores wind and explodes after 3 s.',
