@@ -22,6 +22,14 @@ const EN={
 '# sn':'# s','Rastgele':'Random','Dil':'Language',
 // v11.9: sıvı uyarısı, maç sonu
 'SU SEVİYESİ YÜKSELİYOR !!':'WATER IS RISING !!','LAV SEVİYESİ YÜKSELİYOR !!':'LAVA IS RISING !!','ASİT SEVİYESİ YÜKSELİYOR !!':'ACID IS RISING !!','KUM SEVİYESİ YÜKSELİYOR !!':'QUICKSAND IS RISING !!',
+// v12: giriş ekranı, hesap, lig
+'Hoş geldin!':'Welcome!','Hesabınla lige katıl, sıralamada yerini al.':'Join the league with your account and claim your rank.','Google ile devam et':'Continue with Google','Apple ile devam et':'Continue with Apple','yakında':'soon','veya':'or',
+'Hesap oluştur':'Create account','Kaydolarak':'By signing up you agree to our','Hizmet Şartlarımızı':'Terms of Service','Gizlilik Politikamızı':'Privacy Policy','ve':'and','Çerez Kullanımı Politikamızı':'Cookie Policy','kabul etmiş olursun.':'.',
+'Zaten bir hesabın var mı?':'Already have an account?','Giriş yap':'Log in','Misafir olarak oyna ›':'Play as guest ›','Hesap sistemi henüz açılmadı — şimdilik misafir olarak oynayabilirsin.':'Accounts are not open yet — you can play as a guest for now.',
+'Oyuncu adı':'Player name','E-posta':'Email','Şifre':'Password','(en az 6 karakter)':'(at least 6 characters)','Şifremi unuttum':'Forgot password',
+'LİG':'LEAGUE','GENEL':'OVERALL','HASAR':'DAMAGE','GALİBİYET SERİSİ':'WIN STREAK','Sıralamada görün':'Show me in the rankings','🎁 Aylık ödüller (Genel sıralama)':'🎁 Monthly rewards (Overall ranking)',
+'ÖDÜLÜ AL':'CLAIM REWARD','Lige katılmak için giriş yap':'Log in to join the league','GİRİŞ YAP':'LOG IN','ÇIKIŞ YAP':'LOG OUT','HESABI SİL':'DELETE ACCOUNT','GİRİŞ YAP / HESAP OLUŞTUR':'LOG IN / CREATE ACCOUNT','🔐 Hesap':'🔐 Account',
+'🏗️ Lig yakında açılıyor!':'🏗️ The league opens soon!','Misafir olarak oynuyorsun — lig için giriş yap.':'You are playing as a guest — log in for the league.',
 // v11.10: ikmal, kafa atma, harita olayları, günün haritası, en iyi atış
 'İKMAL SANDIĞI!':'SUPPLY DROP!','Paraşütle iniyor — ilk kapan alır':'Parachuting down — first to grab it wins','KAFA AT':'HEADBUTT','KAFA!':'BONK!','Kafa Atma':'Headbutt',
 'HİNDİSTAN CEVİZİ YAĞMURU!':'COCONUT RAIN!','Palmiyeler sallanıyor…':'The palms are shaking…','ASİT YAĞMURU!':'ACID RAIN!','Çatılar seni korur':'Roofs keep you safe',

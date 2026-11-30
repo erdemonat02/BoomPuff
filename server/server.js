@@ -6,7 +6,8 @@
 //   yalnızca oda sahibinden kabul eder ve kazananın odada olduğunu kontrol eder.
 // • Kopma: oturum jetonu ile 60 sn içinde aynı koltuğa yeniden bağlanma; oda sahibi koparsa 45 sn beklenir, dönmezse oda kapanır.
 // • Aynı süreç oyunun statik dosyalarını da sunar (STATIC_DIR) → tek bir web servisi olarak yayınlanabilir.
-// Gizli anahtar/API anahtarı GEREKMEZ. Ortam değişkenleri: PORT, STATIC_DIR, ALLOWED_ORIGINS (virgülle; boşsa hepsi)
+// Ortam değişkenleri: PORT, STATIC_DIR, ALLOWED_ORIGINS (virgülle; boşsa hepsi). v12 lig/hesaplar için: FIREBASE_SA_JSON (bkz. league.js);
+// yoksa oyun eskisi gibi çalışır, yalnızca lig kapalı olur.
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { WebSocketServer } = require('ws');
@@ -17,6 +18,7 @@ const VERSION = 1, MAX_MSG = 96 * 1024, RECONNECT_MS = 60000, HOST_WAIT_MS = 450
 // v11: sohbet filtresi (istemciyle aynı dosya), ürün kataloğu ve Google Play doğrulaması
 const CHATF = require(path.join(__dirname, '..', 'www', 'chat-filter.js'));
 const CATALOG = require('./catalog'), IAP = require('./iap');
+const LEAGUE = require('./league'); // v12: hesaplar + aylık lig (Firebase; yapılandırılmamışsa kapalı)
 const EMOJI = ['😀', '😂', '😎', '😡', '😭', '👍', '👏', '🔥', '💥', '❤️', '🎉', '🤔', '😱', '🙏', '💪', '🐵'];
 const QUICK = ['hi', 'gg', 'nice', 'oops', 'wait', 'go', 'thanks', 'sorry']; // hazır mesaj kimlikleri (metin istemcide, dil başına)
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.md': 'text/plain; charset=utf-8' };
@@ -27,7 +29,7 @@ const server = http.createServer((req, res) => {
   if (u.pathname === '/health') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify({ ok: true, rooms: rooms.size, v: VERSION })); }
   // v11: ürün kataloğu (herkese açık bilgi) + satın alma doğrulaması. Uygulama (capacitor) farklı kökenden çağırdığı için CORS açık.
   if (u.pathname.startsWith('/api/')) {
-    const H = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET,POST,OPTIONS', 'cache-control': 'no-store' };
+    const H = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type,authorization', 'access-control-allow-methods': 'GET,POST,OPTIONS', 'cache-control': 'no-store' };
     const out = (c, o) => { res.writeHead(c, H); res.end(JSON.stringify(o)); };
     if (req.method === 'OPTIONS') { res.writeHead(204, H); return res.end(); }
     if (u.pathname === '/api/catalog' && req.method === 'GET') return out(200, { products: CATALOG.PRODUCTS.map(p => ({ id: p.id, title: p.title, price: p.price, grant: p.grant, tag: p.tag || null, once: !!p.once })), payments: IAP.configured() ? 'google_play' : 'not_configured' });
@@ -36,6 +38,8 @@ const server = http.createServer((req, res) => {
       req.on('end', () => { let j = null; try { j = JSON.parse(b); } catch (e) {} IAP.verify(j).then(([c, o]) => out(c, o), () => out(500, { ok: false, code: 'error' })); });
       return;
     }
+    const body = () => new Promise(ok => { let b = ''; req.on('data', d => { b += d; if (b.length > 8192) req.destroy(); }); req.on('end', () => { try { ok(JSON.parse(b || '{}')); } catch (e) { ok(null); } }); });
+    if (LEAGUE.handle(req, res, u, out, body)) return; // v12: /api/league…, /api/account…
     return out(404, { ok: false });
   }
   let p = decodeURIComponent(u.pathname); if (p.endsWith('/')) p += 'index.html';
@@ -76,6 +80,12 @@ function onMessage(ws, p, m) {
     case 'profile': p.name = clean(m.name, 14) || 'Oyuncu'; if (CHATF.isBad(p.name)) p.name = 'Oyuncu'; p.sp = SPECIES.includes(m.sp) ? m.sp : 'monkey'; p.cos = {}; if (m.cos && typeof m.cos === 'object') for (const k of ['hat', 'helmet', 'glasses', 'neck', 'outfit', 'pattern', 'fx']) if (typeof m.cos[k] === 'string') p.cos[k] = clean(m.cos[k], 16);
       p.bo = m.bo === 'ammo' ? 'ammo' : null; // v11: hafif maç avantajı (Cephane Paketi: +1 Ağır Füze) — oda sahibi uygular, maç başına en fazla 1
       p.fr = clean(m.fr, 12); if (r) roomInfo(r); break;
+    // v12: hesap — istemci Firebase kimlik jetonunu gönderir; doğrulanırsa bu bağlantı o hesaba bağlanır (lig için)
+    case 'auth': {
+      if (!m.idToken) { p.uid = null; p.league = false; return send(ws, { t: 'auth', ok: false }); }
+      LEAGUE.verify(m.idToken).then(async u => { if (!u) { p.uid = null; return send(ws, { t: 'auth', ok: false }); }
+        p.uid = u.uid; try { p.league = await LEAGUE.touchUser(u.uid, p.name, p.sp, true); } catch (e) { p.league = false; }
+        send(ws, { t: 'auth', ok: true, league: p.league }); }); break; }
     // v11: sohbet — bekleme odası ve maç içi. Metin sunucuda da filtrelenir; hız sınırı: 5 sn'de en fazla 5 mesaj.
     case 'chat': {
       if (!r) return; const now = Date.now(); p.chatQ = (p.chatQ || []).filter(t => now - t < 5000); if (p.chatQ.length >= 5) return send(ws, { t: 'err', code: 'chatrate', msg: 'Çok hızlı yazıyorsun; biraz bekle.' }); p.chatQ.push(now);
@@ -117,7 +127,7 @@ function onMessage(ws, p, m) {
       if (r.mode === 'dm' && r.players.length !== 2) return send(ws, { t: 'err', code: 'dmcap', msg: '1v1 Ölüm Maçı tam 2 oyuncuyla oynanır.' });
       if (r.mode === 'team' && ![4, 6].includes(r.players.length)) return send(ws, { t: 'err', code: 'tmcap', msg: 'Takım Savaşı 4 (2v2) ya da 6 (3v3) oyuncuyla başlar.' });
       if (r.players.some(q => q.id !== r.host && !q.ready)) return send(ws, { t: 'err', code: 'ready', msg: 'Herkes hazır değil.' });
-      r.state = 'playing'; r.seed = crypto.randomInt(1e9); r.players.forEach((q, i) => q.seat = i);
+      r.state = 'playing'; r.startedAt = Date.now(); r.seed = crypto.randomInt(1e9); r.players.forEach((q, i) => q.seat = i);
       r.startMsg = { t: 'start', seed: r.seed, map: r.map === 'random' ? MAPS[crypto.randomInt(6)] : r.map, turn: r.turn, mode: r.mode || 'classic', dur: r.dur || 120, hostSeat: hostOf(r).seat, seats: r.players.map(q => ({ seat: q.seat, id: q.id, name: q.name, sp: q.sp, cos: q.cos, bo: q.bo || null, fr: q.fr || '' })) };
       bcast(r, r.startMsg); roomInfo(r); break; }
     // ---- maç trafiği ----
@@ -131,6 +141,9 @@ function onMessage(ws, p, m) {
       if (!r || r.host !== p.id || r.state !== 'playing') return;
       const w = m.winner; if (w !== null && !r.players.some(q => q.seat === w)) return send(ws, { t: 'err', code: 'bad', msg: 'Geçersiz sonuç' });
       r.state = 'ended'; r.result = { winner: w, at: Date.now() }; bcast(r, { t: 'final', winner: w, names: r.players.map(q => [q.seat, q.name]) }); roomInfo(r);
+      // v12: lig — giriş yapmış oyuncuların maç istatistikleri (oda sahibinden: koltuk başına hasar/öldürme/kazandı)
+      if (LEAGUE.configured() && Array.isArray(m.st)) { const ps = r.players.filter(q => q.uid).map(q => ({ uid: q.uid, name: q.name, sp: q.sp, seat: q.seat, league: q.league }));
+        LEAGUE.recordMatch(ps, m.st.slice(0, 8), r.startedAt).then(x => bcast(r, { t: 'league', res: x }), e => console.error('LİG kayıt hatası', e.message)); }
       setTimeout(() => { if (rooms.get(r.code) === r) { r.state = 'lobby'; for (const q of r.players) q.ready = false; roomInfo(r); } }, 4000); break; }
     case 'ping': send(ws, { t: 'pong', at: m.at }); break;
   }

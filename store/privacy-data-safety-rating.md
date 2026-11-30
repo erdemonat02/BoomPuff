@@ -1,5 +1,9 @@
 # Gizlilik, Veri Güvenliği ve İçerik Derecelendirmesi — hazırlık notları
 
+> **GÜNCEL DEĞİL (v9 için yazıldı).** v10'dan beri online maç + sohbet, v11'den beri uygulama içi satın alma, v12'den beri hesaplar ve lig var.
+> Güncel veri güvenliği yanıtları: `docs/HESAP-LIG-KURULUM.md` bölüm 8. Güncel gizlilik politikası: `www/gizlilik.html` (yayında `/gizlilik.html`).
+> IARC anketinde artık: kullanıcılar arası etkileşim (sohbet) **Var**, dijital satın alma **Var** (IAP açılırsa).
+
 ## 1. Kod üzerinden doğrulanan veri davranışı (v9)
 Kaynak kodda (`www/index.html`, `www/sw.js`) yapılan tarama sonucu:
 - `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon`, analitik/reklam SDK'sı **yok**. Oyun hiçbir sunucuya veri göndermez.
