@@ -11,5 +11,10 @@ $out = [regex]::Replace($css, 'url\((https://fonts\.gstatic\.com/[^)]+\.woff2)\)
   param($m); $script:i++; $name = "f$script:i.woff2"
   Invoke-WebRequest -UseBasicParsing -UserAgent $ua $m.Groups[1].Value -OutFile (Join-Path $dst $name)
   "url($name)" })
+# v12.1: Lilita One'da Ş ş Ğ ğ İ yok — bu 5 harf Rubik 800'den (OFL) tamamlanır (en son tanımlı yüz önce denenir)
+$rc = (Invoke-WebRequest -UseBasicParsing -UserAgent $ua 'https://fonts.googleapis.com/css2?family=Rubik:wght@800&display=swap').Content
+$ru = [regex]::Match($rc, 'latin-ext \*/[\s\S]*?url\((https://[^)]+\.woff2)\)').Groups[1].Value
+$i++; $rn = "f$i.woff2"; Invoke-WebRequest -UseBasicParsing -UserAgent $ua $ru -OutFile (Join-Path $dst $rn)
+$out += "/* v12.1: Lilita One'da Ş ş Ğ ğ İ yok — Rubik 800'den */`n@font-face {`n  font-family: 'Lilita One';`n  font-style: normal;`n  font-weight: 400;`n  font-display: swap;`n  src: url($rn) format('woff2');`n  unicode-range: U+011E-011F, U+0130, U+015E-015F;`n}`n"
 [IO.File]::WriteAllText((Join-Path $dst 'fonts.css'), $out, (New-Object Text.UTF8Encoding $false))
 Write-Host "Tamam: $i yazı tipi dosyası + fonts.css → $dst"

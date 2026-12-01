@@ -1,5 +1,29 @@
 # BOOMPUFF 11.0.0 — Yeni ana menü, karakter ilerlemesi, mağaza, sohbet, 200 HP, skorbord
 
+## 12.1.2 — Genel kontrol düzeltmeleri
+- **Gardırop kartları:** fiyat bandı negatif kenar boşluğuyla kartın dışına uzatılıyordu; bazı ölçeklerde (yakınlaştırma / ekran yoğunluğu) alttaki satıra biniyordu (ör. Desen sekmesi). Kart artık yatay dolgusuz, bant tam genişlikte; %80–%125 yakınlaştırmada taşma 0 ölçüldü.
+- **Profil › altın/elmas (+):** sonradan atanan genel .tplus işleyicisi profil butonlarını ezip mağazayı profilin ARKASINDA açıyordu. Artık profil kapanıp mağaza doğru sekmede (Altın / Elmas) açılıyor.
+- `APP_VER` 12.1.2, service worker `boompuff-v12.1.2`, Android versionCode 17.
+
+## 12.1.1 — Nasıl Oynanır menüsü, yeni OYUNA KATIL, gardırop düzeltmeleri, fiyatlar
+- **Nasıl Oynanır (`HELP`):** dağınık iki sütunlu metin yerine renkli konu menüsü; konuya dokununca o konunun ekranı açılır (‹ Konular ile geri). Metinler güncellendi (◀ ▶ ZIPLA kontrolü, "v8 —" başlıkları kaldırıldı) ve iki yeni konu eklendi: Sandık / kafa atma / harita olayları, Şans çarkı ve ödüller.
+- **OYUNA KATIL (yeni tasarım, Gemini referansı):** 3D başlık, büyük EĞİTİM ve HAYATTA KAL (POPÜLER) kartları, ONLINE rozetli mor ARKADAŞLARINLA OYNA şeridi, cam ayar satırları (MOD ikonlu, OYUNCU, ZORLUK, YARDIMCI NİŞAN), ahşap çerçeveli harita + yuvarlak oklar + sayfa noktaları, SAVAŞA BAŞLA + NASIL OYNANIR?. Yatayda iki sütun, SAVAŞA BAŞLA her zaman görünür. Tüm kimlikler korundu (oyun mantığı değişmedi).
+- **Gardırop düzeltmeleri:** kartlar bazı telefonlarda üst üste biniyordu (oranlı tuval boyu → sabit boy); başarım etiketi taşmıyor; kategori sekmeleri artık yana kayıyor (arka plandaki `touch-action:pan-y` engelliyordu).
+- **Kostüm fiyatları yükseltildi:** her kategoride ilk ürün ucuz, diğerleri birkaç maçlık hedef. Şapkalar 80/300/550/850, kasklar 120/450/900, gözlükler 80/300/550, boyun 80/250/450, kostüm 200/600/1000, desen 150/400/750, efekt 350/700 (önce toplamlar: şapka 410, kask 390, gözlük 220). Daha önce alınanlar sahiplikte kalır.
+- `APP_VER` 12.1.1, service worker `boompuff-v12.1.1`, `server/package.json` 12.1.1, Android versionCode 16.
+
+## 12.1.0 — Telefon testi notları: yeni ekranlar, şans çarkı, video galeriye
+- **Türkçe harfler (yazı tipi):** "Lilita One"da Ş ş Ğ ğ İ hiç yok, bu harfler başka yazı tipiyle görünüyordu. Bu 5 harf Rubik 800'den tamamlanıyor (`fonts/f17.woff2`, `fonts.css` sonundaki ek `@font-face`; `tools/fetch-fonts.ps1` de ekliyor).
+- **Ana menü sol butonları:** taş + yeşil yosun kenar (hata gibi görünüyordu) yerine sağdakilerle aynı renkli 3D kutular. Yatayda yazıların üst üste binmesi düzeldi.
+- **Günlük ŞANS ÇARKI (`WHEEL`, sol menüde ÇARK):** günde 1 ücretsiz, sonraki çevirmeler 💎 5. 9 dilim: 🪙 50 / 🪙 150 / 💎 2 / 💎 10 (nadir) / +1 Ağır Füze / +1 Hava Saldırısı / +1 Can İksiri / +1 Kalkan / TEKRAR (1 ücretsiz hak daha). Silah/iksir/kalkan envantere giriyor ve sonraki maçta otomatik kullanılıyor (her türden +1; eğitim ve yerel modda harcanmıyor). Online'da `profile.bx` → sunucu beyaz liste (`air|heal|shield`) → `start.seats[].bx`, oda sahibi uyguluyor. Ekstra iksir/kalkan `healX/shieldX`, anlık görüntüde 256/512 bayrakları; savunma butonundaki sayı 2 görünüyor.
+- **Gardırop (yeni tasarım):** cam panel, 3D GARDIROP başlığı, altın sayacı (+ → mağaza), ormanlı taş kaidede karakter (menü arka planı), ikonlu kaydırılabilir kategori sekmeleri, 3'lü kart ızgarası (TAKILI etiketi, altın/elmas fiyat bandı, başarım kartları altın). **Başarımla açılan ürünler:** dokununca "Nasıl açılır: <başarım> — <ne yapmalı>" ve ilerleme çubuğu (ör. Monokl → Uzak Menzil: 800 px'ten uzağa isabet ettir, 0/1).
+- **Maç sonu (yeni tasarım):** 3D ZAFER!/MAĞLUBİYET başlığı + kurdele; altın/gümüş/bronz podyum (1. sevinçli, kupalı, MVP taçlı; 2. ve 3. üzgün, gözyaşlı); cam skor tablosu (OYUNCULAR · ÖLDÜRME · HASAR · SKOR, madalyalar); SV kalkanı + yazılı XP çubuğu + XP/ALTIN/SEVİYE çipleri + ödül rozetleri; EN İYİ ATIŞ şeridi; büyük kırmızı TEKRAR OYNA. Yatay ekranda iki sütun. Podyum ve tablo aynı sıralamayı kullanıyor (`rankOrder`).
+- **İlk karakter seçimi (yeni tasarım):** menü arka planı, 3D başlık, iki büyük kart, taş kaide üzerinde canlı karakter (üzerine gelince seviniyor), SEÇ butonu.
+- **Seviye atlama kutlaması:** ışık hüzmeleri, altın kalkanda seviye, SEVİYE ATLADIN! kurdelesi, ödül çipleri (altın, elmas, açılan karakter), konfeti; dokununca kapanıyor. Maç sonunda seviye atlandıysa XP çubuğundan sonra da gösteriliyor.
+- **Harita açılışında ATLA:** joystick sağdayken arkasında kalıyordu, artık sol altta.
+- **En iyi atış videosu galeriye:** uygulamada WebView indirme yapamadığı için video yerel eklentiyle (`BpMediaPlugin.java`, `MainActivity` kaydı) **Galeri › Filmler › BOOMPUFF** klasörüne yazılıyor (Android 10+, izin gerekmiyor). Sonra **📤 PAYLAŞ** Android paylaşım menüsünü açıyor. Android 9 ve öncesinde yalnızca paylaşım. Videodaki filigran düz beyaz yazı yerine menüdeki renkli BOOMPUFF logosu (`paintLogo` / `logoBitmap`).
+- `APP_VER` 12.1.0, service worker `boompuff-v12.1.0`, `server/package.json` 12.1.0, Android versionCode 15.
+
 ## 12.0.0 — Hesaplar (Firebase) ve aylık LİG
 - **Giriş ekranı (`#auth`, `ACC`):** açılışta Google ile devam et / Apple ile devam et (yakında, iOS ile) / Hesap oluştur / Giriş yap / (geçici) Misafir olarak oyna. E-posta ile hesap, giriş, şifre sıfırlama. Yasal metinler oyun içinde açılır (`gizlilik.html` + çerez bölümü, `hizmet-sartlari.html`, `hesap-sil.html`).
 - **`www/auth.js`:** Firebase Authentication REST API (ek SDK yok). Oturum cihazda (`bp_auth`), jeton otomatik yenilenir. Tarayıcıda Google Identity Services düğmesi, Android'de yerel Google girişi (`@capacitor-firebase/authentication`, `tools/enable-google-android.ps1` ile `google-services.json` gelince açılır). Ayarlar `www/firebase-config.js`; boşsa yalnızca misafir.

@@ -79,6 +79,7 @@ function onMessage(ws, p, m) {
   switch (m.t) {
     case 'profile': p.name = clean(m.name, 14) || 'Oyuncu'; if (CHATF.isBad(p.name)) p.name = 'Oyuncu'; p.sp = SPECIES.includes(m.sp) ? m.sp : 'monkey'; p.cos = {}; if (m.cos && typeof m.cos === 'object') for (const k of ['hat', 'helmet', 'glasses', 'neck', 'outfit', 'pattern', 'fx']) if (typeof m.cos[k] === 'string') p.cos[k] = clean(m.cos[k], 16);
       p.bo = m.bo === 'ammo' ? 'ammo' : null; // v11: hafif maç avantajı (Cephane Paketi: +1 Ağır Füze) — oda sahibi uygular, maç başına en fazla 1
+      p.bx = Array.isArray(m.bx) ? [...new Set(m.bx.filter(x => x === 'air' || x === 'heal' || x === 'shield'))] : []; // v12.1: şans çarkı — her türden en fazla +1
       p.fr = clean(m.fr, 12); if (r) roomInfo(r); break;
     // v12: hesap — istemci Firebase kimlik jetonunu gönderir; doğrulanırsa bu bağlantı o hesaba bağlanır (lig için)
     case 'auth': {
@@ -128,7 +129,7 @@ function onMessage(ws, p, m) {
       if (r.mode === 'team' && ![4, 6].includes(r.players.length)) return send(ws, { t: 'err', code: 'tmcap', msg: 'Takım Savaşı 4 (2v2) ya da 6 (3v3) oyuncuyla başlar.' });
       if (r.players.some(q => q.id !== r.host && !q.ready)) return send(ws, { t: 'err', code: 'ready', msg: 'Herkes hazır değil.' });
       r.state = 'playing'; r.startedAt = Date.now(); r.seed = crypto.randomInt(1e9); r.players.forEach((q, i) => q.seat = i);
-      r.startMsg = { t: 'start', seed: r.seed, map: r.map === 'random' ? MAPS[crypto.randomInt(6)] : r.map, turn: r.turn, mode: r.mode || 'classic', dur: r.dur || 120, hostSeat: hostOf(r).seat, seats: r.players.map(q => ({ seat: q.seat, id: q.id, name: q.name, sp: q.sp, cos: q.cos, bo: q.bo || null, fr: q.fr || '' })) };
+      r.startMsg = { t: 'start', seed: r.seed, map: r.map === 'random' ? MAPS[crypto.randomInt(6)] : r.map, turn: r.turn, mode: r.mode || 'classic', dur: r.dur || 120, hostSeat: hostOf(r).seat, seats: r.players.map(q => ({ seat: q.seat, id: q.id, name: q.name, sp: q.sp, cos: q.cos, bo: q.bo || null, bx: q.bx || [], fr: q.fr || '' })) };
       bcast(r, r.startMsg); roomInfo(r); break; }
     // ---- maç trafiği ----
     case 'in': { // oyuncu → oda sahibi (koltuk sunucu tarafından damgalanır; başkası adına girdi gönderilemez)

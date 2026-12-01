@@ -194,6 +194,17 @@ const EN={
 '✨ GARDIROBU AÇ':'✨ OPEN WARDROBE','Varsayılan görünüm':'Default look','🧺 Kostüm koleksiyonu':'🧺 Costume collection','💠 Özel aksesuarlar ve çerçeveler':'💠 Special accessories & frames','Henüz yok · başarımlar ve elmas mağazası özel parçalar açar':'None yet · achievements and the gem shop unlock special items',
 '✏️ Oyuncu adı':'✏️ Player name','KAYDET':'SAVE','En fazla 14 karakter · uygunsuz adlar online maçta değiştirilir':'Up to 14 characters · inappropriate names are replaced online','🙂 Avatar':'🙂 Avatar','Aktif karakter':'Active character','🖼️ Profil çerçevesi':'🖼️ Profile frame',
 'Yeni çerçeveler Mağaza → Profil sekmesinden alınır.':'Get new frames in Shop → Profile.','✏️ Ad kaydedildi':'✏️ Name saved','Avatarı düzenle':'Edit avatar','Kapat':'Close',
+// ---- v12.1: şans çarkı, gardırop, maç sonu, ilk karakter, seviye atlama ----
+'ÇARK':'WHEEL','ÜCRETSİZ':'FREE','ŞANS ÇARKI':'LUCKY WHEEL','ÇEVİR':'SPIN','ÇEVİR · ÜCRETSİZ':'SPIN · FREE','HARİKA!':'GREAT!','Tebrikler!':'Congratulations!','Bir şans daha!':'One more chance!',
+'Ücretsiz hakkın var!':'You have a free spin!','Günde 1 ücretsiz çevirme':'1 free spin per day','Bugünkü ücretsiz hakkını kullandın':'You used today’s free spin','Envanterin':'Your inventory',
+'Silah, iksir ve kalkan ödülleri bir sonraki maçında otomatik kullanılır (her türden maç başına +1). Eğitim ve yerel çok oyunculu modda harcanmaz.':'Weapon, potion and shield prizes are used automatically in your next match (+1 of each per match). Not spent in training or local multiplayer.',
+'1 çevirme hakkı daha!':'1 more spin!','+1 Hava Saldırısı':'+1 Air Strike','+1 Can İksiri (+50 HP)':'+1 Health Potion (+50 HP)','+1 Enerji Kalkanı':'+1 Energy Shield','+1 Ağır Füze':'+1 Heavy Missile','🎡 Çark avantajı':'🎡 Wheel bonus',
+'GARDIROP':'WARDROBE','ŞAPKA':'HAT','KASK':'HELMET','GÖZLÜK':'GLASSES','BOYUN':'NECK','KOSTÜM':'OUTFIT','DESEN':'PATTERN','EFEKT':'EFFECT','TAKILI':'EQUIPPED','SAHİPSİN':'OWNED',
+'Bir ürüne dokunarak karakter üzerinde önizle • Kostümler kozmetiktir.':'Tap an item to preview it on your character • Outfits are cosmetic.','Karakterinde takılı':'Equipped on your character','Sahipsin — ücretsiz kuşanabilirsin':'You own it — equip for free',
+'MAÇ SONU':'MATCH OVER','ZAFER!':'VICTORY!','OYUNCULAR':'PLAYERS','ÖLDÜRME':'KILLS','HASAR':'DAMAGE','SKOR':'SCORE','🔍 Detaylar için oyuncuya dokun':'🔍 Tap a player for details','EN İYİ ATIŞ:':'BEST SHOT:','ALTIN':'GOLD',
+'Diğer karakterler seviye atladıkça sırayla açılır · seçmediğin karakter 2. seviyede açılır':'Other characters unlock as you level up · the one you don’t pick unlocks at level 2','MAYMUN':'MONKEY','ARI':'BEE','SEÇ':'PICK',
+'🧗 Çevik tırmanış — dik yamaçlara rahat çıkar':'🧗 Agile climber — scales steep slopes easily','🪽 Süzülür — düşme hasarı almaz':'🪽 Glides — takes no fall damage',
+'SEVİYE ATLADIN!':'LEVEL UP!','SEVİYE':'LEVEL','devam etmek için dokun':'tap to continue','📤 PAYLAŞ':'📤 SHARE','⏳ KAYDEDİLİYOR…':'⏳ SAVING…','🎬 Galeriye kaydedildi':'🎬 Saved to gallery','Galeri › Filmler › BOOMPUFF klasöründe':'In Gallery › Movies › BOOMPUFF',
 // dil düğmesi
 'Türkçe':'Türkçe','English':'English'
 };
