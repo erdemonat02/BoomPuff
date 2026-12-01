@@ -4,10 +4,10 @@
 //   googleWebClientId → Firebase konsolu › Authentication › Google sağlayıcısı › "Web SDK yapılandırması" › Web istemci kimliği
 // Boş bırakılırsa oyun eskisi gibi çalışır: giriş ekranında yalnızca "Misafir olarak oyna" etkin, lig "yakında" görünür.
 window.BOOMPUFF_FIREBASE = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  googleWebClientId: '',
+  apiKey: 'AIzaSyB_lS9LfQ8KEvJnM1x2SxCT-EaFBCeeSbI',
+  authDomain: 'boompuff-1db23.firebaseapp.com',
+  projectId: 'boompuff-1db23',
+  googleWebClientId: '1073844255284-6a2pn0kh8ovr57sjgmpm1nr4tc390ogv.apps.googleusercontent.com',
   // yalnızca yerel test: Firebase Auth emülatörü (ör. '127.0.0.1:9099'). Yayında BOŞ kalmalı.
   emulator: ''
 };

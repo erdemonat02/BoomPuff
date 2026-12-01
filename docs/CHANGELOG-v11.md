@@ -1,5 +1,12 @@
 # BOOMPUFF 11.0.0 — Yeni ana menü, karakter ilerlemesi, mağaza, sohbet, 200 HP, skorbord
 
+## 12.2.5 — Firebase hesapları açıldı
+- `www/firebase-config.js`: proje `boompuff-1db23` (apiKey, authDomain, projectId, Google web istemci kimliği). Giriş ekranında Google ile devam et, Hesap oluştur ve Giriş yap etkin; misafir düğmesi duruyor.
+- Firebase tarafı (kullanıcı yaptı): Authentication › Google (genel ad BOOMPUFF), Firestore `(default)` Standard, kurallar `allow read, write: if false` yayınlandı. Spark plan (yedekleme yok; ödemeler açılınca Blaze + bütçe uyarısı düşünülecek).
+- Bekleyen: Render `FIREBASE_SA_JSON` (lig + sunucu doğrulaması), Android uygulaması + SHA-1 + `google-services.json` → `tools/enable-google-android.ps1`, OAuth onay ekranı "In production", yetkili alan adı `boompuff.onrender.com`.
+- Play: geliştirici hesabı "DebugGame" (kişisel, satıcı/tacir beyanı), kimlik doğrulaması bekleniyor. Yükleme anahtarı `%USERPROFILE%\BoomPuff-anahtar\upload.jks` (CN=Muhammed Erdem Onat), imzalı `dist/boompuff-12.2.4-release.aab` üretildi.
+- `APP_VER` 12.2.5, service worker `boompuff-v12.2.5`, Android versionCode 23.
+
 ## 12.2.4 — Google Play yayın hazırlığı
 - **Yasal metinler:** `gizlilik.html`, `hizmet-sartlari.html`, `hesap-sil.html` içine geliştirici adı (Muhammed Erdem Onat) ve iletişim e-postası (erdemonat01@gmail.com) yazıldı; son güncelleme 1 Aralık 2026. `LICENSE` ve `index.html` / `server.js` telif notlarında hak sahibi tam adla.
 - **Mağaza:** Google Play ödemeleri etkin değilken (`IAP.enabled()` false) gerçek para sekmeleri (Elmas, Altın) gizli. Profil ve gardırobun (+) düğmeleri en yakın sekmeye yönleniyor: altın → Avantaj (Altın Takası), elmas → Günün Fırsatları. Ödemeler açılınca sekmeler kendiliğinden görünür.

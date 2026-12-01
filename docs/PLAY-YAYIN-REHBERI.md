@@ -14,14 +14,12 @@ Bu anahtar, Play'e yüklenen her sürümün sizden geldiğini kanıtlar.
 ### 1.1 Anahtarı oluşturun
 Windows'ta **PowerShell**'i açın (Başlat → "PowerShell") ve sırayla çalıştırın:
 
-```powershell
-. "C:\Users\erdem.onat\Desktop\Claude Çalışmalar\BoomPuff\boompuff-v10\tools\env.ps1"
-```
+(Bu bilgisayarda betik çalıştırma kapalı olduğu için `keytool` tam yoluyla çağrılıyor.)
 ```powershell
 New-Item -ItemType Directory -Force "$env:USERPROFILE\BoomPuff-anahtar"
 ```
 ```powershell
-keytool -genkeypair -v -keystore "$env:USERPROFILE\BoomPuff-anahtar\upload.jks" -alias boompuff -keyalg RSA -keysize 2048 -validity 10000
+& "$env:USERPROFILE\bp-toolchain\jdk\jdk-21.0.13+9\bin\keytool.exe" -genkeypair -v -keystore "$env:USERPROFILE\BoomPuff-anahtar\upload.jks" -alias boompuff -keyalg RSA -keysize 2048 -validity 10000
 ```
 
 Komut şunları soracak:
@@ -55,7 +53,7 @@ Bunu yaptıktan sonra Claude'a "anahtar hazır" demeniz yeterli: imzalı AAB'yi 
 
 ### 1.4 SHA-1 parmak izi (Firebase için)
 ```powershell
-keytool -list -v -keystore "$env:USERPROFILE\BoomPuff-anahtar\upload.jks" -alias boompuff
+& "$env:USERPROFILE\bp-toolchain\jdk\jdk-21.0.13+9\bin\keytool.exe" -list -v -keystore "$env:USERPROFILE\BoomPuff-anahtar\upload.jks" -alias boompuff
 ```
 Şifreyi sorar. Çıktıdaki `SHA1: AB:CD:…` satırını kopyalayın. Bu gizli değildir; 2. adımda Firebase'e yapıştıracaksınız.
 
