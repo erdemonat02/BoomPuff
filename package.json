@@ -1,7 +1,8 @@
 {
   "name": "boompuff",
-  "version": "12.2.2",
+  "version": "12.2.3",
   "private": true,
+  "license": "UNLICENSED",
   "description": "BOOMPUFF — HTML5 Canvas topçu düellosu; Capacitor ile Android paketlemesi",
   "scripts": {
     "serve": "npx --yes http-server www -p 8080 -c-1",

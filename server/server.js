@@ -1,3 +1,4 @@
+// Copyright (c) 2025-2026 erdemonat02 (BOOMPUFF). Tüm hakları saklıdır / All rights reserved. Bkz. LICENSE.
 // BOOMPUFF v10 — online oda sunucusu (Node.js + WebSocket)
 // • Oda oluşturma / 6 haneli davet kodu / herkese açık oda listesi / 2–8 kişi / hazır durumu / ayrılma
 // • Maç sırasında oyun durumu "oda sahibi otoritesi" ile akar: oda sahibinin istemcisi fiziği çalıştırır,
@@ -25,7 +26,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
 
 // ---------- statik dosyalar + sağlık kontrolü ----------
 const server = http.createServer((req, res) => {
-  const u = new URL(req.url, 'http://x');
+  let u; try { u = new URL(req.url, 'http://x'); } catch (e) { res.writeHead(400); return res.end('400'); } // v12.2.3: ör. "//[" çökertmesin
   if (u.pathname === '/health') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify({ ok: true, rooms: rooms.size, v: VERSION })); }
   // v11: ürün kataloğu (herkese açık bilgi) + satın alma doğrulaması. Uygulama (capacitor) farklı kökenden çağırdığı için CORS açık.
   if (u.pathname.startsWith('/api/')) {
@@ -42,7 +43,9 @@ const server = http.createServer((req, res) => {
     if (LEAGUE.handle(req, res, u, out, body)) return; // v12: /api/league…, /api/account…
     return out(404, { ok: false });
   }
-  let p = decodeURIComponent(u.pathname); if (p.endsWith('/')) p += 'index.html';
+  // v12.2.3: bozuk %-kodlu adres (ör. /%E0%A4%A) decodeURIComponent'te hata fırlatıp sunucuyu çökertiyordu → 400
+  let p; try { p = decodeURIComponent(u.pathname); } catch (e) { res.writeHead(400); return res.end('400'); }
+  if (p.endsWith('/')) p += 'index.html';
   const f = path.join(ROOT, path.normalize(p).replace(/^([/\\])+/, ''));
   if (!f.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
   fs.readFile(f, (e, b) => { if (e) { res.writeHead(404); return res.end('404'); } res.writeHead(200, { 'content-type': MIME[path.extname(f).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-cache' }); res.end(b); });

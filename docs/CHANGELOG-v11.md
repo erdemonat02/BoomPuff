@@ -1,5 +1,11 @@
 # BOOMPUFF 11.0.0 — Yeni ana menü, karakter ilerlemesi, mağaza, sohbet, 200 HP, skorbord
 
+## 12.2.3 — Güvenlik düzeltmesi ve telif bildirimi
+- **Sunucu çökme açığı (kritik):** bozuk %-kodlu bir adres (ör. `/%E0%A4%A`) `decodeURIComponent` içinde yakalanmayan hata fırlatıp tüm sunucuyu (ve açık maçları) düşürüyordu. Artık 400 döner; `new URL` ayrıştırması da korundu (`server.js`).
+- **Güvenlik incelemesi notları:** dizin dışına dosya okuma (path traversal) denemeleri 404; gizli anahtarlar depoda ve geçmişte yok; Firestore istemcilere kapalı. Açık kalan riskler: lig sonuçları oda sahibinin istemcisinden geliyor (değiştirilmiş istemci sahte sonuç gönderebilir), ekonomi cihazda, bağlantı sayısına IP başına sınır yok.
+- **Telif:** kök dizinde `LICENSE` (tüm hakları saklıdır, TR/EN, açık kaynak değil); `www/index.html` ve `server/server.js` başına telif notu; her iki `package.json`'a `"license": "UNLICENSED"`.
+- `APP_VER` 12.2.3, service worker `boompuff-v12.2.3`, Android versionCode 21.
+
 ## 12.2.2 — Yeni uygulama ikonu ve mağaza görselleri
 - **Uygulama ikonu:** MVP taçlı, kasklı, göz kırpan Maymun (Gemini görseli `ikon-b`, altın çerçevenin içi tam kare kırpıldı). Android: eski ikonlar (yuvarlatılmış kare + yuvarlak) ve uyarlanabilir ikon. Uyarlanabilir ikonda resim görünen 72dp alana sığıyor, kenar payı bulanık renkle dolu; `mipmap-anydpi-v26/*.xml` içindeki %16,7 kenar boşluğu kaldırıldı. Web: `www/icons/*` (PWA, favicon).
 - **Mağaza:** `store/graphics/play-icon-512.png`, `feature-graphic-1024x500.png` (kaynak `kapak-a`: logo + Baykuş, Maymun, Timsah). `store/screenshots/tanitim-01-buzul.png`, `tanitim-02-liman.png`: tanıtım görsellerinin alt kısmındaki "HEMEN ÜCRETSİZ OYNA" ve App Store / Google Play rozetleri kırpıldı.
