@@ -14,3 +14,4 @@ server/data/
 *service-account*.json
 # v11.7: Gemini ham görselleri (yalnızca yerel)
 www/assets/**/_kaynak/
+store/_kaynak/

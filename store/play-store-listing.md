@@ -46,8 +46,11 @@ topçu oyunu, sıra tabanlı, yıkılabilir arazi, hayvan savaşı, bomba, roket
 ## Görseller (bu teslimatta)
 | Dosya | Kaynak |
 |---|---|
-| `store/graphics/play-icon-512.png` | Oyunun kendi karakter çizimiyle üretildi (`tools/brand.html`) |
-| `store/graphics/feature-graphic-1024x500.png` | Aynı şekilde; oyun logosu + karakter |
-| `store/screenshots/*.png` | **Gerçek oyun ekranlarından** (masaüstü tarayıcıda telefon çözünürlüğü emülasyonu ile) alındı |
+| `store/graphics/play-icon-512.png` | 12.2.2: Gemini ikon görseli (MVP taçlı Maymun), `tools/make-store-assets.ps1` |
+| `store/graphics/feature-graphic-1024x500.png` | 12.2.2: Gemini kapak görseli (logo + Baykuş, Maymun, Timsah) |
+| `store/screenshots/tanitim-0*.png` | 12.2.2: Gemini tanıtım görselleri (Buzul Adası, Lanetli Liman); mağaza rozetleri ve "ÜCRETSİZ OYNA" kırpıldı |
+| `store/screenshots/0*.png` | **Gerçek oyun ekranlarından** alındı (eski arayüz; güncel sürümden yenilenmeli) |
+
+> Not: Bu dosyadaki açıklama metni eski. Oyunda artık çevrim içi oyun, hesap, arkadaş sistemi, sohbet ve uygulama içi satın alma var; yayın öncesi güncellenmeli.
 
 Play Console en az 2 telefon ekran görüntüsü ister (önerilen 4–8). Yayın öncesi gerçek cihazdan da ekran görüntüsü alınması önerilir.

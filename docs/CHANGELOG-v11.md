@@ -1,5 +1,11 @@
 # BOOMPUFF 11.0.0 — Yeni ana menü, karakter ilerlemesi, mağaza, sohbet, 200 HP, skorbord
 
+## 12.2.2 — Yeni uygulama ikonu ve mağaza görselleri
+- **Uygulama ikonu:** MVP taçlı, kasklı, göz kırpan Maymun (Gemini görseli `ikon-b`, altın çerçevenin içi tam kare kırpıldı). Android: eski ikonlar (yuvarlatılmış kare + yuvarlak) ve uyarlanabilir ikon. Uyarlanabilir ikonda resim görünen 72dp alana sığıyor, kenar payı bulanık renkle dolu; `mipmap-anydpi-v26/*.xml` içindeki %16,7 kenar boşluğu kaldırıldı. Web: `www/icons/*` (PWA, favicon).
+- **Mağaza:** `store/graphics/play-icon-512.png`, `feature-graphic-1024x500.png` (kaynak `kapak-a`: logo + Baykuş, Maymun, Timsah). `store/screenshots/tanitim-01-buzul.png`, `tanitim-02-liman.png`: tanıtım görsellerinin alt kısmındaki "HEMEN ÜCRETSİZ OYNA" ve App Store / Google Play rozetleri kırpıldı.
+- Üretim: `tools/make-store-assets.ps1`. Kaynaklar ve eski ikonlar `store/_kaynak/` içinde, yalnızca yerelde.
+- `APP_VER` 12.2.2, service worker `boompuff-v12.2.2`, Android versionCode 20.
+
 ## 12.2.1 — Düzeltmeler
 - **Davet butonu (lobi):** `.lg` sınıfı oyun logosunun stiliyle (sarı, 26 px, kontur) çakışıyordu → `.ilg/.ism`; okunaklı beyaz Baloo yazı.
 - **Eğitim 7/9:** "Yeşil kalp" → "Kırmızı can iksiri" (buton artık iksir görseli; EN de güncellendi).
