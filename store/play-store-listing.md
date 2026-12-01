@@ -64,9 +64,11 @@ Oyun → **Strateji** (alternatif: Gündelik). Etiketler: Topçu, Sıra tabanlı
 | Play alanı | Dosya | Not |
 |---|---|---|
 | Uygulama simgesi 512×512 | `store/graphics/play-icon-512.png` | |
-| Öne çıkan grafik 1024×500 | `store/graphics/feature-graphic-1024x500.png` | ⚠️ Sağdaki **timsah** oyunda yok (bkz. aşağı) |
+| Öne çıkan grafik 1024×500 | `store/graphics/feature-graphic-1024x500.png` | 12.2.4: oyunun kendi çizimiyle (Ejderha, Kaplan, MVP taçlı Maymun, Baykuş, Tavşan) + menü arka planı + oyun logosu. 24 bit PNG, alfa yok. |
 | Telefon ekran görüntüleri | `store/screenshots/play-*.png` | 12.2.4 sürümünden, 1920×1080 yatay |
-| Tanıtım görselleri (isteğe bağlı) | `store/screenshots/tanitim-0*.png` | Gemini sahneleri |
 
-> **Öne çıkan grafik uyarısı:** görselde Baykuş ve Maymun'un yanında bir timsah var; oyunda timsah karakteri yok. Google "oyunda olmayan içerik gösteren" görselleri yanıltıcı sayabilir. Yayın öncesi timsahın oyundaki bir karakterle (ör. Ejderha, Kaplan) değiştirilmesi önerilir.
-> Eski `store/screenshots/0*.png` dosyaları eski arayüzden; Play'e yüklemeyin.
+> **Yüklemeyin:**
+> - `store/screenshots/tanitim-0*.png` (Gemini): oyun ekranı gibi görünüyor ama gerçek oyun değil. Karakter çizimleri farklı, oyunda olmayan hayalet/kardan adam var, yazı hataları var ("Yamun", "Fgot"). Google ekran görüntülerinin uygulamayı doğru göstermesini istiyor.
+> - Eski `store/screenshots/0*.png`: eski arayüz.
+> - Eski timsahlı öne çıkan grafik yalnızca yerelde yedekli: `store/_kaynak/eski-12.2.4/`.
+> - Öne çıkan grafiği yeniden üretmek için: oyun içi `drawAnimal` + `paintLogo` ile CDP üzerinden çizim (12.2.4 notu, CHANGELOG-v11).

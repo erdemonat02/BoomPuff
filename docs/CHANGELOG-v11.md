@@ -7,7 +7,8 @@
 - **Ekran görüntüleri:** `store/screenshots/play-01 … play-07.png` (1920×1080, 12.2.4'ten başsız Edge + CDP ile).
 - **Play Console yanıtları:** `store/play-console-formlar.md` (veri güvenliği, IARC, hedef kitle 13+, uygulama erişimi).
 - **Yayın rehberi:** `docs/PLAY-YAYIN-REHBERI.md` (yükleme anahtarı, Firebase sırası, hesap seçimi, kapalı test, ödemeler için gerekenler).
-- ⚠️ Öne çıkan grafikte (`feature-graphic-1024x500.png`) oyunda olmayan bir timsah var; değiştirilmesi önerildi.
+- **Öne çıkan grafik yenilendi:** eski Gemini görselinde oyunda olmayan bir timsah vardı. Yeni `feature-graphic-1024x500.png` oyunun kendi çizim koduyla yapıldı: `drawAnimal` ile Ejderha (Viking kask), Kaplan (güneş gözlüğü), MVP taçlı ve madalyalı Maymun, Baykuş (pilot gözlüğü), Tavşan (atkı); `paintLogo` 4× logo; `menu_bg_land.webp` arka plan; silah ikonları. Sayfa başsız Edge'de açılıp CDP ile üstüne çizildi (2048×1000), 1024×500 24 bit PNG'ye küçültüldü. Eskisi `store/_kaynak/eski-12.2.4/` içinde (yalnızca yerel).
+- Gemini tanıtım görselleri (`tanitim-0*.png`) gerçek oyun ekranı olmadığı için "Play'e yüklemeyin" olarak işaretlendi.
 - `APP_VER` 12.2.4, service worker `boompuff-v12.2.4`, Android versionCode 22.
 
 ## 12.2.3 — Güvenlik düzeltmesi ve telif bildirimi
