@@ -58,7 +58,25 @@ const SPECIES = ['rabbit', 'monkey', 'bear', 'bee', 'tiger', 'fox', 'owl', 'snak
 const DM_DUR = [90, 120, 180]; // v10.4: Ölüm Maçı süre seçenekleri (sn)
 const send = (ws, o) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); };
 const pub = r => ({ code: r.code, host: r.host, cap: r.cap, map: r.map, turn: r.turn, pub: r.pub, state: r.state, mode: r.mode || 'classic', dur: r.dur || 120,
-  players: r.players.map(p => ({ id: p.id, name: p.name, sp: p.sp, cos: p.cos, fr: p.fr || '', ready: p.ready, seat: p.seat, online: !!p.ws })) });
+  players: r.players.map(p => ({ id: p.id, fid: p.fid || '', name: p.name, sp: p.sp, cos: p.cos, fr: p.fr || '', ready: p.ready, seat: p.seat, online: !!p.ws })) });
+
+// ---------- v12.2: ARKADAŞLAR ----------
+// Her cihazın kalıcı 8 karakterlik arkadaş kodu (fid) vardır (istemcide üretilir, profile mesajıyla gelir).
+// Sunucu yalnızca bellekte tutar: kim bağlı (byFid) + son görülme (seen). Arkadaş listesi cihazda saklanır.
+// Durum: on (menüde) · lobby (bir odada bekliyor) · game (maçta) · off (bağlı değil; son görülme).
+const FID_RE = /^[A-HJ-NP-Z2-9]{8}$/;
+const byFid = new Map(), seen = new Map();
+function touchSeen(p) { if (!p.fid) return; seen.delete(p.fid); seen.set(p.fid, { name: p.name, sp: p.sp, fr: p.fr || '', t: Date.now() }); if (seen.size > 20000) seen.delete(seen.keys().next().value); }
+function fstate(f, asker) {
+  const q = byFid.get(f), s = seen.get(f);
+  if (q && q.ws) { const r = q.room && rooms.get(q.room), o = { id: f, name: q.name, sp: q.sp, fr: q.fr || '', st: r ? (r.state === 'playing' ? 'game' : 'lobby') : 'on' };
+    if (r && r.state === 'playing') o.el = Date.now() - r.startedAt; // maç süresi (ms) — istemci saatinden bağımsız
+    // karşılıklı arkadaşsa (o da seni eklediyse) lobideki odasının kodu verilir → "Katıl"
+    if (r && r.state === 'lobby' && r.players.length < r.cap && asker && asker.fid && q.flist && q.flist.has(asker.fid)) o.code = r.code;
+    return o; }
+  return s ? { id: f, name: s.name, sp: s.sp, fr: s.fr, st: 'off', ago: Date.now() - s.t } : { id: f, st: 'off' };
+}
+const rate = (p, k, n, ms) => { const now = Date.now(); p[k] = (p[k] || []).filter(t => now - t < ms); if (p[k].length >= n) return false; p[k].push(now); return true; };
 const bcast = (r, o, except) => { for (const p of r.players) if (p.ws && p !== except) send(p.ws, o); };
 const roomInfo = r => bcast(r, { t: 'room', room: pub(r) });
 const hostOf = r => r.players.find(p => p.id === r.host);
@@ -80,7 +98,23 @@ function onMessage(ws, p, m) {
     case 'profile': p.name = clean(m.name, 14) || 'Oyuncu'; if (CHATF.isBad(p.name)) p.name = 'Oyuncu'; p.sp = SPECIES.includes(m.sp) ? m.sp : 'monkey'; p.cos = {}; if (m.cos && typeof m.cos === 'object') for (const k of ['hat', 'helmet', 'glasses', 'neck', 'outfit', 'pattern', 'fx']) if (typeof m.cos[k] === 'string') p.cos[k] = clean(m.cos[k], 16);
       p.bo = m.bo === 'ammo' ? 'ammo' : null; // v11: hafif maç avantajı (Cephane Paketi: +1 Ağır Füze) — oda sahibi uygular, maç başına en fazla 1
       p.bx = Array.isArray(m.bx) ? [...new Set(m.bx.filter(x => x === 'air' || x === 'heal' || x === 'shield'))] : []; // v12.1: şans çarkı — her türden en fazla +1
-      p.fr = clean(m.fr, 12); if (r) roomInfo(r); break;
+      p.fr = clean(m.fr, 12);
+      if (typeof m.fid === 'string' && FID_RE.test(m.fid)) { if (p.fid && p.fid !== m.fid && byFid.get(p.fid) === p) byFid.delete(p.fid); const old = byFid.get(m.fid); if (!old || old === p || !old.ws) { p.fid = m.fid; byFid.set(m.fid, p); } }
+      touchSeen(p); if (r) roomInfo(r); break;
+    // v12.2: arkadaşlar — durum sorgusu (liste istemcide), kodla bulma, ekleme bildirimi, odaya davet
+    case 'fstat': { const ids = Array.isArray(m.ids) ? m.ids.filter(x => typeof x === 'string' && FID_RE.test(x)).slice(0, 100) : []; p.flist = new Set(ids);
+      send(ws, { t: 'fstat', list: ids.map(f => fstate(f, p)) }); break; }
+    case 'flook': { const f = String(m.id || '').toUpperCase(); if (!rate(p, 'lookQ', 10, 60000)) return send(ws, { t: 'flook', id: f, ok: false, why: 'rate' });
+      const o = FID_RE.test(f) && f !== p.fid ? fstate(f, p) : null; send(ws, { t: 'flook', id: f, ok: !!(o && o.name), why: f === p.fid ? 'self' : 'nf', f: o && o.name ? o : null }); break; }
+    case 'fadd': { const q = byFid.get(String(m.id || '')); if (q && q.ws && q !== p && p.fid && rate(p, 'addQ', 10, 60000)) send(q.ws, { t: 'fadd', from: { id: p.fid, name: p.name, sp: p.sp, fr: p.fr || '' } }); break; }
+    case 'finv': { const q = byFid.get(String(m.id || ''));
+      if (!r || r.state !== 'lobby') return send(ws, { t: 'err', code: 'inv', msg: 'Davet için önce bir odada olmalısın.' });
+      if (!q || !q.ws) return send(ws, { t: 'err', code: 'inv', msg: 'Arkadaşın şu an çevrimiçi değil.' });
+      const qr = q.room && rooms.get(q.room); if (qr && qr.state === 'playing') return send(ws, { t: 'err', code: 'inv', msg: 'Arkadaşın şu an bir maçta.' });
+      if (qr === r) return send(ws, { t: 'err', code: 'inv', msg: 'Arkadaşın zaten bu odada.' });
+      if (!rate(p, 'invQ', 6, 30000)) return send(ws, { t: 'err', code: 'inv', msg: 'Çok hızlı davet gönderiyorsun; biraz bekle.' });
+      send(q.ws, { t: 'finv', from: { id: p.fid, name: p.name, sp: p.sp, fr: p.fr || '' }, code: r.code, mode: r.mode || 'classic', n: r.players.length, cap: r.cap });
+      send(ws, { t: 'finvok', id: q.fid, name: q.name }); break; }
     // v12: hesap — istemci Firebase kimlik jetonunu gönderir; doğrulanırsa bu bağlantı o hesaba bağlanır (lig için)
     case 'auth': {
       if (!m.idToken) { p.uid = null; p.league = false; return send(ws, { t: 'auth', ok: false }); }
@@ -172,7 +206,7 @@ wss.on('connection', ws => {
     p.lastSeen = Date.now(); try { onMessage(ws, p, m); } catch (e) { console.error('mesaj hatası', m && m.t, e.message); }
   });
   ws.on('close', () => {
-    if (!p || p.ws !== ws) return; p.ws = null; p.lastSeen = Date.now();
+    if (!p || p.ws !== ws) return; p.ws = null; p.lastSeen = Date.now(); touchSeen(p);
     const r = p.room && rooms.get(p.room); if (!r) return;
     if (r.state === 'lobby') { p.dropTimer = setTimeout(() => { if (!p.ws) leaveRoom(p); }, LOBBY_GRACE_MS); roomInfo(r); return; }
     bcast(r, { t: 'presence', seat: p.seat, online: false });
@@ -182,6 +216,6 @@ wss.on('connection', ws => {
 });
 // bağlantı nabzı + bayat oturum temizliği
 setInterval(() => { for (const ws of wss.clients) { if (!ws.alive) { ws.terminate(); continue; } ws.alive = false; try { ws.ping(); } catch (e) {} }
-  const now = Date.now(); for (const [t, p] of sessions) if (!p.ws && !p.room && now - p.lastSeen > 10 * 60000) sessions.delete(t);
+  const now = Date.now(); for (const [t, p] of sessions) if (!p.ws && !p.room && now - p.lastSeen > 10 * 60000) { sessions.delete(t); if (p.fid && byFid.get(p.fid) === p) byFid.delete(p.fid); }
   for (const [c, r] of rooms) if (!r.players.some(p => p.ws) && now - r.created > 30 * 60000) rooms.delete(c); }, 15000);
 server.listen(PORT, () => console.log(`BOOMPUFF sunucusu: http://localhost:${PORT}  (statik: ${ROOT})`));

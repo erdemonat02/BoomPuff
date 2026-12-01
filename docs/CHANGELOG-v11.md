@@ -1,5 +1,31 @@
 # BOOMPUFF 11.0.0 — Yeni ana menü, karakter ilerlemesi, mağaza, sohbet, 200 HP, skorbord
 
+## 12.2.1 — Düzeltmeler
+- **Davet butonu (lobi):** `.lg` sınıfı oyun logosunun stiliyle (sarı, 26 px, kontur) çakışıyordu → `.ilg/.ism`; okunaklı beyaz Baloo yazı.
+- **Eğitim 7/9:** "Yeşil kalp" → "Kırmızı can iksiri" (buton artık iksir görseli; EN de güncellendi).
+- **Gardırop ve Mağaza sekmeleri:** fareyle yana kaydırılamıyordu (gizli kaydırma çubuğu). Yeni `hScroll`: fare tekerleği, fareyle sürükleme ve kenarlarda beliren ‹ › okları; dokunmatikte parmakla kaydırma sürüyor.
+- `APP_VER` 12.2.1, service worker `boompuff-v12.2.1`, Android versionCode 19.
+
+## 12.2.0 — Arkadaş sistemi, yeni Arkadaşlarınla Oyna, yeni Mağaza, profil çerçeveleri (Gemini referansları)
+- **Arkadaş sistemi (yeni):**
+  - Her cihazın kalıcı 8 karakterlik **arkadaş kodu** var (`META.p.fid`). Arkadaş listesi cihazda (`META.p.friends`, en fazla 60).
+  - **Ekleme:** kodla ("Arkadaş Ekle"); ya da lobide oyuncuya dokunup oyuncu kartından veya satırdaki (+) ile. Eklenen kişiye "seni arkadaş olarak ekledi — Sen de ekle" kartı çıkar.
+  - **Durumlar:** Çevrimiçi (yeşil: menüde / Lobide), Oyunda (kırmızı, maç süresiyle), Çevrimdışı (gri, son görülme).
+  - **Davet:** "Davet Et" ile arkadaşa oyun daveti gider (KATIL / Hayır penceresi, 30 sn). Odada değilsen otomatik özel oda kurulur. Karşılıklı arkadaşın lobideyse "Katıl" ile doğrudan odasına girilir.
+  - Uygulama açıkken arka planda sunucuya bağlı kalınır (30 sn'de bir kontrol). Ana menüdeki ARKADAŞLAR butonunda çevrimiçi arkadaş sayısı görünür.
+  - **Sunucu (`server.js`):** `profile.fid`, `fstat`, `flook`, `fadd`, `finv` / `finvok`. Durum ve son görülme yalnızca bellekte tutulur. Hız sınırları var. Oda oyuncu listesinde `fid` gönderilir.
+  - **Bilinen sınır:** hesap sistemi açılana kadar kod cihaza bağlı (uygulama silinirse liste ve kod değişir). İzle (seyirci modu) yok.
+- **Arkadaşlarınla Oyna (yeni tasarım):** 3D başlık, "bağlı" göstergesi, oyuncu adı kutusu, büyük Oda oluştur / Odaya katıl, davet kodu kutusu, sunucu bilgisi. Sağda **Arkadaşlarım** paneli; dikey ekranda Oyna / Arkadaşlarım sekmesi. Lobi, oda kurma ve oda listesi aynı kartta, mantık değişmedi.
+- **Mağaza (yeni tasarım):**
+  - 3D MAĞAZA başlığı, altın/elmas sayaçları (+ ilgili sekmeyi açar), renkli sekmeler.
+  - Kurdeleli kartlar: %30 / %20 İNDİRİM, SEZON, POPÜLER, EN AVANTAJLI, YENİ OYUNCU.
+  - Büyük ürün görselleri. 3D satın alma düğmeleri: altın = yeşil, elmas = mavi, gerçek para = gri.
+- **Profil çerçeveleri:**
+  - Gemini paketinden kesilen 5 çerçeve görseli (`assets/shop/fr_*.png`): Altın, Tropik, Alev, Kış Sezonu, Kraliyet. Avatar içte dinamik yuvadadır; TAKILI / TAK / fiyat / SÜRESİ DOLDU rozetleri ayrı UI öğesidir.
+  - Mağaza → Profil, profil düzenleme, profil başlığı, ana menü avatarı, arkadaş listesi, oyuncu kartı ve davet penceresinde aynı bileşen (`frameHtml`, `frameDeco`, `frameCard`) kullanılır.
+- **Görsel üretimi:** `www/assets/shop/_kaynak/cut.html` fuşya zemini siler, çerçeve içini ve rozeti boşaltır. `tools/make-shop-assets.ps1` başsız Edge ile PNG'leri üretir (15 dosya, ~670 KB).
+- **Dil ve sürüm:** EN çevirileri eklendi. `APP_VER` 12.2.0, service worker `boompuff-v12.2.0`, Android versionCode 18.
+
 ## 12.1.2 — Genel kontrol düzeltmeleri
 - **Gardırop kartları:** fiyat bandı negatif kenar boşluğuyla kartın dışına uzatılıyordu; bazı ölçeklerde (yakınlaştırma / ekran yoğunluğu) alttaki satıra biniyordu (ör. Desen sekmesi). Kart artık yatay dolgusuz, bant tam genişlikte; %80–%125 yakınlaştırmada taşma 0 ölçüldü.
 - **Profil › altın/elmas (+):** sonradan atanan genel .tplus işleyicisi profil butonlarını ezip mağazayı profilin ARKASINDA açıyordu. Artık profil kapanıp mağaza doğru sekmede (Altın / Elmas) açılıyor.

@@ -391,9 +391,9 @@ kbd{display:inline-block;min-width:24px;padding:0 6px;border-radius:6px;backgrou
 /* v10.1: kopyala butonu + mobilde sığan davet butonu */
 .ocopy{position:relative;flex:none;width:42px;height:42px;border-radius:12px;background:#eef2f9;color:#22324d;display:flex;align-items:center;justify-content:center;transition:transform .1s,background .2s}.ocopy svg{width:22px;height:22px}.ocopy:active{transform:scale(.9)}.ocopy.ok{background:#dcffe6;color:#17763c}
 .ocok{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translate(-50%,4px);background:#22324d;color:#fff;font-size:12px;font-weight:800;padding:3px 9px;border-radius:9px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.ocopy.ok .ocok{opacity:1;transform:translate(-50%,0)}
-.oinv{display:flex;align-items:center;gap:5px;flex:none}.oinv .sm{display:none}
-@media (max-width:520px){.ocode{gap:6px;padding:8px 8px}.ocode small{display:none}.ocode b{font-size:clamp(19px,6.4vw,30px);letter-spacing:clamp(1px,.6vw,4px);text-align:center}.oinv .lg{display:none}.oinv .sm{display:inline}.oinv{padding:8px 10px}}
-@media (max-width:340px){.oinv .sm{display:none}.ocode small{display:none}}
+.oinv{display:flex;align-items:center;gap:5px;flex:none}.oinv .ism{display:none}
+@media (max-width:520px){.ocode{gap:6px;padding:8px 8px}.ocode small{display:none}.ocode b{font-size:clamp(19px,6.4vw,30px);letter-spacing:clamp(1px,.6vw,4px);text-align:center}.oinv .ilg{display:none}.oinv .ism{display:inline}.oinv{padding:8px 10px}}
+@media (max-width:340px){.oinv .ism{display:none}.ocode small{display:none}}
 .oinfo{font-size:12.5px;font-weight:700;color:#55688a;display:flex;flex-wrap:wrap;gap:4px 10px}.oinfo select{font:700 12px "Baloo 2";border-radius:8px}
 .olist{display:flex;flex-direction:column;gap:6px}
 .opl{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:4px 10px 4px 4px;box-shadow:0 2px 6px rgba(40,80,160,.1)}
@@ -1164,6 +1164,164 @@ body:not(.joyR) #bChatF{left:auto;right:max(8px,env(safe-area-inset-right))}
 .mch{display:flex;align-items:center;justify-content:space-between}.mch b{font:800 14px "Baloo 2",sans-serif;color:#7cff6b}.mch button{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;font:800 16px "Baloo 2",sans-serif}
 @media (orientation:landscape) and (max-height:500px){#bChatF{top:calc(var(--topH,56px) + 12px);height:40px}#mfeed{top:calc(var(--topH,56px) + 58px)}}
 #lbChat{border:2px solid #7ee35d;box-shadow:0 3px 0 #33b04a}.chh{font:800 14px "Baloo 2",sans-serif;color:#1f7a30}
+/* ===== v12.2: PROFİL ÇERÇEVESİ bileşeni — avatar yuvası + üstte şeffaf çerçeve görseli (assets/shop/fr_*.png: 300×340, yuva 150×150 @ 75,95) ===== */
+.bpf{position:relative;display:inline-block;flex:none;width:var(--s,64px);height:var(--s,64px);vertical-align:middle}
+.bpf>.bpfa{display:block;width:100%;height:100%;border-radius:14%;object-fit:cover;background:linear-gradient(#e4eef8,#c9daec)}
+.bpf>.bpff{position:absolute;left:-50%;top:-63.33%;width:200%;height:226.67%;max-width:none;pointer-events:none;z-index:1}
+.bpf.none>.bpfa{box-shadow:0 0 0 calc(var(--s,64px)*.05) #f7c4d8,0 0 0 calc(var(--s,64px)*.08) #fff}
+.tavw{position:relative;display:inline-block;flex:none;line-height:0}.tavw>.bpff{position:absolute;left:-50%;top:-63.33%;width:200%;height:226.67%;max-width:none;pointer-events:none}
+.tavw.hasfr>.tav{border-color:transparent;box-shadow:none;border-radius:8px}
+.pfava>.bpff{position:absolute;left:-50%;top:-63.33%;width:200%;height:226.67%;max-width:none;pointer-events:none;z-index:1}
+.pfava.hasfr{border-radius:16%;box-shadow:none!important}.pfava.hasfr canvas{border-radius:16%}
+/* ortak 3D düğmeler (sosyal + mağaza) */
+.sbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:14px;border:2px solid rgba(255,255,255,.75);color:#fff;font:400 16px/1 "Lilita One","Baloo 2",sans-serif;letter-spacing:.3px;-webkit-text-stroke:2.5px rgba(0,0,0,.22);paint-order:stroke fill;white-space:nowrap;box-shadow:0 4px 0 var(--sh),0 6px 10px rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35)}
+.sbtn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--sh),inset 0 2px 0 rgba(255,255,255,.35)}.sbtn:disabled{filter:grayscale(.8);opacity:.55;transform:none}
+.sbtn svg{width:20px;height:20px;fill:currentColor;flex:none;filter:drop-shadow(0 1px 0 rgba(0,0,0,.25))}
+.sbtn.green{--sh:#1d7a2c;background:linear-gradient(#78e06a,#36b04a 55%,#259a3a)}.sbtn.blue{--sh:#1a4fa8;background:linear-gradient(#6cb8ff,#2f7ef0 55%,#2464d6)}.sbtn.red{--sh:#9a1a2a;background:linear-gradient(#ff7a7a,#e8384a)}.sbtn.gray{--sh:#8b93a8;background:linear-gradient(#e4e8f1,#c4cbdb);color:#4a5672;-webkit-text-stroke:0}
+.sbtn.sm{min-height:32px;padding:0 10px;font-size:14px;border-radius:11px}
+/* ===== v12.2: ARKADAŞLARINLA OYNA ===== */
+#online.mbg{background:url(assets/menu/menu_bg_port.webp) center/cover,#1f5a33;touch-action:auto}
+#online.mbg:before{content:'';position:absolute;inset:0;background:rgba(10,40,20,.3);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#online .on2{position:relative;z-index:1;max-width:1000px!important;width:min(1000px,97vw);height:calc(100dvh - 20px)!important;max-height:none;display:flex;flex-direction:column;overflow:hidden;padding:10px 14px 12px!important;gap:8px;background:linear-gradient(#fdf6e6,#f6ead0)!important;border:3px solid #fff!important;border-radius:30px!important;box-shadow:0 18px 50px rgba(10,40,20,.45),inset 0 2px 0 #fff!important}
+.onh{display:flex;align-items:center;gap:10px;flex:none}
+.onttl{flex:1;min-width:0;text-align:center;font:400 clamp(20px,5.6vw,40px)/1 "Lilita One","Baloo 2",sans-serif;letter-spacing:.5px;background:linear-gradient(#ffe27a,#ffb02e 55%,#f08a1c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 0 0 #b8213f) drop-shadow(-2px 0 0 #b8213f) drop-shadow(0 2px 0 #b8213f) drop-shadow(0 -2px 0 #b8213f) drop-shadow(0 4px 0 #7a1028) drop-shadow(0 6px 6px rgba(0,0,0,.25));white-space:nowrap}
+#online .onst{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 8px;border-radius:18px;background:#e3e7ef;color:#6b7690;font:800 13px/1 "Baloo 2",sans-serif;border:2px solid #fff;box-shadow:0 2px 0 #b9c1d2}
+#online .onst:before{content:'';width:11px;height:11px;border-radius:50%;background:#9aa3b8;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+#online .onst.ok{background:linear-gradient(#5fdc7a,#2fb04f);color:#fff;box-shadow:0 2px 0 #1d7a33,0 0 12px rgba(80,220,120,.55)}#online .onst.ok:before{background:#b8ffcb;box-shadow:0 0 6px #e8fff0}
+#online .onst.ok:after{content:'';width:20px;height:16px;margin-left:2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 19' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M2 7a14 14 0 0 1 20 0M5.5 10.8a9 9 0 0 1 13 0M9 14.4a4 4 0 0 1 6 0'/%3E%3Ccircle cx='12' cy='17' r='1.6' fill='%23fff' stroke='none'/%3E%3C/svg%3E") center/contain no-repeat}
+.ontabs{display:none;flex:none;gap:6px;padding:4px;border-radius:16px;background:#ecdcbc;box-shadow:inset 0 2px 4px rgba(90,60,20,.15)}
+.ontabs button{flex:1;min-height:40px;border-radius:12px;background:transparent;color:#6b5434;font:800 15px "Baloo 2",sans-serif;display:flex;align-items:center;justify-content:center;gap:6px}
+.ontabs button.on{background:linear-gradient(#fff,#fbf1dc);color:#2c2340;box-shadow:0 3px 0 #d2b98a}
+.ontabs em{min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#2fb04f;color:#fff;font:800 12px/20px "Baloo 2",sans-serif;font-style:normal}
+.onbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;overflow:hidden}
+.onmain{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 4px 8px}
+.on2 .opane{gap:12px}
+.onbox{background:#fffaf0;border:2px solid #efe0c2;border-radius:20px;padding:10px 14px;box-shadow:0 3px 0 #e6d3ad,0 6px 14px rgba(90,60,20,.08)}
+.on2 .olab{display:flex;flex-direction:column;gap:6px;color:#2c2340;font:400 18px/1.1 "Lilita One","Baloo 2",sans-serif;letter-spacing:.3px}
+.onnw{position:relative;display:block}.onnw i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:18px;pointer-events:none;opacity:.7}
+.on2 .olab input,.on2 .orow input{margin:0;padding:10px 14px;border-radius:14px;border:2px solid #e2d0aa;background:#fbf2df;font:700 20px "Baloo 2",sans-serif;color:#2c2340;box-shadow:inset 0 2px 4px rgba(90,60,20,.1)}
+.on2 .olab input{padding-right:44px}
+.onbt{display:block;margin-bottom:6px;color:#2c2340;font:400 18px/1.1 "Lilita One","Baloo 2",sans-serif;letter-spacing:.3px}
+.on2 .orow{gap:10px}.on2 .orow input{flex:1;min-width:0;font-size:19px}.on2 .orow input::placeholder{color:#c9b48c}
+.on2 .obtn{flex:none;min-height:46px;padding:0 18px;border-radius:14px;background:linear-gradient(#4a4f9a,#2c2f72);color:#fff;font:400 18px "Lilita One","Baloo 2",sans-serif;border:2px solid #fff;box-shadow:0 4px 0 #191b48,0 6px 10px rgba(0,0,0,.2)}
+.on2 .ogrid{gap:14px}
+.on2 .obig{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;padding:8px 10px;white-space:nowrap;border-radius:20px;border:3px solid rgba(255,255,255,.85);font:400 clamp(16px,2.3vw,23px)/1 "Lilita One","Baloo 2",sans-serif;letter-spacing:.3px;-webkit-text-stroke:3px rgba(0,0,0,.18);paint-order:stroke fill;background:linear-gradient(#ff6a8a,#ef2d5a 55%,#d81e4a);box-shadow:0 6px 0 #9a1034,0 10px 18px rgba(160,20,60,.3),inset 0 3px 0 rgba(255,255,255,.35)}
+.on2 .oinv{font:800 15px/1.1 "Baloo 2",sans-serif!important;-webkit-text-stroke:0!important;letter-spacing:.2px;color:#fff;padding:0 14px!important;gap:6px;background:linear-gradient(#6cb8ff,#2f7ef0)!important;box-shadow:0 4px 0 #1a4fa8,0 6px 10px rgba(0,0,0,.2)!important;text-shadow:0 1px 0 rgba(0,0,0,.2)}.on2 .oinv .ic{font-size:17px}@media (max-width:1100px){.on2 .oinv .ilg{display:none}.on2 .oinv .ism{display:inline}}
+.tavw{margin:4px 8px 0 6px}
+.on2 .obig.alt{background:linear-gradient(#8a8aff,#5a5cf0 55%,#4648d8);box-shadow:0 6px 0 #2a2a9a,0 10px 18px rgba(50,40,180,.3),inset 0 3px 0 rgba(255,255,255,.35)}
+.on2 .obig:active{transform:translateY(3px)}.obi{-webkit-text-stroke:0;font-size:1.05em}
+.onsrv b{display:block;color:#2c2340;font:800 14px/1.25 "Baloo 2",sans-serif}.onsrv .onote{display:block;margin-top:3px;font-size:12.5px;color:#5d5470}.onsrv .osrv{margin-top:6px}
+/* Arkadaşlarım paneli */
+.frpanel{position:relative;min-height:0;display:flex;flex-direction:column;gap:8px;margin-top:16px;padding:22px 10px 10px;background:#fffaf0;border:2px solid #efe0c2;border-radius:22px;box-shadow:0 3px 0 #e6d3ad,0 6px 14px rgba(90,60,20,.08)}
+.frttl{position:absolute;top:-19px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:5px 22px 6px;white-space:nowrap;background:linear-gradient(#fff3d6,#f6dca8);border:2px solid #e6c88a;border-radius:10px;box-shadow:0 3px 0 #c9a560;font:400 21px/1 "Lilita One","Baloo 2",sans-serif;color:#4a3324;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+.frme{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:14px;background:#f3ead6}.frme small{font:800 11px "Baloo 2",sans-serif;color:#8a7650;text-transform:uppercase}
+.frme b{flex:1;font:400 20px/1 "Lilita One","Baloo 2",sans-serif;letter-spacing:2px;color:#2c2340;-webkit-user-select:all;user-select:all}
+.frcopy{width:36px;height:36px;border-radius:11px;background:#fff;box-shadow:0 2px 0 #d8c69e;font-size:17px}
+.fradd{display:flex;gap:8px}.fradd input{flex:1;min-width:0;padding:8px 12px;border-radius:13px;border:2px solid #e2d0aa;background:#fbf2df;font:700 16px "Baloo 2",sans-serif;letter-spacing:2px;text-transform:uppercase;color:#2c2340}.fradd input::placeholder{letter-spacing:1px;color:#c9b48c}
+.fradd .sbtn{font-size:15px;padding:0 12px}
+.frlist{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:20px;padding:14px 2px 6px}
+.frg{position:relative;padding:16px 8px 6px;border-radius:18px;border:3px solid var(--bd);background:var(--bg);box-shadow:0 3px 0 var(--sh)}
+.frg.g-on{--bd:#7fd98a;--bg:#e4f8e4;--sh:#b5e3b8;--hd:linear-gradient(#5fdc7a,#2fb04f);--hs:#1d7a33}
+.frg.g-game{--bd:#f59a9a;--bg:#fde6e6;--sh:#efbcbc;--hd:linear-gradient(#ff7a6a,#e8384a);--hs:#9a1a2a}
+.frg.g-off{--bd:#b9c1d2;--bg:#e6e9f0;--sh:#c8cedb;--hd:linear-gradient(#a8b1c4,#7d879e);--hs:#555e74}
+.frgh{position:absolute;top:-15px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:3px 16px 4px;border-radius:14px;background:var(--hd);border:2px solid #fff;box-shadow:0 3px 0 var(--hs);color:#fff;font:400 16px/1.1 "Lilita One","Baloo 2",sans-serif;white-space:nowrap;-webkit-text-stroke:2px rgba(0,0,0,.18);paint-order:stroke fill}
+.frgh:before{content:'';width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 2px rgba(0,0,0,.12)}
+.frr{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1.5px solid rgba(0,0,0,.07);cursor:pointer}.frr:last-child{border-bottom:0}
+.frr .bpf{--s:40px;margin:0 10px 0 6px}.frr .bpf.none{margin:0 4px 0 2px}
+.frn{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.frn b{font:400 18px/1.1 "Lilita One","Baloo 2",sans-serif;color:#2c2340;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.frst{display:inline-block;padding:1px 9px 2px;border-radius:9px;border:2px solid currentColor;font:700 12.5px/1.25 "Baloo 2",sans-serif;white-space:nowrap;background:rgba(255,255,255,.55)}
+.frst.on{color:#23934a}.frst.lobby{color:#23934a}.frst.game{color:#d62a3c}.frst.off{color:#6b7690}
+.frr .sbtn{flex:none}
+.frempty{padding:16px 10px;text-align:center;color:#6b5e48;font:600 13.5px/1.35 "Baloo 2",sans-serif}.frempty b{display:block;font:400 17px "Lilita One","Baloo 2",sans-serif;color:#2c2340;margin-bottom:4px}
+/* lobide: oyuncuya dokun → kart; arkadaş ekle (+) */
+.on2 .opl{cursor:pointer}.opl .oadd{flex:none;width:32px;height:32px;border-radius:10px;background:linear-gradient(#fff,#f3e4ee);border:2px solid #e8b8d0;color:#c0407a;font:900 20px/1 "Baloo 2",sans-serif;box-shadow:0 2px 0 #d898b8}
+.opl em.fr{background:#e4f8e4;color:#1d7a33}
+/* oyuncu kartı + davet */
+#pcard,#finv{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,20,40,.5)}#pcard.hidden,#finv.hidden{display:none}
+#finv{background:rgba(10,20,40,.35);z-index:65}
+.pcc{position:relative;width:min(340px,92vw);display:flex;flex-direction:column;align-items:center;gap:6px;padding:46px 18px 16px;border-radius:26px;background:linear-gradient(#fffaf0,#f6ead0);border:3px solid #fff;box-shadow:0 14px 40px rgba(0,0,0,.4);text-align:center;animation:pcIn .25s ease-out}
+@keyframes pcIn{from{transform:scale(.85);opacity:0}}
+.pcc .tpx{position:absolute;top:10px;right:10px}
+.pcav{margin:6px 0 10px}.pcav .bpf{--s:84px}
+.pcc>b{font:400 24px/1.1 "Lilita One","Baloo 2",sans-serif;color:#2c2340}.pcc>small{font:700 13px/1.3 "Baloo 2",sans-serif;color:#6b5e48}
+.pcb{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px;width:100%}.pcb .sbtn{flex:1 1 130px}
+.fihd{font:800 12px "Baloo 2",sans-serif!important;letter-spacing:1px;color:#c0407a!important}
+@media (orientation:portrait),(max-width:700px){
+ .ontabs{display:flex}.onbody{display:block;overflow:hidden;position:relative}
+ .onbody>.onmain,.onbody>.frpanel{height:100%}.onbody.fr>.onmain{display:none}.onbody:not(.fr)>.frpanel{display:none}
+ .frpanel{margin-top:22px;height:calc(100% - 22px)!important}
+ .onh{flex-wrap:wrap;justify-content:space-between;row-gap:4px}.onttl{order:3;flex-basis:100%;font-size:clamp(22px,7.4vw,34px)}}
+@media (orientation:landscape) and (max-height:520px){.onttl{font-size:26px}.on2 .obig{min-height:52px;font-size:19px}.onbox{padding:7px 12px}.on2 .olab input,.on2 .orow input{padding:6px 12px;font-size:17px}.on2 .opane{gap:9px}.frttl{font-size:18px}.frr .bpf{--s:34px}.frn b{font-size:16px}#online .on2{padding:8px 12px 10px!important}
+ .frpanel{gap:5px;padding-top:16px}.frme{padding:2px 4px 2px 10px}.frme b{font-size:16px}.frcopy{width:30px;height:30px;font-size:14px}.fradd input{padding:4px 10px;font-size:14px}.fradd .sbtn{min-height:32px;font-size:14px}.frlist{gap:16px;padding-top:12px}.frr{padding:4px}}
+@media (max-width:420px){.on2 .ogrid{grid-template-columns:1fr 1fr;gap:10px}.on2 .obig{flex-direction:column;gap:2px;min-height:76px;font-size:18px}.on2 .obtn{padding:0 12px;font-size:16px}.frr .sbtn.sm{padding:0 8px;font-size:13px}}
+/* ===== v12.2: YENİ MAĞAZA ===== */
+#shop.mbg{background:url(assets/menu/menu_bg_port.webp) center/cover,#1f5a33;touch-action:auto}
+#shop.mbg:before{content:'';position:absolute;inset:0;background:rgba(10,40,20,.3);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#shop .sh2{position:relative;z-index:1;max-width:1040px!important;width:min(1040px,97vw);height:calc(100dvh - 20px)!important;max-height:none;padding:10px 14px 10px!important;gap:6px;background:rgba(246,238,214,.86)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:3px solid rgba(255,255,255,.9)!important;border-radius:30px!important;box-shadow:0 18px 50px rgba(10,40,20,.45),inset 0 2px 0 #fff!important}
+.shh{display:flex;align-items:center;gap:10px;flex:none;padding:2px 2px 4px}
+.shttl{flex:1;min-width:0;font:400 clamp(30px,8vw,50px)/1 "Lilita One","Baloo 2",sans-serif;letter-spacing:1px;background:linear-gradient(#ffe9a0,#ffbf3a 50%,#f08a1c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 0 0 #c42a52) drop-shadow(-2px 0 0 #c42a52) drop-shadow(0 2px 0 #c42a52) drop-shadow(0 -2px 0 #c42a52) drop-shadow(0 5px 0 #7a1030) drop-shadow(0 7px 6px rgba(0,0,0,.25))}
+.shcur{display:flex;gap:16px;flex:none}
+.shc{position:relative;display:flex;align-items:center;gap:6px;height:40px;padding:0 4px 0 30px;border-radius:22px;background:linear-gradient(#3a3f7a,#2a2d5e);border:3px solid #f0c048;box-shadow:0 3px 0 #a87a12,0 6px 10px rgba(0,0,0,.25)}
+.shc.gem{border-color:#f0c048}
+.shc img{position:absolute;left:-16px;top:50%;transform:translateY(-50%);width:46px;height:46px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35))}
+.shc>b{min-width:44px;text-align:center;font:400 20px/1 "Lilita One","Baloo 2",sans-serif;color:#fff;letter-spacing:.5px}
+.shadd{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#ffe27a,#f5a623);color:#8a4a00;font:900 22px/1 "Baloo 2",sans-serif;border:2px solid #fff3c0;box-shadow:0 2px 0 #a86a08}
+.shadd:active{transform:translateY(2px)}
+.sh2 #shTabs{gap:10px;padding:6px 2px 10px}
+.sh2 #shTabs button{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:16px;font:400 17px/1 "Lilita One","Baloo 2",sans-serif;letter-spacing:.3px;color:var(--tc);background:var(--tb);border:2px solid var(--td);box-shadow:0 4px 0 var(--td);transition:transform .1s}
+.sh2 #shTabs button i{font-style:normal;font-size:20px;line-height:1;display:flex}.sh2 #shTabs button i img{width:24px;height:24px}
+.sh2 #shTabs button.on{color:#fff;background:var(--ta);border-color:#fff;box-shadow:0 4px 0 var(--td),0 0 0 3px var(--tg),0 6px 14px rgba(0,0,0,.2);-webkit-text-stroke:2.5px rgba(0,0,0,.2);paint-order:stroke fill}
+.t-daily{--tc:#b8600a;--tb:#ffe4b0;--td:#e0a050;--ta:linear-gradient(#ffc04a,#f58a1c);--tg:#ffd88a}
+.t-boost{--tc:#7a3fc0;--tb:#eadcff;--td:#b89ae8;--ta:linear-gradient(#c08aff,#8a4de8);--tg:#d8c0ff}
+.t-cos{--tc:#c0502a;--tb:#ffdcc8;--td:#f0a888;--ta:linear-gradient(#ffa070,#ef6a3a);--tg:#ffc8a8}
+.t-prof{--tc:#3a62b8;--tb:#dce8ff;--td:#9ab8ec;--ta:linear-gradient(#7aa8ff,#3f6fe0);--tg:#b8d0ff}
+.t-gem{--tc:#1a7aa8;--tb:#d4f2ff;--td:#88cce8;--ta:linear-gradient(#5fd0ff,#1f9ae0);--tg:#a8e4ff}
+.t-gold{--tc:#a87200;--tb:#fff0b8;--td:#e8c460;--ta:linear-gradient(#ffd84a,#f0a812);--tg:#ffe68a}
+.sh2 #shList{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:30px 18px;padding:24px 8px 12px;align-content:start}
+.sh2 .si{min-height:auto;padding:34px 14px 14px;gap:4px;border-radius:24px;background:linear-gradient(#fffdf7,#fbf2df);border:3px solid #fff;box-shadow:0 5px 0 #e2cfa6,0 10px 18px rgba(90,60,20,.14);justify-content:flex-start}
+.sh2 .si.rare{box-shadow:0 5px 0 #b8a2f0,0 0 0 3px #d8c8ff,0 10px 18px rgba(90,60,160,.18)}.sh2 .si.leg{box-shadow:0 5px 0 #e0a100,0 0 0 3px #ffd23f,0 0 20px rgba(255,200,0,.45)}
+.sh2 .si.season{background:linear-gradient(#f4f0ff,#dfe8ff);box-shadow:0 0 0 3px #c08aff,0 0 0 6px #8adcff,0 0 22px rgba(160,120,255,.55),0 10px 18px rgba(60,40,140,.2)}
+.sh2 .si .simg{display:flex;align-items:center;justify-content:center;width:100%;height:clamp(96px,20vh,132px);margin:0 0 6px}
+.sh2 .si .simg img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 4px rgba(0,0,0,.18))}
+.sh2 .si .simg img.av{width:auto;height:100%;border-radius:0}
+.sh2 .si .simg .sic{font-size:64px}
+.sh2 .si b{min-height:1.2em;font:400 clamp(17px,2.2vw,21px)/1.1 "Lilita One","Baloo 2",sans-serif;color:#1e2a5a;letter-spacing:.2px}
+.sh2 .si small{min-height:2.5em;font:600 13.5px/1.25 "Baloo 2",sans-serif;color:#8a6a3a}.sh2 .si.season small{color:#4a5ab0}
+.sh2 .si .sb2{margin-top:auto;min-height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:6px;font:400 22px/1 "Lilita One","Baloo 2",sans-serif;letter-spacing:.3px;border:2px solid rgba(255,255,255,.8);color:#fff;-webkit-text-stroke:3px rgba(0,0,0,.2);paint-order:stroke fill;background:linear-gradient(#78e06a,#36b04a 55%,#259a3a);box-shadow:0 5px 0 #1d7a2c,0 8px 12px rgba(0,0,0,.15),inset 0 3px 0 rgba(255,255,255,.35)}
+.sh2 .si .sb2.gem{background:linear-gradient(#6cb8ff,#2f7ef0 55%,#2464d6);box-shadow:0 5px 0 #1a4fa8,0 8px 12px rgba(0,0,0,.15),inset 0 3px 0 rgba(255,255,255,.35)}
+.sh2 .si .sb2.money{background:linear-gradient(#f2f3fa,#d2d6e8);color:#3a3f6a;-webkit-text-stroke:0;box-shadow:0 5px 0 #a4aac4,0 8px 12px rgba(0,0,0,.12),inset 0 3px 0 #fff}
+.sh2 .si .sb2:disabled{background:linear-gradient(#eceff5,#d7dce7);color:#7a849c;-webkit-text-stroke:0;box-shadow:0 4px 0 #b9c0d0;font-size:18px}
+.sh2 .si .sb2.own{background:linear-gradient(#e4f8e4,#c4ecc8);color:#1d7a33;box-shadow:0 4px 0 #8fcf98}
+.sb2 .ci{width:30px;height:30px;flex:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.sh2 .si:active{transform:none}
+/* kurdele rozetleri */
+.rib{position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:2;padding:5px 22px 7px;white-space:nowrap;color:#fff;font:400 16px/1 "Lilita One","Baloo 2",sans-serif;letter-spacing:.5px;-webkit-text-stroke:2.5px rgba(0,0,0,.18);paint-order:stroke fill;background:linear-gradient(#ff5a5a,#d8202e);border-radius:4px;box-shadow:0 3px 0 #8a0f1a;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
+.rib:before,.rib:after{content:'';position:absolute;top:8px;width:18px;height:100%;background:#a8141f;z-index:-1}
+.rib:before{left:-12px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,38% 50%)}.rib:after{right:-12px;clip-path:polygon(0 0,100% 0,62% 50%,100% 100%,0 100%)}
+.rib.season{background:linear-gradient(#ff5aa8,#d81e78);box-shadow:0 3px 0 #8a0f4a}.rib.season:before,.rib.season:after{background:#a8145a}
+.rib.new{background:linear-gradient(#ff8ac8,#e84a9a);box-shadow:0 3px 0 #9a1a5a}.rib.new:before,.rib.new:after{background:#b8306f}
+.rib.best{background:linear-gradient(#ffb03a,#e8781a);box-shadow:0 3px 0 #8a4008}.rib.best:before,.rib.best:after{background:#b0560c}
+/* profil çerçeve kartları (mağaza → Profil + profil düzenleme) */
+.frc{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 10px;border-radius:22px;background:linear-gradient(#fffdf7,#fbf2df);border:3px solid #fff;box-shadow:0 5px 0 #e2cfa6,0 10px 18px rgba(90,60,20,.12);cursor:pointer;color:#1e2a5a;min-width:0}
+.frc{--s:min(92px,24vw)}.frc .bpf{margin:calc(var(--s)*.62) 0 calc(var(--s)*.12)}#pfFrList .frc{--s:62px;padding:8px 4px 8px}#pfFrList{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}#pfFrList .frbadge{font-size:14px}#pfFrList .frc>b{font-size:13px}
+.pfava .pfavb{z-index:2}
+.hsw{position:relative;flex:none;min-width:0;max-width:100%}
+.hsa{position:absolute;top:50%;z-index:5;width:34px;height:34px;margin-top:-17px;border-radius:50%;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#7ab0ff,#2f5fe0);border:3px solid #fff;box-shadow:0 3px 0 #1c3a9a,0 4px 10px rgba(0,0,0,.3);color:#fff;cursor:pointer}
+.hsa svg{width:16px;height:16px;fill:currentColor}.hsa.on{display:flex}.hsa.l{left:-6px}.hsa.r{right:-6px}.hsa:active{transform:translateY(2px)}
+.hsw>#shTabs,.hsw>#wdTabs{cursor:grab}
+.frb{position:absolute;top:-6px;right:-6px;z-index:3;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:linear-gradient(#5fdc7a,#2fb04f);border:2px solid #fff;color:#fff;font:800 12px/18px "Baloo 2",sans-serif;font-style:normal;text-align:center;box-shadow:0 2px 0 #1d7a33}.frb.hidden{display:none}
+.frc.on{background:linear-gradient(#f2fff6,#d8f8e4);box-shadow:0 0 0 3px #2fc46a,0 5px 0 #1d9a4a,0 0 18px rgba(47,196,106,.4)}
+.frc.lock .bpf{filter:grayscale(.85) brightness(.95)}
+.frbadge{position:relative;z-index:2;margin-top:calc(var(--s,92px)*-.3);display:inline-flex;align-items:center;gap:4px;padding:3px 12px 4px;border-radius:12px;border:2px solid #fff;color:#fff;font:400 17px/1 "Lilita One","Baloo 2",sans-serif;-webkit-text-stroke:2.5px rgba(0,0,0,.2);paint-order:stroke fill;white-space:nowrap;box-shadow:0 3px 0 var(--sh),0 4px 8px rgba(0,0,0,.2);background:var(--bg)}
+.frbadge img{width:22px;height:22px}
+.frbadge.on{--bg:linear-gradient(#5ee08a,#22a957);--sh:#157a3a}.frbadge.use{--bg:linear-gradient(#7aa8ff,#3f6fe0);--sh:#1c3a9a}.frbadge.gold{--bg:linear-gradient(#ffd84a,#e8a012);--sh:#9a6a00}.frbadge.gem{--bg:linear-gradient(#5fa8ff,#2f6fe0);--sh:#1a3f9a}.frbadge.royal{--bg:linear-gradient(#b07aff,#7a3fe0);--sh:#4a1f9a}.frbadge.lock{--bg:linear-gradient(#a8b1c4,#7d879e);--sh:#555e74}
+.frc>b{font:400 clamp(14px,2vw,18px)/1.1 "Lilita One","Baloo 2",sans-serif;text-align:center}
+.frgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.sh2 #shList .frc,#pfFrList .frc{min-height:auto}.sh2 #shList>*{min-height:auto}
+.shsec{grid-column:1/-1;margin:4px 0 -14px;font:400 19px "Lilita One","Baloo 2",sans-serif;color:#5a4428;letter-spacing:.4px}
+.sh2 .shnote{font:600 14px "Baloo 2",sans-serif;color:#7a6440}.sh2 .shnote:before,.sh2 .shnote:after{content:' ✦ ';color:#e0b84a}
+@media (orientation:portrait){.rib{font-size:13px;padding:4px 12px 6px;max-width:94%}.rib:before,.rib:after{width:12px;top:6px}.rib:before{left:-8px}.rib:after{right:-8px}.sh2 .si small{font-size:12px}.frc{--s:min(84px,21vw)}.sh2 #shList{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 12px;padding:22px 2px 10px}.sh2 .si{padding:30px 10px 12px}.sh2 .si .sb2{min-height:44px;font-size:19px}.shh{flex-wrap:wrap}.shttl{flex-basis:100%;text-align:center;order:0}.shcur{order:1;flex:1;justify-content:center;gap:22px}.shh .wdx{order:2;position:absolute;top:10px;right:12px}.sh2 #shTabs button{padding:7px 12px;font-size:15px}}
+@media (orientation:landscape) and (max-height:520px){.shttl{font-size:30px}.sh2 #shTabs{padding:4px 2px 8px}.sh2 #shTabs button{padding:6px 12px;font-size:15px}.sh2 .si .simg{height:84px}.sh2 #shList{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 12px}.sh2 .si{padding:28px 10px 10px}.sh2 .si small{min-height:2.4em;font-size:12.5px}.sh2 .si .sb2{min-height:42px;font-size:19px}.shc{height:34px}.shc img{width:38px;height:38px}}
 </style>
 </head>
 <body>
@@ -1231,7 +1389,7 @@ document.getElementById('bootSkip').onclick=function(){window.__bootDone=1;var b
       <path d="M0 318 Q300 300 600 318 T1200 312 V420 H0Z" fill="url(#tSea)"/><path d="M0 330 Q150 322 300 332 T600 330 T900 334 T1200 328" stroke="#bff0ff" stroke-width="4" fill="none" opacity=".7"/>
       <path d="M0 420 V372 Q260 340 600 356 T1200 360 V420Z" fill="#7cd85e"/><path d="M0 420 V392 Q300 376 600 388 T1200 386 V420Z" fill="#4fb84a"/></svg></div>
   <header class="ttop">
-    <button class="tprof" id="mProf" title="Oyuncu profili"><img id="mAv" class="tav" alt=""><span class="tpn"><b id="mpNm">Oyuncu</b><span class="tlvl"><em>SV <b id="mpLv">1</b></em><i class="mxp"><i id="mpXp"></i></i></span></span></button>
+    <button class="tprof" id="mProf" title="Oyuncu profili"><span class="tavw" id="mAvW"><img id="mAv" class="tav" alt=""></span><span class="tpn"><b id="mpNm">Oyuncu</b><span class="tlvl"><em>SV <b id="mpLv">1</b></em><i class="mxp"><i id="mpXp"></i></i></span></span></button>
     <div class="tcur"><span class="tc gold"><i><img class="uico" src="assets/ui/i_gold.png" alt="" draggable="false"></i><b id="mpGold">0</b><button class="tplus" data-shop="gold" aria-label="Altın satın al">+</button></span><span class="tc gem"><i><img class="uico" src="assets/ui/i_gem.png" alt="" draggable="false"></i><b id="mpGem">0</b><button class="tplus" data-shop="gem" aria-label="Elmas satın al">+</button></span></div>
     <div class="ticons"><span class="tnet" id="mNet" title="Bağlantı durumu" role="status"><i></i></span><button id="bLang" class="tib" type="button" aria-label="Dil / Language"><b id="bLangT">TR</b></button><button class="tib" id="bSet" type="button" aria-label="Ayarlar"><img class="uico" src="assets/ui/i_gear.png" alt="" draggable="false"></button></div>
   </header>
@@ -1290,9 +1448,10 @@ document.getElementById('bootSkip').onclick=function(){window.__bootDone=1;var b
 
 <!-- v11: mağaza, ayarlar, başlangıç karakteri seçimi -->
 <div id="shop" class="overlay mbg hidden">
-  <div class="mcard scard">
-    <div class="whead"><b>MAĞAZA</b><span class="tc sm">🪙 <b id="shGold">0</b></span><span class="tc sm">💎 <b id="shGem">0</b></span><button class="xb" id="shClose" type="button">✕</button></div>
-    <div id="shTabs"><button data-t="daily" class="on" type="button">⭐ Günün Fırsatları</button><button data-t="boost" type="button">🎯 Avantaj</button><button data-t="cos" type="button">👑 Kostüm & Efekt</button><button data-t="prof" type="button">🖼️ Profil</button><button data-t="gem" type="button">💎 Elmas</button><button data-t="gold" type="button">🪙 Altın</button></div>
+  <!-- v12.2: yeni MAĞAZA — 3D başlık, altın/elmas sayaçları (+), renkli sekmeler, kurdeleli ürün kartları -->
+  <div class="mcard scard sh2">
+    <div class="shh"><b class="shttl">MAĞAZA</b><span class="shcur"><span class="shc gold"><img src="assets/ui/i_gold.png" alt="" draggable="false"><b id="shGold">0</b><button class="shadd" data-st="gold" type="button" aria-label="Altın satın al">+</button></span><span class="shc gem"><img src="assets/ui/i_gem.png" alt="" draggable="false"><b id="shGem">0</b><button class="shadd" data-st="gem" type="button" aria-label="Elmas satın al">+</button></span></span><button class="wdx" id="shClose" type="button" aria-label="Kapat">✕</button></div>
+    <div id="shTabs"><button data-t="daily" class="on t-daily" type="button"><i>⭐</i>Günün Fırsatları</button><button data-t="boost" class="t-boost" type="button"><i><img src="assets/shop/ic_target.png" alt=""></i>Avantaj</button><button data-t="cos" class="t-cos" type="button"><i>👑</i>Kostüm &amp; Efekt</button><button data-t="prof" class="t-prof" type="button"><i>🖼️</i>Profil</button><button data-t="gem" class="t-gem" type="button"><i><img src="assets/ui/i_gem.png" alt=""></i>Elmas</button><button data-t="gold" class="t-gold" type="button"><i><img src="assets/ui/i_gold.png" alt=""></i>Altın</button></div>
     <div id="shList"></div>
     <small class="shnote" id="shNote"></small>
   </div>
@@ -1495,14 +1654,18 @@ document.getElementById('bootSkip').onclick=function(){window.__bootDone=1;var b
 </div>
 <!-- v10: ARKADAŞLARINLA OYNA (online oda sistemi) -->
 <div id="online" class="overlay mbg hidden">
-  <div class="mcard ocard">
-    <div class="whead"><b>ARKADAŞLARINLA OYNA</b><span class="onst" id="onSt">bağlı değil</span><button class="xb" id="onClose">✕</button></div>
+  <!-- v12.2: yeni ARKADAŞLARINLA OYNA — solda oda işlemleri, sağda Arkadaşlarım (dikey ekranda sekmeyle) -->
+  <div class="mcard ocard on2">
+    <div class="onh"><span class="onst" id="onSt">bağlı değil</span><b class="onttl">ARKADAŞLARINLA OYNA</b><button class="wdx" id="onClose" type="button" aria-label="Kapat">✕</button></div>
+    <div class="ontabs" id="onTabs" role="tablist"><button data-v="play" class="on" type="button">🎮 Oyna</button><button data-v="fr" type="button">👥 Arkadaşlarım<em id="onFrN" class="hidden">0</em></button></div>
+    <div class="onbody" id="onBody">
+    <div class="onmain">
     <div id="onHome" class="opane">
-      <label class="olab">Oyuncu adın<input id="onName" maxlength="14" autocomplete="off"></label>
-      <div class="ogrid"><button class="obig" id="onCreateBtn">➕ Oda oluştur</button><button class="obig alt" id="onListBtn">🚪 Odaya katıl</button></div>
-      <div class="orow"><input id="onCode" maxlength="6" placeholder="DAVET KODU" autocomplete="off" autocapitalize="characters"><button class="obtn" id="onJoinCode">Kodla katıl</button></div>
-      <details class="osrv"><summary>Sunucu</summary><input id="onUrl" placeholder="wss://boompuff.onrender.com" autocomplete="off"><small>Varsayılan sunucu otomatik kullanılır; yalnızca farklı bir sunucu için değiştirin. Boş bırakırsanız varsayılana döner.</small></details>
-      <small class="onote">Online maçta oda sahibinin cihazı oyunu yönetir; herkesin internet bağlantısı gerekir. Yerel çok oyunculu mod ayrı ve çevrimdışı çalışmaya devam eder.</small>
+      <div class="onbox"><label class="olab"><span>🎮 Oyuncu adın</span><span class="onnw"><input id="onName" maxlength="14" autocomplete="off"><i>✏️</i></span></label></div>
+      <div class="ogrid"><button class="obig" id="onCreateBtn"><span class="obi">➕</span>Oda oluştur</button><button class="obig alt" id="onListBtn"><span class="obi">🚪</span>Odaya katıl</button></div>
+      <div class="onbox"><b class="onbt">Davet Kodu Gir</b><div class="orow"><input id="onCode" maxlength="6" placeholder="DAVET KODU" autocomplete="off" autocapitalize="characters"><button class="obtn" id="onJoinCode">Kodla katıl</button></div></div>
+      <div class="onbox onsrv"><b>🗄️ Sunucu: otomatik — arkadaşlarına adres göndermen gerekmez</b><small class="onote">Online maçta oda sahibinin cihazı oyunu yönetir; herkesin internet bağlantısı gerekir. Yerel çok oyunculu mod ayrı ve çevrimdışı çalışır.</small>
+      <details class="osrv"><summary>Sunucu</summary><input id="onUrl" placeholder="wss://boompuff.onrender.com" autocomplete="off"><small>Varsayılan sunucu otomatik kullanılır; yalnızca farklı bir sunucu için değiştirin. Boş bırakırsanız varsayılana döner.</small></details></div>
     </div>
     <div id="onCreate" class="opane hidden">
       <div class="mrow"><div class="mlab">Oyun türü</div><div class="mseg" id="ocMode"><button data-v="classic" class="on">Klasik</button><button data-v="team">👥 Takım Savaşı</button><button data-v="dm">⚔️ 1v1 Ölüm Maçı</button></div></div>
@@ -1515,15 +1678,26 @@ document.getElementById('bootSkip').onclick=function(){window.__bootDone=1;var b
     </div>
     <div id="onList" class="opane hidden"><div id="olRooms" class="olist"></div><div class="ogrid"><button class="obig alt" id="olBack">Geri</button><button class="obig alt" id="olRef">Yenile</button></div></div>
     <div id="onLobby" class="opane hidden">
-      <div class="ocode"><small>DAVET KODU</small><b id="olCode">------</b><button class="ocopy" id="olCopy" type="button" title="Kodu kopyala" aria-label="Davet kodunu kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg><span class="ocok" id="olCopied">Kopyalandı!</span></button><button class="obtn oinv" id="olInvite" type="button" aria-label="Arkadaş davet et"><span class="ic">📨</span><span class="lg">Arkadaş davet et</span><span class="sm">Davet Et</span></button></div>
+      <div class="ocode"><small>DAVET KODU</small><b id="olCode">------</b><button class="ocopy" id="olCopy" type="button" title="Kodu kopyala" aria-label="Davet kodunu kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg><span class="ocok" id="olCopied">Kopyalandı!</span></button><button class="obtn oinv" id="olInvite" type="button" aria-label="Arkadaş davet et"><span class="ic">📨</span><span class="ilg">Arkadaş davet et</span><span class="ism">Davet Et</span></button></div>
       <div class="omapw"><div class="mlab">Harita · <b id="olMapN">—</b><small id="olMapNote"></small></div><div class="omcw"><button class="omar l" type="button" aria-label="Önceki harita">‹</button><div class="omcar" id="olMapCar"></div><button class="omar r" type="button" aria-label="Sonraki harita">›</button></div></div>
       <div class="oinfo" id="olInfo"></div>
       <div id="olPlayers" class="olist"></div>
       <div class="chatbox" id="lbChat"><b class="chh">💬 ODA SOHBETİ</b><div class="chlog" id="lbLog"><small class="wnote">Odadakilerle sohbet et 👋</small></div><div class="chemo" id="lbEmo"></div><form class="chin" id="lbForm"><input id="lbIn" maxlength="120" placeholder="Mesaj yaz…" autocomplete="off" enterkeyhint="send"><button type="submit">Gönder</button></form></div>
       <div class="ogrid"><button class="obig alt" id="olLeave">Ayrıl</button><button class="obig" id="olReady">HAZIRIM</button></div>
     </div>
+    </div>
+    <aside class="frpanel" id="frPanel">
+      <div class="frttl"><span>👥</span><b>Arkadaşlarım</b></div>
+      <div class="frme"><small>Senin kodun</small><b id="frMyCode">--------</b><button class="frcopy" id="frCopy" type="button" aria-label="Arkadaş kodunu paylaş">📋</button></div>
+      <form class="fradd" id="frAddF"><input id="frAddIn" maxlength="8" placeholder="ARKADAŞ KODU" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="sbtn green" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M1.5 20c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7z"/><path d="M19 7v8M15 11h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Arkadaş Ekle</span></button></form>
+      <div class="frlist" id="frList"></div>
+    </aside>
+    </div>
   </div>
 </div>
+<!-- v12.2: oyuncu kartı (arkadaş ekle / davet et / çıkar) ve gelen davet -->
+<div id="pcard" class="hidden" role="dialog" aria-modal="true"><div class="pcc"><button class="tpx" id="pcX" type="button" aria-label="Kapat">✕</button><div class="pcav" id="pcAv"></div><b id="pcNm"></b><small id="pcSub"></small><div id="pcSt"></div><div class="pcb" id="pcBtns"></div></div></div>
+<div id="finv" class="hidden" role="dialog" aria-live="assertive"><div class="pcc"><div class="pcav" id="fiAv"></div><small class="fihd">📨 OYUN DAVETİ</small><b id="fiNm"></b><small id="fiSub"></small><div class="pcb"><button class="sbtn gray" id="fiNo" type="button">Hayır</button><button class="sbtn green" id="fiGo" type="button">ODAYA KATIL</button></div></div></div>
 <div id="netst" class="hidden"></div>
 <div id="toasts"></div>
 <!-- v12.1: yeni seviye atlama kutlaması — ışık hüzmeleri, altın kalkan, kurdele, ödül çipleri, konfeti (dokununca kapanır) -->
@@ -3987,7 +4161,16 @@ const LOAD={tm:0,raf:0,ready:false,done:true,dur:2.4,
 // ================= v8: PROFİL, İLERLEME, ALTIN, KOSTÜM, GÖREV, BAŞARIM =================
 // v9: kayıt şeması v2 (v8 = v1). Anahtar adı aynı kaldı → eski kayıtlar korunur. Yedek: bp_profile_bak
 // Not: localStorage yalnızca bu cihaz/tarayıcıda saklanır; cihazlar arası senkronizasyon veya bulut kaydı YOKTUR.
-const SAVE_KEY='bp_profile',SAVE_BAK='bp_profile_bak',SAVE_VER=3,APP_VER='12.1.2';
+const SAVE_KEY='bp_profile',SAVE_BAK='bp_profile_bak',SAVE_VER=3,APP_VER='12.2.1';
+// v12.2: profil çerçevesi — avatar yuvası + şeffaf çerçeve görseli (assets/shop/fr_*.png). 'none' = ince pembe kenar.
+function frameId(fr){return['gold','tropic','fire','ice','royal'].includes(fr)?fr:'none'}
+function frameHtml(fr,src,size){const f=frameId(fr);return`<span class="bpf ${f}"${size?` style="--s:${size}"`:''}><img class="bpfa" src="${src}" alt="" draggable="false">${f!=='none'?`<img class="bpff" src="assets/shop/fr_${f}.png" alt="" draggable="false">`:''}</span>`}
+function frameDeco(el,fr){if(!el)return;const f=frameId(fr);let o=el.querySelector(':scope>.bpff');if(f==='none'){if(o)o.remove();el.classList.remove('hasfr');return}
+ if(!o){o=document.createElement('img');o.className='bpff';o.alt='';o.draggable=false;el.appendChild(o)}const s='assets/shop/fr_'+f+'.png';if(o.getAttribute('src')!==s)o.src=s;el.classList.add('hasfr')}
+// çerçeve kartı: TAKILI (seçili) · TAK (sahip) · fiyat rozeti (satın alınabilir) · kilitli
+function frameCard(f,src){const p=META.p,own=f.id==='none'||p.owned['frame:'+f.id],on=(p.frame||'none')===f.id,lock=!own&&f.season&&new Date(f.season)<Date.now();
+ const bd=on?'<em class="frbadge on">TAKILI</em>':own?'<em class="frbadge use">TAK</em>':lock?'<em class="frbadge lock">🔒 SÜRESİ DOLDU</em>':f.gem?`<em class="frbadge ${f.rar==='leg'?'royal':'gem'}"><img src="assets/ui/i_gem.png" alt="">${f.gem}</em>`:`<em class="frbadge gold"><img src="assets/ui/i_gold.png" alt="">${f.price}</em>`;
+ return`<button class="frc${on?' on':''}${lock?' lock':''}" data-fr="${f.id}" type="button"${lock?' disabled':''}>${frameHtml(f.id,src)}${bd}<b>${f.name}</b></button>`}
 // Kozmetik katalog — tamamen görsel; oyun gücünü etkilemez. price: altın, ach: başarımla açılır
 const COSCAT=[['hat','Şapka'],['helmet','Kask'],['glasses','Gözlük'],['neck','Boyun'],['outfit','Kostüm'],['pattern','Renk & Desen'],['fx','Zafer Efekti']];
 const COS={
@@ -4045,7 +4228,7 @@ const MISS=[
 const META={p:null,
  fresh(){const owned={};for(const k in COS)for(const it of COS[k])if(it.price===0)owned[k+':'+it.id]=1;
   // v11: gems (elmas), starter (ilk karakter), cm (karakter başına maç), frame/avatar (profil), inv (avantaj paketleri), daily (günlük fırsat), hist (son maçlar), iap (işlenmiş ödemeler)
-  return{v:SAVE_VER,name:'Oyuncu',level:1,xp:0,gold:100,gems:0,stats:{},maps:{},owned,outfits:{},ach:{},mis:{},species:'monkey',settings:{},starter:'',legacy:0,cm:{},frame:'none',avatar:'',inv:{ammo:0,xpb:0,air:0,heal:0,shield:0},useBoost:false,daily:{d:'',got:{}},wheel:{d:'',free:0,n:0},hist:[],iap:{},unc:{}}}, // v11.3: unc = tamamlanmış ama ödülü henüz alınmamış görev/başarım kimlikleri
+  return{v:SAVE_VER,name:'Oyuncu',level:1,xp:0,gold:100,gems:0,stats:{},maps:{},owned,outfits:{},ach:{},mis:{},species:'monkey',settings:{},starter:'',legacy:0,cm:{},frame:'none',avatar:'',inv:{ammo:0,xpb:0,air:0,heal:0,shield:0},useBoost:false,daily:{d:'',got:{}},wheel:{d:'',free:0,n:0},hist:[],iap:{},unc:{},fid:'',friends:[]}}, // v12.2: fid = kalıcı arkadaş kodu, friends = [{id,name,sp,fr,t}] // v11.3: unc = tamamlanmış ama ödülü henüz alınmamış görev/başarım kimlikleri
  // v9: dayanıklı yükleme — bozuk ana kayıt → yedek kayıt → yeni profil; şema göçü + alan doğrulama
  load(){const rd=k=>{try{const s=localStorage.getItem(k);if(!s)return{s:null,p:null};const p=JSON.parse(s);return{s,p:p&&typeof p==='object'&&!Array.isArray(p)?p:null}}catch(e){return{s:'x',p:null}}};
   let m=rd(SAVE_KEY),p=m.p;this.recovered=false;
@@ -4062,6 +4245,8 @@ const META={p:null,
   p.level=Math.max(1,Math.floor(num(p.level,1,1)));p.xp=Math.floor(num(p.xp,0));p.gold=Math.floor(num(p.gold,100));p.gems=Math.floor(num(p.gems,0));
   if(p.starter!=='monkey'&&p.starter!=='bee')p.starter='';p.inv.ammo=Math.floor(num(p.inv.ammo,0));p.inv.xpb=Math.floor(num(p.inv.xpb,0));for(const k of['air','heal','shield'])p.inv[k]=Math.floor(num(p.inv[k],0));p.wheel.free=Math.floor(num(p.wheel.free,0));p.wheel.n=Math.floor(num(p.wheel.n,0));if(typeof p.wheel.d!=='string')p.wheel.d='';if(!Array.isArray(p.hist))p.hist=[];p.hist=p.hist.slice(-10);
   for(const k in p.cm)if(!SPECIES[k]||!Number.isFinite(+p.cm[k]))delete p.cm[k];
+  {const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',R=/^[A-HJ-NP-Z2-9]{8}$/;if(!R.test(p.fid)){let s='';const r=new Uint32Array(8);try{crypto.getRandomValues(r)}catch(e){for(let i=0;i<8;i++)r[i]=Math.random()*1e9}for(let i=0;i<8;i++)s+=A[r[i]%32];p.fid=s}
+   p.friends=p.friends.filter(f=>f&&R.test(f.id)&&f.id!==p.fid).slice(0,60).map(f=>({id:f.id,name:String(f.name||'Oyuncu').slice(0,14),sp:SPECIES[f.sp]?f.sp:'monkey',fr:typeof f.fr==='string'?f.fr.slice(0,12):'',t:+f.t||0}))} // v12.2
   p.name=String(p.name||'Oyuncu').slice(0,14)||'Oyuncu';if(!SPECIES[p.species])p.species='monkey';
   for(const k in p.stats)if(!Number.isFinite(+p.stats[k]))delete p.stats[k];else p.stats[k]=+p.stats[k];
   for(const k of['owned','ach','mis','maps','unc'])for(const q in p[k])if(!p[k][q])delete p[k][q];
@@ -4156,7 +4341,7 @@ const REWARD={raf:0,play(el,s){cancelAnimationFrame(this.raf);if(!s){el.innerHTM
   this.raf=requestAnimationFrame(step)};this.raf=requestAnimationFrame(step)}};
 // ---- menü profil şeridi ----
 const MENUPROF={render(){const p=META.p;if(!p||!$('mpLv'))return;$('mpLv').textContent=p.level;$('mpNm').textContent=p.name;$('mpGold').textContent=p.gold;$('mpXp').style.width=(p.xp/META.need(p.level)*100)+'%';
- $('mpGem').textContent=p.gems;const av=$('mAv'),asp=SPECIES[p.avatar]&&META.canUse(p.avatar)?p.avatar:MENU.species;av.src=portrait(asp,'#2f9bff');av.className='tav'+(p.frame&&p.frame!=='none'?' fr-'+p.frame:''); // v11: avatar + çerçeve + elmas
+ $('mpGem').textContent=p.gems;const av=$('mAv'),asp=SPECIES[p.avatar]&&META.canUse(p.avatar)?p.avatar:MENU.species;av.src=portrait(asp,'#2f9bff');av.className='tav';frameDeco($('mAvW'),p.frame); // v11: avatar + çerçeve + elmas
  try{CHSEL.show(CHSEL.view)}catch(e){}if($('pbRow')){$('pbRow').classList.toggle('hidden',!p.inv.ammo);$('pbN').textContent=p.inv.ammo;$('pbUse').checked=!!p.useBoost&&p.inv.ammo>0}try{WHEEL.badge()}catch(e){}
  try{if(!$('profile').classList.contains('hidden'))PROF.render()}catch(e){} // v11.3: mağazadan dönünce profil güncel
  const uc=META.uncN(),nq=uc||MISS.filter(m=>!p.mis[m.id]).length;$('mqN').textContent=uc?'!'+uc:nq;$('mqN').classList.toggle('claim',!!uc);$('mqN').style.display=nq?'':'none'}}; // v11.3: alınmamış ödül varsa sayaç "!n" ve parlar
@@ -4175,7 +4360,7 @@ const PROF={pane:'stats',
  avSp(){const p=META.p;return SPECIES[p.avatar]&&META.canUse(p.avatar)?p.avatar:MENU.species},
  render(){const p=META.p,s=k=>META.val(k),n=META.need(p.level),fmt=v=>(+v||0).toLocaleString('tr-TR');
   $('pfNm').textContent=p.name;if(document.activeElement!==$('pfName'))$('pfName').value=p.name;$('pfLv').textContent=p.level;$('pfXpB').style.width=Math.min(100,p.xp/n*100)+'%';$('pfXp').textContent=`${fmt(p.xp)} / ${fmt(n)} XP · sonraki seviyeye ${fmt(n-p.xp)} XP`;
-  $('pfGold').textContent=fmt(p.gold);$('pfGem').textContent=fmt(p.gems);$('pfAvW').className='pfava'+(p.frame&&p.frame!=='none'?' fr-'+p.frame:'');
+  $('pfGold').textContent=fmt(p.gold);$('pfGem').textContent=fmt(p.gems);$('pfAvW').className='pfava';frameDeco($('pfAvW'),p.frame);
   const uc=META.uncN();$('pfRewN').textContent=uc;$('pfRewN').classList.toggle('hidden',!uc);
   const total=Object.values(COS).reduce((a,l)=>a+l.length,0),own=Object.entries(COS).reduce((a,[k,l])=>a+l.filter(it=>META.unlocked(k,it)).length,0);
   const T=(ic,c,name,val)=>{const P=QPAL[c];return`<div class="pfst"><span class="si2" style="--c1:${P[0]};--c2:${P[1]};--c3:${P[2]}">${ic}</span><div><small>${name}</small><b>${val}</b></div></div>`};
@@ -4205,7 +4390,7 @@ const PROF={pane:'stats',
   $('pfWard').onclick=()=>{SFX.ui();this.close();WARD.open()}},
  renderEdit(){const p=META.p,av=p.avatar||'';
   $('pfAvList').innerHTML=`<button class="pfit${!av?' on':''}" data-av="" type="button">${!av?'<em>SEÇİLİ</em>':''}<img src="${portrait(MENU.species,'#2f9bff')}" alt=""><span>Aktif karakter</span></button>`+SPK.map(sp=>{const ok=META.canUse(sp),on=av===sp;return`<button class="pfit${on?' on':''}${ok?'':' lk'}" data-av="${sp}" type="button">${on?'<em>SEÇİLİ</em>':ok?'':`<em class="lv">🔒 Sv ${META.unlockLv(sp)}</em>`}<img src="${portrait(sp,'#2f9bff')}" alt=""><span>${SPECIES[sp].name}</span></button>`}).join('');
-  $('pfFrList').innerHTML=FRAMES.filter(f=>!(f.season&&!p.owned['frame:'+f.id]&&new Date(f.season)<Date.now())).map(f=>{const own=f.id==='none'||p.owned['frame:'+f.id],on=(p.frame||'none')===f.id;return`<button class="pfit${on?' on':''}" data-fr="${f.id}" type="button">${on?'<em>SEÇİLİ</em>':own?'':`<em class="pr">${f.gem?'💎 '+f.gem:'🪙 '+f.price}</em>`}<img class="tav${f.id!=='none'?' fr-'+f.id:''}" src="${portrait(this.avSp(),'#2f9bff')}" alt="" style="border-radius:12px"><span>${f.name}</span></button>`}).join('');
+  $('pfFrList').className='frgrid';$('pfFrList').innerHTML=FRAMES.filter(f=>!(f.season&&!p.owned['frame:'+f.id]&&new Date(f.season)<Date.now())).map(f=>frameCard(f,portrait(this.avSp(),'#2f9bff'))).join(''); // v12.2
   for(const b of $('pfAvList').querySelectorAll('[data-av]'))b.onclick=()=>{const sp=b.dataset.av;if(sp&&!META.canUse(sp)){SFX.tick();TOAST.show('🔒 '+SPECIES[sp].name,`Seviye ${META.unlockLv(sp)}'de açılır`,'#ffd23f');return}SFX.ui();p.avatar=sp;META.save();MENUPROF.render();this.render();this.renderEdit();PROFAV.draw()};
   for(const b of $('pfFrList').querySelectorAll('[data-fr]'))b.onclick=()=>{const f=FRAMES.find(x=>x.id===b.dataset.fr);if(f.id==='none'||p.owned['frame:'+f.id]){SFX.ui();p.frame=f.id;META.save();MENUPROF.render();this.render();this.renderEdit()}else{SFX.ui();SHOP.open('prof')}}},
  saveName(){const n=$('pfName').value.trim().slice(0,14);if(!n){SFX.tick();return}META.p.name=n;META.save();MENUPROF.render();this.render();SFX.heal();TOAST.show('✏️ Ad kaydedildi',n,'#7cff6b');try{if(NET.ws&&NET.ws.readyState===1)NET.profile()}catch(e){}try{if(window.AUTH&&AUTH.user())api('/api/account/hello',{body:{name:n,sp:MENU.species}}).catch(()=>{})}catch(e){}}}; // v12: hesap adı da güncellenir
@@ -4427,7 +4612,7 @@ const TUT={i:0,steps:[
  {t:'<b>Rüzgâr:</b> Kırmızı kesikli çizgi rüzgârın mermiyi nereye savuracağını gösterir. Rüzgârda bir <b>Roket</b> at.',init(){this.s=game.stats.shots},wind:.9,ok(){return game.stats.shots>this.s&&game.state==='aim'}},
  {t:'<b>Hedefi vur:</b> Kuklaya bir isabet kaydet. Patlama yarıçapı içinde kalması yeterli.',init(){const d=game.teams[1].chars[0];this.h=d.hp},ok(){const d=game.teams[1].chars[0];return d.hp<this.h&&game.state==='aim'}},
  {t:'<b>Silah değiştir:</b> Alttaki panelden <b>El Bombası</b>nı (2) seç ve at. Rüzgârdan etkilenmez, 3 sn sonra patlar.',init(){game.lastFired=null},ok(){return game.lastFired==='grenade'&&game.state==='aim'}},
- {t:'<b>Savunma — +50 HP:</b> Canın azaldı! Yeşil kalp butonuna (H) bas.',init(p){p.hp=Math.min(p.hp,55);p.ghost=p.hp;game.ui.updateTeams()},ok(p){return p.healUsed}},
+ {t:'<b>Savunma — +50 HP:</b> Canın azaldı! Kırmızı can iksiri butonuna (H) bas.',init(p){p.hp=Math.min(p.hp,55);p.ghost=p.hp;game.ui.updateTeams()},ok(p){return p.healUsed}},
  {t:'<b>Savunma — Enerji Kalkanı:</b> Mavi kalkan butonuna (J) bas. Bir sonraki turuna kadar hasarın yarısını emer.',ok(p){return p.shieldUsed}},
  {t:'<b>ULTİ:</b> Barın doldu! Sağ alttaki ULTİ butonuna bas ve bir süper güç seç.',init(p){p.team.ulti=3;game.ui.updateUlti()},ok(p){return p.team.ulti===0}},
  {t:'<b>Tebrikler!</b> Eğitimi tamamladın: +100 XP, +50 altın. Artık arenaya hazırsın!',done:1,ok(){return false}}],
@@ -4693,12 +4878,13 @@ const NET={ws:null,id:null,token:null,room:null,seat:-1,host:false,inMatch:false
  flushMap(){const r=this.room;if(this.pendingMap&&this.host&&r&&r.state==='lobby'){if(r.map!==this.pendingMap)this.send({t:'settings',map:this.pendingMap});this.pendingMap=null}},
  // v12: hesap — bağlantıyı giriş yapılmış hesaba bağlar (lig için); çıkışta boş jetonla çözer
  async sendAuth(){if(!this.ws||this.ws.readyState!==1||!window.AUTH)return;const t=AUTH.user()?await AUTH.token():null;this.send({t:'auth',idToken:t||''})},
- profile(){const sp=MENU.species,p=META.p;this.send({t:'profile',name:p.name,sp,cos:META.outfitFor(sp),bo:p.useBoost&&p.inv.ammo>0?'ammo':null,bx:WHEEL.pending(),fr:p.frame||''})},
+ profile(){const sp=MENU.species,p=META.p;this.send({t:'profile',name:p.name,sp,cos:META.outfitFor(sp),bo:p.useBoost&&p.inv.ammo>0?'ammo':null,bx:WHEEL.pending(),fr:p.frame||'',fid:p.fid})},
  leave(silent){this.leaving=true;if(this.room)this.send({t:'leave'});this.room=null;this.inMatch=false;game.net=game.netCli=false;this.pill('');setTimeout(()=>this.leaving=false,500);if(!silent)ONUI.show('home')},
  lost(msg){TOAST.show('📡 Online maç bitti',msg,'#ff8a8a');this.room=null;this.inMatch=false;const g=game;g.net=g.netCli=false;this.pill('');if(g.state!=='menu')$('bMenu').onclick()},
  onMsg(m){const g=game;
   switch(m.t){
-   case 'joined':this.room={code:m.code};CHAT.clear();break;
+   case 'joined':this.room={code:m.code};CHAT.clear();FRIENDS.onJoined();break;
+   case 'fstat':case 'flook':case 'fadd':case 'finv':case 'finvok':FRIENDS.onMsg(m);break; // v12.2: arkadaşlar
    case 'auth':this.authed=!!m.ok;break; // v12
    case 'league':if(window.AUTH&&AUTH.user()){const x=m.res||{};if(x.ok&&x.n)TOAST.show('🏆 Lig','Bu maç lig puanına işlendi','#ffd23f');else if(x.why==='need_2_accounts')TOAST.show('🏆 Lig','Maçın lige sayılması için en az 2 oyuncunun giriş yapmış olması gerekir','#9be7ff')}break;
    case 'room':this.room=m.room;this.host=m.room.host===this.id;this.flushMap();if(!this.inMatch)ONUI.lobby();break;
@@ -4825,11 +5011,11 @@ const NET={ws:null,id:null,token:null,room:null,seat:-1,host:false,inMatch:false
 window.NET=NET;
 // ---- oda arayüzü ----
 const ONUI={pane:'home',
- open(){SFX.init();$('online').classList.remove('hidden');$('onName').value=META.p.name;$('onUrl').value=NET.url();{const d=$('onUrl').closest('details');d.open=false;d.querySelector('summary').textContent='Sunucu (gelişmiş) · '+(NET.user()?'özel adres':'otomatik — arkadaşlarına adres göndermen gerekmez')}
-  if(NET.room){this.lobby();requestAnimationFrame(()=>MAPCAR.center($('olMapCar'),false))}else this.show('home');NET.connect().catch(e=>NET.status(e.message.length>40?'bağlantı yok':e.message))},
+ open(){SFX.init();$('online').classList.remove('hidden');$('onName').value=META.p.name;$('onUrl').value=NET.url();{const d=$('onUrl').closest('details');d.open=false;d.querySelector('summary').textContent='Sunucu (gelişmiş)'+(NET.user()?' · özel adres':'')}
+  if(NET.room){this.lobby();requestAnimationFrame(()=>MAPCAR.center($('olMapCar'),false))}else this.show('home');FRIENDS.open();NET.connect().then(()=>FRIENDS.poll()).catch(e=>NET.status(e.message.length>40?'bağlantı yok':e.message))},
  show(p){this.pane=p;for(const id of['onHome','onCreate','onList','onLobby'])$(id).classList.toggle('hidden',id!=='on'+p[0].toUpperCase()+p.slice(1))},
  async go(fn){try{const n=$('onName').value.trim().slice(0,14);if(n&&n!==META.p.name){META.p.name=n;META.save();MENUPROF.render()}await NET.connect();NET.profile();fn()}catch(e){TOAST.show('📡 Bağlantı hatası',e.message,'#ff8a8a');SFX.tick()}},
- lobby(){const r=NET.room;if(!r||!r.players)return;this.show('lobby');$('olCode').textContent=r.code;const host=NET.host,me=r.players.find(p=>p.id===NET.id);
+ lobby(){const r=NET.room;if(!r||!r.players)return;this.show('lobby');if(FRIENDS.isOpen)FRIENDS.render();$('olCode').textContent=r.code;const host=NET.host,me=r.players.find(p=>p.id===NET.id);
   // v10.2: görsel harita şeridi — oda sahibi seçer (mevcut 'settings' mesajı), diğerleri yalnızca görür
   const car=$('olMapCar'),mid=MAPNAME[r.map]?r.map:'random';$('olMapN').textContent=MAPNAME[mid];$('olMapNote').textContent=host?'':'oda sahibi seçer';
   if(car.dataset.room!==r.code||car.dataset.host!==String(host)||!car.children.length){car.dataset.room=r.code;car.dataset.host=String(host);MAPCAR.build(car,mid,id=>{$('olMapN').textContent=MAPNAME[id];NET.send({t:'settings',map:id})},!host)}else MAPCAR.set(car,mid);
@@ -4842,13 +5028,91 @@ const ONUI={pane:'home',
   if(host){for(const[id,k]of[['olTurn','turn'],['olCap','cap'],['olDur','dur']])if($(id))$(id).onchange=e=>NET.send({t:'settings',[k]:+e.target.value});$('olMode').onchange=e=>NET.send({t:'settings',mode:e.target.value})}
   if(window.I18N)I18N.addNames(r.players.map(p=>p.name));
   const tcol=i=>tmM?TEAMS[i%2].color:TEAMS[i%TEAMS.length].color; /* v10.5: Takım Savaşında sıra: 1.,3.,5. oyuncu Kırmızı · 2.,4.,6. Mavi */
-  $('olPlayers').innerHTML=r.players.map((p,i)=>`<div class="opl"><img src="${portrait(p.sp,tcol(i))}" alt=""><b style="color:${tcol(i)}">${p.name.replace(/[<>&]/g,'')}${p.id===NET.id?' (sen)':''}</b>${tmM?`<em class="tm" style="background:${tcol(i)}">${TEAMS[i%2].name}</em>`:''}${p.id===r.host?'<em class="h">👑 Oda sahibi</em>':p.ready?'<em class="r">✔ Hazır</em>':'<em>Bekliyor</em>'}${p.online?'':'<em class="x">bağlantı yok</em>'}</div>`).join('')+(r.players.length<r.cap?`<small class="onote">${r.cap-r.players.length} boş yer · arkadaşlarına kodu gönder</small>`:'<small class="onote">Oda dolu</small>');
+  const myF=META.p.fid,isF=f=>META.p.friends.some(x=>x.id===f); /* v12.2: oyuncuya dokun → oyuncu kartı · (+) arkadaş ekle */
+  $('olPlayers').innerHTML=r.players.map((p,i)=>`<div class="opl" data-pi="${i}"><img src="${portrait(p.sp,tcol(i))}" alt=""><b style="color:${tcol(i)}">${p.name.replace(/[<>&]/g,'')}${p.id===NET.id?' (sen)':''}</b>${p.fid&&p.fid!==myF?(isF(p.fid)?'<em class="fr">★ Arkadaş</em>':'<button class="oadd" type="button" aria-label="Arkadaş ekle">+</button>'):''}${tmM?`<em class="tm" style="background:${tcol(i)}">${TEAMS[i%2].name}</em>`:''}${p.id===r.host?'<em class="h">👑 Oda sahibi</em>':p.ready?'<em class="r">✔ Hazır</em>':'<em>Bekliyor</em>'}${p.online?'':'<em class="x">bağlantı yok</em>'}</div>`).join('')+(r.players.length<r.cap?`<small class="onote">${r.cap-r.players.length} boş yer · arkadaşlarına kodu gönder</small>`:'<small class="onote">Oda dolu</small>');
+  $('olPlayers').onclick=e=>{const row=e.target.closest('.opl');if(!row)return;const q=(NET.room.players||[])[+row.dataset.pi];if(!q||!q.fid||q.fid===myF)return;SFX.init();SFX.ui();if(e.target.closest('.oadd'))FRIENDS.add({id:q.fid,name:q.name,sp:q.sp,fr:q.fr});else FRIENDS.card({id:q.fid,name:q.name,sp:q.sp,fr:q.fr,st:'lobby'},'room')};
   const b=$('olReady'),others=r.players.filter(p=>p.id!==r.host);
   const tmBad=tmM&&r.players.length!==4&&r.players.length!==6;if(tmBad)$('olPlayers').insertAdjacentHTML('beforeend','<small class="onote">Takım Savaşı 4 (2v2) ya da 6 (3v3) oyuncuyla başlar · takımlar katılma sırasına göre</small>');
   if(host){b.textContent='OYUNU BAŞLAT';b.disabled=r.players.length<2||others.some(p=>!p.ready)||tmBad;b.onclick=()=>NET.send({t:'start'})}
   else{b.textContent=me&&me.ready?'HAZIR DEĞİLİM':'HAZIRIM';b.disabled=false;b.onclick=()=>NET.send({t:'ready',v:!(me&&me.ready)})}},
  rooms(list){$('olRooms').innerHTML=list.length?list.map(r=>`<div class="oroom"><b>${(r.host||'?').replace(/[<>&]/g,'')}</b><small>${r.n}/${r.cap} · ${r.mode==='dm'?'⚔️ 1v1 Ölüm Maçı · ':r.mode==='team'?'👥 Takım Savaşı · ':''}${r.map==='random'?'Rastgele':(MAPS[r.map]||{}).name} · ${r.state==='lobby'?'lobide':'maçta'}</small><button class="obtn" data-c="${r.code}" ${r.state!=='lobby'||r.n>=r.cap?'disabled style="opacity:.4"':''}>${r.n>=r.cap?'Dolu':r.state!=='lobby'?'Başladı':'Katıl'}</button></div>`).join(''):'<small class="onote">Şu an herkese açık oda yok. Bir oda oluştur ya da davet kodu gir.</small>';
   for(const b of $('olRooms').querySelectorAll('button[data-c]'))b.onclick=()=>this.go(()=>NET.send({t:'join',code:b.dataset.c}))}};
+// ================= v12.2: ARKADAŞLAR =================
+// Liste cihazda (META.p.friends); durum sunucudan (fstat): on = menüde · lobby = odada bekliyor · game = maçta · off = bağlı değil.
+// Uygulama açıkken arka planda sunucuya bağlı kalınır (30 sn'de bir kontrol), böylece arkadaşlar seni çevrimiçi görür.
+const FRIENDS={st:{},isOpen:false,pend:null,tm:0,clock:0,tabV:'play',
+ esc(s){return String(s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'})[c])},
+ list(){return META.p.friends},has(id){return this.list().some(f=>f.id===id)},key(){const p=META.p;return p.name+'|'+MENU.species+'|'+(p.frame||'')},
+ open(){this.isOpen=true;$('frMyCode').textContent=META.p.fid;this.tab(this.tabV);this.render();clearInterval(this.tm);clearInterval(this.clock);
+  this.tm=setInterval(()=>{if($('online').classList.contains('hidden')){clearInterval(this.tm);clearInterval(this.clock);this.isOpen=false;return}this.poll()},8000);this.clock=setInterval(()=>this.tickClock(),1000)},
+ tab(v){this.tabV=v;for(const b of $('onTabs').querySelectorAll('button'))b.classList.toggle('on',b.dataset.v===v);$('onBody').classList.toggle('fr',v==='fr')},
+ poll(){if(!NET.ws||NET.ws.readyState!==1)return;NET.send({t:'fstat',ids:this.list().map(f=>f.id)})},
+ boot(){const go=()=>{if(document.hidden)return;if(!NET.ws||NET.ws.readyState>1){NET.connect().then(()=>{this.lastK=this.key();this.poll()}).catch(()=>{});return}
+   if(NET.ws.readyState===1&&this.key()!==this.lastK){this.lastK=this.key();NET.profile()}if(this.list().length)this.poll()};
+  setTimeout(go,1500);setInterval(go,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})},
+ onMsg(m){switch(m.t){
+  case 'fstat':{const now=Date.now();for(const o of m.list||[]){if(o.el!=null)o.since=now-o.el;this.st[o.id]=o;const f=this.list().find(x=>x.id===o.id);if(f&&o.name){f.name=String(o.name).slice(0,14);if(SPECIES[o.sp])f.sp=o.sp;f.fr=o.fr||''}}META.save();this.render();this.badge();break}
+  case 'flook':{$('frAddF').querySelector('button').disabled=false;if(m.ok&&m.f){this.add(m.f);$('frAddIn').value=''}
+   else TOAST.show('👥 Arkadaş kodu',m.why==='self'?'Bu senin kendi kodun 🙂':m.why==='rate'?'Çok hızlı denedin; biraz bekle.':'Bu kodla oyuncu bulunamadı. Arkadaşının oyunu açık olmalı.','#ff8a8a');break}
+  case 'fadd':{const f=m.from;if(!f||!f.id||this.has(f.id))return;TOAST.show('👋 '+String(f.name||'Bir oyuncu').slice(0,14),'seni arkadaş olarak ekledi','#7cff6b');if(game.state==='menu'&&$('auth').classList.contains('hidden'))this.card({...f,st:'on'},'added');break}
+  case 'finv':this.invited(m);break;
+  case 'finvok':TOAST.show('📨 Davet gönderildi',String(m.name||'').slice(0,14),'#7cff6b');SFX.heal();break}},
+ add(f){if(!f||!f.id||f.id===META.p.fid)return;const p=META.p;$('pcard').classList.add('hidden');if(this.has(f.id)){TOAST.show('👥 Zaten arkadaşın',String(f.name||''),'#9be7ff');return}
+  if(p.friends.length>=60){TOAST.show('👥 Liste dolu','En fazla 60 arkadaş eklenebilir','#ff8a8a');return}
+  p.friends.unshift({id:f.id,name:String(f.name||'Oyuncu').slice(0,14),sp:SPECIES[f.sp]?f.sp:'monkey',fr:f.fr||'',t:Date.now()});META.save();SFX.heal();TOAST.show('👥 Arkadaş eklendi',String(f.name||''),'#7cff6b');
+  NET.send({t:'fadd',id:f.id});this.poll();this.render();if(NET.room&&NET.room.players&&!$('online').classList.contains('hidden'))ONUI.lobby()},
+ remove(id){const p=META.p;p.friends=p.friends.filter(f=>f.id!==id);delete this.st[id];META.save();this.render();this.badge();$('pcard').classList.add('hidden');if(NET.room&&NET.room.players)ONUI.lobby()},
+ invite(id){$('pcard').classList.add('hidden');const r=NET.room;
+  if(r&&r.state&&r.state!=='lobby'){TOAST.show('📨 Davet','Maç sürerken davet gönderilemez','#ffd23f');return}
+  if(r){NET.send({t:'finv',id});return}
+  this.pend=id;this.tab('play');ONUI.go(()=>NET.send({t:'create',cap:4,map:'random',turn:30,pub:false,mode:'classic',dur:120}))}, // odada değilsen: özel oda kurulur, sonra davet gider
+ onJoined(){const id=this.pend;this.pend=null;if(id)setTimeout(()=>NET.send({t:'finv',id}),300)},
+ join(code){$('pcard').classList.add('hidden');this.tab('play');ONUI.go(()=>NET.send({t:'join',code}))},
+ ago(ms){const s=ms/1000;return s<90?'az önce':s<3600?Math.round(s/60)+' dk önce':s<86400?Math.round(s/3600)+' sa önce':Math.round(s/86400)+' gün önce'},
+ clk(since){const s=Math.max(0,(Date.now()-since)/1000|0);return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},
+ tickClock(){for(const e of document.querySelectorAll('.frclk'))e.textContent='('+this.clk(+e.dataset.s)+')'},
+ chip(o){o=o||{};return o.st==='on'?'<span class="frst on">Çevrimiçi</span>':o.st==='lobby'?'<span class="frst lobby">Lobide</span>':o.st==='game'?`<span class="frst game">Oyunda${o.since?` <i class="frclk" data-s="${o.since}" style="font-style:normal">(${this.clk(o.since)})</i>`:''}</span>`:`<span class="frst off">${o.ago!=null?'Son görülme: '+this.ago(o.ago):'Çevrimdışı'}</span>`},
+ inRoom(id){const r=NET.room;return!!(r&&r.players&&r.players.some(q=>q.fid===id))},
+ row(f){const o=this.st[f.id]||{st:'off'};let b='';
+  if(this.inRoom(f.id))b='<span class="frst on" style="flex:none">✔ Odanda</span>';
+  else if(o.st==='on'||o.st==='lobby')b=o.code&&!(NET.room&&NET.room.code===o.code)?`<button class="sbtn green sm" data-j="${o.code}" type="button">Katıl</button>`:`<button class="sbtn blue sm" data-inv="${f.id}" type="button">Davet Et</button>`;
+  else if(o.st==='game')b='<button class="sbtn gray sm" type="button" disabled>Davet Et</button>';
+  return`<div class="frr" data-id="${f.id}">${frameHtml(f.fr,portrait(f.sp,'#2f9bff'))}<span class="frn"><b>${this.esc(f.name)}</b>${this.chip(o)}</span>${b}</div>`},
+ render(){const L=this.list(),g={on:[],game:[],off:[]};for(const f of L){const s=(this.st[f.id]||{}).st;(s==='on'||s==='lobby'?g.on:s==='game'?g.game:g.off).push(f)}
+  g.off.sort((a,b)=>((this.st[a.id]||{}).ago??1e12)-((this.st[b.id]||{}).ago??1e12));
+  const box=(k,t,a)=>a.length?`<div class="frg g-${k}"><span class="frgh">${t} (${a.length})</span>${a.map(f=>this.row(f)).join('')}</div>`:'';
+  $('frList').innerHTML=L.length?box('on','Çevrimiçi',g.on)+box('game','Oyunda',g.game)+box('off','Çevrimdışı',g.off)
+   :'<div class="frempty"><b>Henüz arkadaşın yok</b>Kodunu arkadaşına gönder ya da onun kodunu yazıp “Arkadaş Ekle”ye bas. Odadaki oyunculara dokunarak da ekleyebilirsin.</div>';
+  $('onFrN').textContent=g.on.length;$('onFrN').classList.toggle('hidden',!g.on.length)},
+ badge(){const n=this.list().filter(f=>{const s=(this.st[f.id]||{}).st;return s==='on'||s==='lobby'}).length,b=$('bFriends');if(!b)return;let e=b.querySelector('.frb');if(!e){e=document.createElement('em');e.className='frb';b.appendChild(e)}e.textContent=n;e.classList.toggle('hidden',!n)},
+ card(f,ctx){const has=this.has(f.id),o=this.st[f.id]||{st:f.st||'off'};$('pcAv').innerHTML=frameHtml(f.fr,portrait(SPECIES[f.sp]?f.sp:'monkey','#2f9bff'),'84px');$('pcNm').textContent=String(f.name||'Oyuncu').slice(0,14);
+  $('pcSub').textContent=ctx==='added'?'seni arkadaş olarak ekledi':'Arkadaş kodu: '+f.id;$('pcSt').innerHTML=has||ctx!=='room'?this.chip(o):'';
+  const B=[];const ic='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M1.5 20c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7z"/><path d="M19 7v8M15 11h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+  if(!has)B.push(`<button class="sbtn green" data-a="add" type="button">${ic}<span>${ctx==='added'?'Sen de ekle':'Arkadaş Ekle'}</span></button>`);
+  if(has&&(o.st==='on'||o.st==='lobby')&&!this.inRoom(f.id))B.push(o.code?`<button class="sbtn green" data-a="join" type="button">Katıl</button>`:`<button class="sbtn blue" data-a="inv" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11.5 21 3l-5.5 18-4.2-7.3z"/></svg><span>Davet Et</span></button>`);
+  if(has)B.push('<button class="sbtn gray sm" data-a="rm" type="button">Arkadaşlıktan çıkar</button>');
+  $('pcBtns').innerHTML=B.join('');$('pcBtns').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;SFX.init();SFX.ui();const a=b.dataset.a;
+   if(a==='add')this.add(f);else if(a==='inv')this.invite(f.id);else if(a==='join')this.join(o.code);else if(a==='rm'){if(b.dataset.ok)this.remove(f.id);else{b.dataset.ok=1;b.textContent='Emin misin? Çıkar'}}};
+  $('pcard').classList.remove('hidden')},
+ invited(m){const f=m.from||{};if(!f.id||!/^[A-Z0-9]{6}$/.test(m.code||''))return;const nm=String(f.name||'Oyuncu').slice(0,14),mode=m.mode==='dm'?'1v1 Ölüm Maçı':m.mode==='team'?'Takım Savaşı':'Klasik';
+  if(game.state!=='menu'||NET.inMatch||!$('auth').classList.contains('hidden')){TOAST.show('📨 '+nm+' seni davet etti',`Maçtan sonra: Arkadaşlarınla Oyna → kod ${m.code}`,'#ffd23f');return}
+  $('fiAv').innerHTML=frameHtml(f.fr,portrait(SPECIES[f.sp]?f.sp:'monkey','#2f9bff'),'84px');$('fiNm').textContent=nm;$('fiSub').textContent=`seni odasına davet ediyor · ${mode} · ${m.n|0}/${m.cap|0}`;
+  $('fiGo').onclick=()=>{SFX.init();SFX.ui();this.hideInv();if($('online').classList.contains('hidden'))ONUI.open();this.join(m.code)};
+  $('finv').classList.remove('hidden');SFX.heal();clearTimeout(this.invT);this.invT=setTimeout(()=>this.hideInv(),30000)},
+ hideInv(){clearTimeout(this.invT);$('finv').classList.add('hidden')},
+ init(){$('frList').onclick=e=>{const row=e.target.closest('.frr');if(!row)return;const b=e.target.closest('button');SFX.init();SFX.ui();if(b){if(b.dataset.inv)this.invite(b.dataset.inv);else if(b.dataset.j)this.join(b.dataset.j);return}
+   const f=this.list().find(x=>x.id===row.dataset.id);if(f)this.card(f,'friend')};
+  $('frAddF').onsubmit=e=>{e.preventDefault();const c=$('frAddIn').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');SFX.init();
+   if(!/^[A-HJ-NP-Z2-9]{8}$/.test(c)){TOAST.show('👥 Arkadaş kodu','8 karakterli kodu gir (ör. '+META.p.fid.slice(0,4)+'…)','#ff8a8a');SFX.tick();return}
+   if(c===META.p.fid){TOAST.show('👥 Arkadaş kodu','Bu senin kendi kodun 🙂','#ffd23f');return}if(this.has(c)){TOAST.show('👥 Zaten arkadaşın','','#9be7ff');return}
+   SFX.ui();ONUI.go(()=>{const b=$('frAddF').querySelector('button');b.disabled=true;NET.send({t:'flook',id:c});setTimeout(()=>b.disabled=false,4000)})};
+  $('frCopy').onclick=async()=>{SFX.init();SFX.ui();const id=META.p.fid,t=`BOOMPUFF'ta beni arkadaş ekle! Arkadaş kodum: ${id}`;
+   try{if(window.Capacitor&&navigator.share){await navigator.share({text:t});return}}catch(e){}
+   try{await navigator.clipboard.writeText(id);TOAST.show('📋 Kopyalandı','Arkadaş kodun: '+id,'#7cff6b')}catch(e){TOAST.show('Arkadaş kodun',id,'#9be7ff')}};
+  for(const b of $('onTabs').querySelectorAll('button'))b.onclick=()=>{SFX.ui();this.tab(b.dataset.v);if(b.dataset.v==='fr')this.poll()};
+  $('pcX').onclick=()=>{SFX.ui();$('pcard').classList.add('hidden')};$('pcard').addEventListener('click',e=>{if(e.target.id==='pcard')$('pcard').classList.add('hidden')});
+  $('fiNo').onclick=()=>{SFX.ui();this.hideInv()};this.boot()}};
+FRIENDS.init();window.__FR=FRIENDS;
 // ================= v11: SOHBET (bekleme odası + maç içi) =================
 // Mesajlar sunucu üzerinden odaya yayılır; metin hem gönderirken (istemci) hem sunucuda filtrelenir, alınırken bir kez daha filtrelenir.
 // Maç içinde panel sol üstte açılır (joystick, silah ve güç butonlarından uzak); kapalıyken son mesajlar kısa süre akışta görünür.
@@ -4916,30 +5180,51 @@ const SHOP={tab:'daily',
   for(let i=0;i<3&&pool.length;i++){h=(h*1103515245+12345)>>>0;const[k,it]=pool.splice(h%pool.length,1)[0];out.push({k,it,price:Math.round(it.price*.7)})}return out},
  pay(o){const p=META.p;if(o.gem){if(p.gems<o.gem){TOAST.show('Yetersiz elmas',`💎 ${o.gem} gerekli (sende ${p.gems})`,'#ff8a8a');SFX.tick();return false}p.gems-=o.gem;return true}
   if(p.gold<o.price){TOAST.show('Yetersiz altın',`🪙 ${o.price} gerekli (sende ${p.gold})`,'#ff8a8a');SFX.tick();return false}p.gold-=o.price;return true},
- card(o){return`<div class="si${o.rar==='leg'?' leg':o.rar==='rare'?' rare':''}">${o.tag?`<span class="tag">${o.tag}</span>`:''}${o.vis||`<span class="sic">${o.icon||'🎁'}</span>`}<b>${o.name}</b>${o.desc?`<small>${o.desc}</small>`:''}<button class="sb2${o.cls?' '+o.cls:''}" type="button" data-a="${o.a}"${o.dis?' disabled':''}>${o.btn}</button></div>`},
- render(){const p=META.p;$('shGold').textContent=p.gold;$('shGem').textContent=p.gems;for(const b of $('shTabs').querySelectorAll('button'))b.classList.toggle('on',b.dataset.t===this.tab);
+ // v12.2: yeni kart — kurdele rozeti, büyük ürün görseli, 3D satın alma düğmesi (altın = yeşil, elmas = mavi, gerçek para = gri)
+ rib(t){return/SEZON/.test(t)?'season':/YENİ/.test(t)?'new':/AVANTAJ/.test(t)?'best':''},
+ coin(n){return`<img class="ci" src="assets/ui/i_gold.png" alt="">${n}`},gemp(n){return`<img class="ci" src="assets/ui/i_gem.png" alt="">${n}`},
+ card(o){return`<div class="si${o.rar==='leg'?' leg':o.rar==='rare'?' rare':''}${o.season?' season':''}">${o.tag?`<span class="rib ${this.rib(o.tag)}">${o.tag}</span>`:''}<div class="simg">${o.vis||(o.img?`<img src="${o.img}" alt="" draggable="false">`:`<span class="sic">${o.icon||'🎁'}</span>`)}</div><b>${o.name}</b><small>${o.desc||''}</small><button class="sb2${o.cls?' '+o.cls:''}" type="button" data-a="${o.a}"${o.dis?' disabled':''}>${o.btn}</button></div>`},
+ render(){const p=META.p,fmt=n=>(+n).toLocaleString('tr-TR');$('shGold').textContent=fmt(p.gold);$('shGem').textContent=fmt(p.gems);for(const b of $('shTabs').querySelectorAll('button'))b.classList.toggle('on',b.dataset.t===this.tab);
   const L=[],act={};let note='Altın ve elmasla yapılan alışverişler bu cihazdaki profile kaydedilir.';const add=(o,fn)=>{o.a='a'+L.length;act[o.a]=fn;L.push(this.card(o))};
-  if(this.tab==='daily'){for(const o of this.daily()){const own=META.unlocked(o.k,o.it),got=p.daily.got[o.k+':'+o.it.id];add({name:o.it.name,desc:`Bugüne özel · 🪙 ${o.it.price} yerine`,tag:'%30 İNDİRİM',vis:`<img class="av" src="${this.cosImg(o.k,o.it.id)}" alt="">`,btn:own||got?'Sahipsin':`🪙 ${o.price}`,dis:own||got},()=>{if(!this.pay({price:o.price}))return;p.owned[o.k+':'+o.it.id]=1;p.daily.got[o.k+':'+o.it.id]=1;META.stat('bought',1);this.done(o.it.name)})}
-   const ice=FRAMES.find(f=>f.id==='ice'),left=Math.ceil((new Date(ice.season)-Date.now())/864e5);if(left>0){const own=p.owned['frame:ice'];add({name:ice.name,desc:`Sınırlı süre · ${left} gün kaldı`,tag:'SEZON',rar:'rare',icon:'❄️',btn:own?'Sahipsin':'💎 '+ice.gem,cls:'gem',dis:!!own},()=>this.buyFrame(ice))}
+  const mi=s=>`<img src="${s}" alt="" style="width:16px;height:16px;vertical-align:-3px">`,G=mi('assets/ui/i_gold.png');
+  if(this.tab==='daily'){for(const o of this.daily()){const own=META.unlocked(o.k,o.it),got=p.daily.got[o.k+':'+o.it.id];add({name:o.it.name,desc:`Bugüne özel · ${G} ${o.it.price} yerine`,tag:'%30 İNDİRİM',vis:`<img class="av" src="${this.cosImg(o.k,o.it.id)}" alt="">`,btn:own||got?'✔ Sahipsin':this.coin(o.price),cls:own||got?'own':'',dis:own||got},()=>{if(!this.pay({price:o.price}))return;p.owned[o.k+':'+o.it.id]=1;p.daily.got[o.k+':'+o.it.id]=1;META.stat('bought',1);this.done(o.it.name)})}
+   const ice=FRAMES.find(f=>f.id==='ice'),left=Math.ceil((new Date(ice.season)-Date.now())/864e5);if(left>0){const own=p.owned['frame:ice'];add({name:ice.name,desc:`Sınırlı süre · ${left} gün kaldı`,tag:'SEZON',season:1,img:'assets/shop/ic_snow.png',btn:own?'✔ Sahipsin':this.gemp(ice.gem),cls:own?'own':'gem',dis:!!own},()=>this.buyFrame(ice))}
    note='Günün fırsatları her gün yenilenir.'}
-  else if(this.tab==='boost'){for(const b of BOOSTS)add({name:b.name,desc:b.desc,icon:b.icon,tag:b.tag,btn:'💎 '+b.gem,cls:'gem'},()=>{if(!this.pay({gem:b.gem}))return;const g=b.give;if(g.ammo)p.inv.ammo+=g.ammo;if(g.xpb)p.inv.xpb+=g.xpb;if(g.gold)META.addGold(g.gold);this.done(b.name)});
-   note=`Envanter: 🎯 ${p.inv.ammo} Cephane Paketi · ⚡ ${p.inv.xpb} XP Desteği. Cephane Paketi "Oyuna Katıl" ekranından açılır; dengeyi bozmamak için maç başına en fazla 1.`}
-  else if(this.tab==='cos'){add({name:'Gardırop',desc:'Şapka, kask, gözlük, kostüm, renk ve zafer efektleri',icon:'👗',btn:'AÇ'},()=>{this.close();WARD.open()});
-   for(const it of COS.pattern.filter(i=>i.gem)){const own=META.unlocked('pattern',it);add({name:it.name,desc:it.rar==='leg'?'Efsanevi görünüm':'Nadir görünüm',rar:it.rar,vis:`<img class="av" src="${this.cosImg('pattern',it.id)}" alt="">`,btn:own?'Sahipsin':'💎 '+it.gem,cls:'gem',dis:own},()=>{if(META.buy('pattern',it)){META.equip(MENU.species,'pattern',it.id);this.done(it.name)}})}}
-  else if(this.tab==='prof'){for(const f of FRAMES){const own=f.id==='none'||p.owned['frame:'+f.id],on=(p.frame||'none')===f.id;if(f.season&&!own&&new Date(f.season)<Date.now())continue;
-    add({name:f.name,rar:f.rar,vis:`<img class="av tav${f.id!=='none'?' fr-'+f.id:''}" src="${portrait(MENU.species,'#2f9bff')}" alt="">`,btn:on?'Kullanılıyor':own?'Kullan':f.gem?'💎 '+f.gem:'🪙 '+f.price,cls:own?'':f.gem?'gem':'',dis:on},()=>{if(own){p.frame=f.id;this.done(f.name,true)}else this.buyFrame(f)})}
-   for(const sp of SPK){const ok=META.canUse(sp),on=(p.avatar||'')===sp;add({name:'Avatar: '+SPECIES[sp].name,vis:`<img class="av" src="${portrait(sp,'#2f9bff')}" alt=""${ok?'':' style="filter:grayscale(1)"'}>`,btn:on?'Kullanılıyor':ok?'Kullan':`🔒 Sv ${META.unlockLv(sp)}`,dis:on||!ok},()=>{p.avatar=sp;this.done('Avatar',true)})}
-   note='Profil fotoğrafı açık karakterlerinden seçilir; çerçeve odadaki diğer oyunculara da görünür.'}
+  else if(this.tab==='boost'){const IMG={ammo1:'target',ammo5:'target',xpb3:'bolt',gold1k:'coin'};for(const b of BOOSTS)add({name:b.name,desc:b.desc,img:'assets/shop/ic_'+(IMG[b.id]||'target')+'.png',tag:b.tag,btn:this.gemp(b.gem),cls:'gem'},()=>{if(!this.pay({gem:b.gem}))return;const g=b.give;if(g.ammo)p.inv.ammo+=g.ammo;if(g.xpb)p.inv.xpb+=g.xpb;if(g.gold)META.addGold(g.gold);this.done(b.name)});
+   note=`Envanter: 🎯 ${p.inv.ammo} Cephane Paketi · ⚡ ${p.inv.xpb} XP Desteği. Cephane Paketi "Oyuna Katıl" ekranından açılır; maç başına en fazla 1.`}
+  else if(this.tab==='cos'){add({name:'Gardırop',desc:'Şapka, kask, gözlük, kostüm, renk ve zafer efektleri',img:'assets/shop/ic_dress.png',btn:'AÇ'},()=>{this.close();WARD.open()});
+   for(const it of COS.pattern.filter(i=>i.gem)){const own=META.unlocked('pattern',it);add({name:it.name,desc:it.rar==='leg'?'Efsanevi görünüm':'Nadir görünüm',rar:it.rar,tag:it.rar==='leg'?'POPÜLER':'',vis:`<img class="av" src="${this.cosImg('pattern',it.id)}" alt="">`,btn:own?'✔ Sahipsin':this.gemp(it.gem),cls:own?'own':'gem',dis:own},()=>{if(META.buy('pattern',it)){META.equip(MENU.species,'pattern',it.id);this.done(it.name)}})}}
+  else if(this.tab==='prof'){const src=portrait(p.avatar&&META.canUse(p.avatar)?p.avatar:MENU.species,'#2f9bff');L.push('<div class="shsec">🖼️ Profil Çerçeveleri</div>');
+   for(const f of FRAMES)L.push(frameCard(f,src));
+   L.push('<div class="shsec">🙂 Profil Fotoğrafı</div>');
+   for(const sp of SPK){const ok=META.canUse(sp),on=(p.avatar||'')===sp;add({name:SPECIES[sp].name,vis:frameHtml(p.frame,portrait(sp,'#2f9bff'),'56px').replace('class="bpf','style="filter:'+(ok?'none':'grayscale(1)')+'" class="bpf'),btn:on?'✔ Kullanılıyor':ok?'Kullan':`🔒 Sv ${META.unlockLv(sp)}`,cls:on?'own':'',dis:on||!ok},()=>{p.avatar=sp;this.done('Avatar',true)})}
+   note='Çerçeveye dokun: sahip olduğunu takarsın, olmayanı satın alırsın. Çerçeven odadaki ve arkadaş listesindeki herkese görünür.'}
   else{const kind=this.tab,items=(IAP.cat||[]).filter(x=>kind==='gem'?x.grant.gems&&!x.grant.gold||x.id==='starter_pack':x.grant.gold&&!x.grant.gems),en=IAP.enabled();
    if(IAP.cat===null)L.push('<div class="si"><b>Yükleniyor…</b></div>');else if(!items.length)L.push('<div class="si"><b>Mağaza sunucusuna ulaşılamadı</b><small>İnternet bağlantını kontrol et.</small></div>');
-   for(const x of items){const once=x.once&&p.owned['iap:starter'];add({name:x.title,desc:[x.grant.gems?'💎 '+x.grant.gems:'',x.grant.gold?'🪙 '+x.grant.gold:'',x.grant.boost?'🎯 '+x.grant.boost+' Cephane':'',x.grant.frame?'🖼️ Tropik Çerçeve':''].filter(Boolean).join(' · '),tag:x.tag,icon:kind==='gem'?'💎':'🪙',btn:once?'Alındı':IAP.price(x),cls:'money',dis:!en||once},()=>IAP.buy(x.id))}
+   const imgs=kind==='gem'?['gem','gembag','gemchest']:['coin','goldbag','goldchest'];
+   items.forEach((x,i)=>{const once=x.once&&p.owned['iap:starter'],k=x.id==='starter_pack'?'gemchest':imgs[Math.min(imgs.length-1,Math.floor(i*imgs.length/Math.max(1,items.length-(items.some(y=>y.id==='starter_pack')?1:0))))];
+    add({name:x.title,desc:[x.grant.gems?'💎 '+x.grant.gems:'',x.grant.gold?'🪙 '+x.grant.gold:'',x.grant.boost?'🎯 '+x.grant.boost+' Cephane':'',x.grant.frame?'🖼️ Tropik Çerçeve':''].filter(Boolean).join(' · '),tag:x.tag||(x.id==='starter_pack'?'YENİ OYUNCU':''),img:'assets/shop/ic_'+k+'.png',btn:once?'Alındı':IAP.price(x),cls:'money',dis:!en||once},()=>IAP.buy(x.id))});
    note=en?'Ödeme Google Play üzerinden alınır ve sunucuda doğrulanır; içerik ancak doğrulamadan sonra eklenir.':'Gerçek para ile satın alma henüz etkin değil: Google Play Billing yapılandırması bekleniyor.'}
   $('shList').innerHTML=L.join('');$('shNote').textContent=note;
-  $('shList').onclick=e=>{const b=e.target.closest('button[data-a]');if(b&&!b.disabled&&act[b.dataset.a]){SFX.init();act[b.dataset.a]()}}},
+  $('shList').onclick=e=>{const fc=e.target.closest('.frc[data-fr]');if(fc&&!fc.disabled){SFX.init();const f=FRAMES.find(x=>x.id===fc.dataset.fr),own=f.id==='none'||p.owned['frame:'+f.id];if(own){if((p.frame||'none')!==f.id){p.frame=f.id;this.done(f.name,true)}}else this.buyFrame(f);return}
+   const b=e.target.closest('button[data-a]');if(b&&!b.disabled&&act[b.dataset.a]){SFX.init();act[b.dataset.a]()}}},
  buyFrame(f){const p=META.p;if(!this.pay(f.gem?{gem:f.gem}:{price:f.price}))return;p.owned['frame:'+f.id]=1;p.frame=f.id;this.done(f.name)},
  done(name,quiet){META.save();MENUPROF.render();this.render();if(!quiet){SFX.heal();TOAST.show('🛍️ Satın alındı',name,'#9be7ff')}else SFX.ui();try{if(NET.ws&&NET.ws.readyState===1)NET.profile()}catch(e){}},
- cosImg(k,id){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.translate(32,46);x.scale(1.35,1.35);if(k==='hat'||k==='helmet'||k==='glasses')x.translate(0,8);drawAnimal(x,SPECIES[MENU.species],MENU.species,'#ff4d5a',{facing:1,t:1,cos:{...META.outfitFor(MENU.species),[k]:id}});return c.toDataURL()}};
-for(const b of $('shTabs').querySelectorAll('button'))b.onclick=()=>{SHOP.tab=b.dataset.t;SFX.ui();SHOP.render()};
+ cosImg(k,id){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.translate(64,92);x.scale(2.7,2.7);if(k==='hat'||k==='helmet'||k==='glasses')x.translate(0,8);drawAnimal(x,SPECIES[MENU.species],MENU.species,'#ff4d5a',{facing:1,t:1,cos:{...META.outfitFor(MENU.species),[k]:id}});return c.toDataURL()}};
+for(const b of $('shTabs').querySelectorAll('button'))b.onclick=()=>{SHOP.tab=b.dataset.t;SFX.ui();SHOP.render();$('shList').scrollTop=0;b.scrollIntoView({block:'nearest',inline:'nearest'})};
+// v12.2.1: yatay sekme şeritleri — fare tekerleği / fareyle sürükleme / ‹ › okları (dokunmatikte parmakla kaydırma zaten çalışır)
+function hScroll(el){if(!el||el.parentNode.classList.contains('hsw'))return;const w=document.createElement('div');w.className='hsw';el.parentNode.insertBefore(w,el);w.appendChild(el);
+ const mk=d=>{const b=document.createElement('button');b.type='button';b.className='hsa '+d;b.setAttribute('aria-label',d==='l'?'Sola kaydır':'Sağa kaydır');b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${d==='l'?'M15 4 6 12l9 8z':'M9 4l9 8-9 8z'}"/></svg>`;
+  b.onclick=e=>{e.stopPropagation();try{SFX.ui()}catch(_){}el.scrollBy({left:(d==='l'?-1:1)*Math.max(120,el.clientWidth*.7),behavior:'smooth'})};w.appendChild(b);return b};
+ const L=mk('l'),R=mk('r'),upd=()=>{const m=el.scrollWidth-el.clientWidth;L.classList.toggle('on',el.scrollLeft>4);R.classList.toggle('on',el.scrollLeft<m-4)};
+ el.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);new MutationObserver(()=>setTimeout(upd,30)).observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ el.addEventListener('wheel',e=>{if(el.scrollWidth<=el.clientWidth+2)return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d)return;e.preventDefault();el.scrollLeft+=d},{passive:false});
+ let sx=0,sl=0,drag=false,down=false;el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;drag=false;sx=e.clientX;sl=el.scrollLeft});
+ addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(!drag&&Math.abs(dx)>6)drag=true;if(drag)el.scrollLeft=sl-dx});
+ addEventListener('pointerup',()=>{down=false;setTimeout(()=>drag=false,0)});el.addEventListener('click',e=>{if(drag){e.stopPropagation();e.preventDefault()}},true);
+ setTimeout(upd,50);el._hsUpd=upd}
+hScroll($('shTabs'));hScroll($('wdTabs'));
+for(const b of document.querySelectorAll('.shadd'))b.onclick=()=>{SHOP.tab=b.dataset.st;SFX.ui();SHOP.render();$('shList').scrollTop=0}; // v12.2: sayaçlardaki (+)
 $('shClose').onclick=()=>SHOP.close();$('bShop').onclick=()=>SHOP.open();for(const b of document.querySelectorAll('.tplus[data-shop]'))b.onclick=()=>SHOP.open(b.dataset.shop); // v12.1.2: profildeki (+) butonlarını ezmesin
 
 // ================= v12.1: GÜNLÜK ŞANS ÇARKI =================

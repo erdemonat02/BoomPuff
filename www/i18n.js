@@ -144,7 +144,7 @@ const EN={
 'Joystick\'in ortasındaki':'Use the','(ya da Boşluk) ile zıpla. Havadayken tekrar basarsan çift zıplama!':'button in the middle of the joystick (or Space) to jump. Press again in mid-air for a double jump!',
 'Karakterinden geriye çek, güç topla, bırak. Beyaz noktalar atış yönünü gösterir.':'Pull back from your character, build up power, release. The white dots show the shot direction.','Kuklaya bir isabet kaydet. Patlama yarıçapı içinde kalması yeterli.':'Land a hit on the dummy. Catching it inside the blast radius is enough.',
 'Kırmızı kesikli çizgi rüzgârın mermiyi nereye savuracağını gösterir. Rüzgârda bir':'The red dashed line shows where the wind will carry your shot. Fire a','at.':'into the wind.','Alttaki panelden':'From the bottom panel pick the','nı (2) seç ve at. Rüzgârdan etkilenmez, 3 sn sonra patlar.':'(2) and throw it. It ignores wind and explodes after 3 s.',
-'Canın azaldı! Yeşil kalp butonuna (H) bas.':'Your health is low! Press the green heart button (H).','Mavi kalkan butonuna (J) bas. Bir sonraki turuna kadar hasarın yarısını emer.':'Press the blue shield button (J). It absorbs half the damage until your next turn.',
+'Canın azaldı! Kırmızı can iksiri butonuna (H) bas.':'Your health is low! Press the red health potion button (H).','Mavi kalkan butonuna (J) bas. Bir sonraki turuna kadar hasarın yarısını emer.':'Press the blue shield button (J). It absorbs half the damage until your next turn.',
 'Barın doldu! Sağ alttaki ULTİ butonuna bas ve bir süper güç seç.':'Your bar is full! Press the ULTI button at the bottom right and pick a super power.','Eğitimi tamamladın: +100 XP, +50 altın. Artık arenaya hazırsın!':'You finished training: +100 XP, +50 gold. You’re ready for the arena!',
 'ULTİ için 3 isabetli tur gerekli (':'ULTI needs 3 turns with a hit (','EĞİTİMİ BİTİR':'FINISH TRAINING',
 // yardım paneli başlıkları (gövde metni bloklar halinde aşağıda)
@@ -205,6 +205,22 @@ const EN={
 'Diğer karakterler seviye atladıkça sırayla açılır · seçmediğin karakter 2. seviyede açılır':'Other characters unlock as you level up · the one you don’t pick unlocks at level 2','MAYMUN':'MONKEY','ARI':'BEE','SEÇ':'PICK',
 '🧗 Çevik tırmanış — dik yamaçlara rahat çıkar':'🧗 Agile climber — scales steep slopes easily','🪽 Süzülür — düşme hasarı almaz':'🪽 Glides — takes no fall damage',
 'SEVİYE ATLADIN!':'LEVEL UP!','SEVİYE':'LEVEL','devam etmek için dokun':'tap to continue','📤 PAYLAŞ':'📤 SHARE','⏳ KAYDEDİLİYOR…':'⏳ SAVING…','🎬 Galeriye kaydedildi':'🎬 Saved to gallery','Galeri › Filmler › BOOMPUFF klasöründe':'In Gallery › Movies › BOOMPUFF',
+// ---- v12.2: arkadaşlar, yeni mağaza, profil çerçeveleri ----
+'🎮 Oyna':'🎮 Play','👥 Arkadaşlarım':'👥 My Friends','Arkadaşlarım':'My Friends','🎮 Oyuncu adın':'🎮 Your player name','Oda oluştur':'Create room','Odaya katıl':'Join a room','Davet Kodu Gir':'Enter Invite Code',
+'🗄️ Sunucu: otomatik — arkadaşlarına adres göndermen gerekmez':'🗄️ Server: automatic — no need to send your friends an address','Sunucu (gelişmiş)':'Server (advanced)','özel adres':'custom address',
+'Online maçta oda sahibinin cihazı oyunu yönetir; herkesin internet bağlantısı gerekir. Yerel çok oyunculu mod ayrı ve çevrimdışı çalışır.':'In online matches the room owner’s device runs the game; everyone needs an internet connection. Local multiplayer is separate and works offline.',
+'Senin kodun':'Your code','ARKADAŞ KODU':'FRIEND CODE','Arkadaş Ekle':'Add Friend','Arkadaş ekle':'Add friend','Arkadaş kodunu paylaş':'Share your friend code','Çevrimiçi':'Online','Lobide':'In lobby','Oyunda':'In a match','Çevrimdışı':'Offline',
+'Çevrimiçi (#)':'Online (#)','Oyunda (#)':'In a match (#)','Çevrimdışı (#)':'Offline (#)','Katıl':'Join','✔ Odanda':'✔ In your room','★ Arkadaş':'★ Friend','Son görülme:':'Last seen:','az önce':'just now','# dk önce':'# min ago','# sa önce':'# h ago','# gün önce':'# d ago',
+'Henüz arkadaşın yok':'No friends yet','Kodunu arkadaşına gönder ya da onun kodunu yazıp “Arkadaş Ekle”ye bas. Odadaki oyunculara dokunarak da ekleyebilirsin.':'Send your code to a friend, or type theirs and tap “Add Friend”. You can also tap players in your room to add them.',
+'seni arkadaş olarak ekledi':'added you as a friend','Sen de ekle':'Add back','Arkadaşlıktan çıkar':'Remove friend','Emin misin? Çıkar':'Sure? Remove','Arkadaş kodu:':'Friend code:','📨 OYUN DAVETİ':'📨 GAME INVITE','Hayır':'No','ODAYA KATIL':'JOIN ROOM','seni odasına davet ediyor':'invites you to their room',
+'👥 Arkadaş eklendi':'👥 Friend added','👥 Zaten arkadaşın':'👥 Already your friend','👥 Arkadaş kodu':'👥 Friend code','Bu senin kendi kodun 🙂':'That’s your own code 🙂','Çok hızlı denedin; biraz bekle.':'Too many tries; wait a moment.','Bu kodla oyuncu bulunamadı. Arkadaşının oyunu açık olmalı.':'No player found with this code. Your friend’s game must be open.',
+'📨 Davet gönderildi':'📨 Invite sent','📨 Davet':'📨 Invite','Maç sürerken davet gönderilemez':'You can’t send invites during a match','👥 Liste dolu':'👥 List full','En fazla 60 arkadaş eklenebilir':'You can add up to 60 friends','Arkadaş kodun:':'Your friend code:','Arkadaş kodun':'Your friend code',
+'Davet için önce bir odada olmalısın.':'You need to be in a room to invite.','Arkadaşın şu an çevrimiçi değil.':'Your friend is not online right now.','Arkadaşın şu an bir maçta.':'Your friend is in a match right now.','Arkadaşın zaten bu odada.':'Your friend is already in this room.','Çok hızlı davet gönderiyorsun; biraz bekle.':'You’re sending invites too fast; wait a moment.',
+'Günün Fırsatları':'Daily Deals','Avantaj':'Boosts','Kostüm & Efekt':'Outfits & FX','Profil':'Profile','Elmas':'Gems','Altın':'Gold','Altın satın al':'Buy gold','Elmas satın al':'Buy gems','✔ Sahipsin':'✔ Owned','✔ Kullanılıyor':'✔ In use','TAK':'EQUIP','SÜRESİ DOLDU':'EXPIRED',
+'🖼️ Profil Çerçeveleri':'🖼️ Profile Frames','🙂 Profil Fotoğrafı':'🙂 Profile Picture','Bugüne özel':'Today only','# yerine':'instead of #','Sınırlı süre':'Limited time','# gün kaldı':'# days left','POPÜLER':'POPULAR','EN AVANTAJLI':'BEST VALUE','YENİ OYUNCU':'NEW PLAYER',
+'Şapka, kask, gözlük, kostüm, renk ve zafer efektleri':'Hats, helmets, glasses, outfits, colours and victory effects','Efsanevi görünüm':'Legendary look',
+'Çerçeveye dokun: sahip olduğunu takarsın, olmayanı satın alırsın. Çerçeven odadaki ve arkadaş listesindeki herkese görünür.':'Tap a frame: equip the ones you own, buy the rest. Everyone in your room and friend list sees your frame.',
+'Çerçevesiz':'No frame','Altın Çerçeve':'Gold Frame','Tropik Çerçeve':'Tropical Frame','Alev Çerçeve':'Flame Frame','Kış Sezonu Çerçevesi':'Winter Season Frame','Kraliyet Çerçevesi':'Royal Frame',
 // dil düğmesi
 'Türkçe':'Türkçe','English':'English'
 };
@@ -244,6 +260,9 @@ const RULES=[
  [/^Yenildin! (\d+) – (\d+)$/,m=>'You lost! '+m[1]+' – '+m[2]],
  [/^(.+) kazandı! (\d+) – (\d+)$/,m=>T(m[1])+' wins! '+m[2]+' – '+m[3]],
  [/^Dalga (\d+) temizlendi!$/,m=>'Wave '+m[1]+' cleared!'],
+ [/^📨 (.+) seni davet etti$/,m=>'📨 '+m[1]+' invited you'], // v12.2
+ [/^Maçtan sonra: Arkadaşlarınla Oyna → kod (\w+)$/,m=>'After the match: Play with Friends → code '+m[1]],
+ [/^8 karakterli kodu gir \(ör\. (.+)\)$/,m=>'Enter the 8-character code (e.g. '+m[1]+')'],
 ];
 // Yardım paneli gövdeleri (parçalı cümleler yerine bütün blok)
 const BLOCKS={
