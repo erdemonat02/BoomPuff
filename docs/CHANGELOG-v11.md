@@ -1,5 +1,15 @@
 # BOOMPUFF 11.0.0 — Yeni ana menü, karakter ilerlemesi, mağaza, sohbet, 200 HP, skorbord
 
+## 12.2.4 — Google Play yayın hazırlığı
+- **Yasal metinler:** `gizlilik.html`, `hizmet-sartlari.html`, `hesap-sil.html` içine geliştirici adı (Muhammed Erdem Onat) ve iletişim e-postası (erdemonat01@gmail.com) yazıldı; son güncelleme 1 Aralık 2026. `LICENSE` ve `index.html` / `server.js` telif notlarında hak sahibi tam adla.
+- **Mağaza:** Google Play ödemeleri etkin değilken (`IAP.enabled()` false) gerçek para sekmeleri (Elmas, Altın) gizli. Profil ve gardırobun (+) düğmeleri en yakın sekmeye yönleniyor: altın → Avantaj (Altın Takası), elmas → Günün Fırsatları. Ödemeler açılınca sekmeler kendiliğinden görünür.
+- **Play mağaza metni** (`store/play-store-listing.md`) güncel özelliklerle baştan yazıldı: online, lig, arkadaşlar, 10 karakter, 11 silah, harita olayları. Eski metin internetsiz/satın almasız diyordu.
+- **Ekran görüntüleri:** `store/screenshots/play-01 … play-07.png` (1920×1080, 12.2.4'ten başsız Edge + CDP ile).
+- **Play Console yanıtları:** `store/play-console-formlar.md` (veri güvenliği, IARC, hedef kitle 13+, uygulama erişimi).
+- **Yayın rehberi:** `docs/PLAY-YAYIN-REHBERI.md` (yükleme anahtarı, Firebase sırası, hesap seçimi, kapalı test, ödemeler için gerekenler).
+- ⚠️ Öne çıkan grafikte (`feature-graphic-1024x500.png`) oyunda olmayan bir timsah var; değiştirilmesi önerildi.
+- `APP_VER` 12.2.4, service worker `boompuff-v12.2.4`, Android versionCode 22.
+
 ## 12.2.3 — Güvenlik düzeltmesi ve telif bildirimi
 - **Sunucu çökme açığı (kritik):** bozuk %-kodlu bir adres (ör. `/%E0%A4%A`) `decodeURIComponent` içinde yakalanmayan hata fırlatıp tüm sunucuyu (ve açık maçları) düşürüyordu. Artık 400 döner; `new URL` ayrıştırması da korundu (`server.js`).
 - **Güvenlik incelemesi notları:** dizin dışına dosya okuma (path traversal) denemeleri 404; gizli anahtarlar depoda ve geçmişte yok; Firestore istemcilere kapalı. Açık kalan riskler: lig sonuçları oda sahibinin istemcisinden geliyor (değiştirilmiş istemci sahte sonuç gönderebilir), ekonomi cihazda, bağlantı sayısına IP başına sınır yok.

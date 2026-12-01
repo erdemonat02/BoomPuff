@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 erdemonat02 (BOOMPUFF). Tüm hakları saklıdır / All rights reserved. Bkz. LICENSE.
+// Copyright (c) 2025-2026 Muhammed Erdem Onat (BOOMPUFF). Tüm hakları saklıdır / All rights reserved. Bkz. LICENSE.
 // BOOMPUFF v10 — online oda sunucusu (Node.js + WebSocket)
 // • Oda oluşturma / 6 haneli davet kodu / herkese açık oda listesi / 2–8 kişi / hazır durumu / ayrılma
 // • Maç sırasında oyun durumu "oda sahibi otoritesi" ile akar: oda sahibinin istemcisi fiziği çalıştırır,
