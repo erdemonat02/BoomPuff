@@ -15,3 +15,5 @@ server/data/
 # v11.7: Gemini ham görselleri (yalnızca yerel)
 www/assets/**/_kaynak/
 store/_kaynak/
+# v12.2.6: Firebase hizmet hesabı anahtarları (indirilen adları: <proje>-firebase-adminsdk-<id>.json)
+*adminsdk*.json

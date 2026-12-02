@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "1073844255284-bltj18nah72il649889431jp0suco05e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.boompuff.game",
+            "certificate_hash": "db3cf34fdbad20236479f82bb173f6bf26a5a6ee"
+          }
+        },
+        {
           "client_id": "1073844255284-6a2pn0kh8ovr57sjgmpm1nr4tc390ogv.apps.googleusercontent.com",
           "client_type": 3
         }
