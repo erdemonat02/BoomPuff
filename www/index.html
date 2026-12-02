@@ -4163,7 +4163,7 @@ const LOAD={tm:0,raf:0,ready:false,done:true,dur:2.4,
 // ================= v8: PROFİL, İLERLEME, ALTIN, KOSTÜM, GÖREV, BAŞARIM =================
 // v9: kayıt şeması v2 (v8 = v1). Anahtar adı aynı kaldı → eski kayıtlar korunur. Yedek: bp_profile_bak
 // Not: localStorage yalnızca bu cihaz/tarayıcıda saklanır; cihazlar arası senkronizasyon veya bulut kaydı YOKTUR.
-const SAVE_KEY='bp_profile',SAVE_BAK='bp_profile_bak',SAVE_VER=3,APP_VER='12.2.5';
+const SAVE_KEY='bp_profile',SAVE_BAK='bp_profile_bak',SAVE_VER=3,APP_VER='12.2.6';
 // v12.2: profil çerçevesi — avatar yuvası + şeffaf çerçeve görseli (assets/shop/fr_*.png). 'none' = ince pembe kenar.
 function frameId(fr){return['gold','tropic','fire','ice','royal'].includes(fr)?fr:'none'}
 function frameHtml(fr,src,size){const f=frameId(fr);return`<span class="bpf ${f}"${size?` style="--s:${size}"`:''}><img class="bpfa" src="${src}" alt="" draggable="false">${f!=='none'?`<img class="bpff" src="assets/shop/fr_${f}.png" alt="" draggable="false">`:''}</span>`}

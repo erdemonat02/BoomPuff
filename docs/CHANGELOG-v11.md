@@ -1,5 +1,11 @@
 # BOOMPUFF 11.0.0 — Yeni ana menü, karakter ilerlemesi, mağaza, sohbet, 200 HP, skorbord
 
+## 12.2.6 — Tanıtım sayfası ve Google marka doğrulaması hazırlığı
+- Google OAuth marka doğrulaması reddi: ana sayfa (oyunun kendisi) giriş ekranının arkasında, amacı açıklamıyor, gizlilik bağlantısı yok, ad eşleşmiyor; Render uyurken yanıt vermiyor; alan adı sahipliği yok; gizlilik politikası yetersiz.
+- **Yeni `www/hakkinda.html`:** girişsiz, herkese açık tanıtım sayfası. Başlık BOOMPUFF, oyunun amacı, özellikler, 4 gerçek ekran görüntüsü (`assets/landing/*.jpg`, 1280 px), Google ile girişte hangi verilerin neden alındığı, İngilizce özet, altbilgide Gizlilik / Hizmet Şartları / Hesap silme / iletişim. OAuth ana sayfa URL'si: `https://boompuff.onrender.com/hakkinda.html`. Oyun `/` adresinde kaldı (iPhone ana ekran sürümü bozulmasın diye).
+- **Gizlilik politikası:** yeni "2a. Google ile giriş — Google kullanıcı verileri" bölümü (yalnızca ad/e-posta/kimlik, kullanım, paylaşmama, Limited Use beyanı), "10. Değişiklikler" ve tam İngilizce sürüm (`#en`). Son güncelleme 2 Aralık 2026.
+- `APP_VER` 12.2.6, service worker `boompuff-v12.2.6`, Android versionCode 24.
+
 ## 12.2.5 — Firebase hesapları açıldı
 - `www/firebase-config.js`: proje `boompuff-1db23` (apiKey, authDomain, projectId, Google web istemci kimliği). Giriş ekranında Google ile devam et, Hesap oluştur ve Giriş yap etkin; misafir düğmesi duruyor.
 - Firebase tarafı (kullanıcı yaptı): Authentication › Google (genel ad BOOMPUFF), Firestore `(default)` Standard, kurallar `allow read, write: if false` yayınlandı. Spark plan (yedekleme yok; ödemeler açılınca Blaze + bütçe uyarısı düşünülecek).
