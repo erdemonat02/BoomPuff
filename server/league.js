@@ -5,6 +5,7 @@
 //     league/{YYYY-MM}                    { finalized }
 //     league/{YYYY-MM}/players/{uid}      { name, sp, pts, dmg, wins, games, streak, best, last }
 //     rewards/{uid}_{YYYY-MM}             { uid, month, rank, gems, gold, claimed }
+//     names/{anahtar}                     { uid, name, at } — v12.3: tekil oyuncu adı (hesaplılara ayrılır; ilk gelen alır)
 // • Puan (Genel): galibiyet +30, mağlubiyet +5 (katılım), seri bonusu (2. galibiyetten itibaren +5/galibiyet, en fazla +25),
 //   hasar puanı = verilen hasar / 10 (en fazla +30). Sekmeler: Genel (pts), Hasar (dmg toplamı), Seri (ayın en uzun galibiyet serisi).
 // • Hile önlemleri (oda sahibi fiziği çalıştırdığı için tam koruma değildir): odada en az 2 FARKLI giriş yapmış hesap,
@@ -46,11 +47,35 @@ async function verify(idToken) { if (!ready || !idToken || typeof idToken !== 's
   try { const t = await auth.verifyIdToken(idToken); return { uid: t.uid, email: t.email || '', name: t.name || '' }; } catch (e) { return null; } }
 async function userOf(req) { const h = req.headers.authorization || ''; return h.startsWith('Bearer ') ? verify(h.slice(7)) : null; }
 
+// ---- v12.3: tekil oyuncu adı ----
+// Anahtar: Türkçe küçük harf, I/ı/İ/i aynı, boşluklar yok sayılır → "Boom Puff", "BOOMPUFF", "boompuff" aynı ad.
+// Varsayılan adlar (Oyuncu, Misafir…) kimseye ayrılmaz. Ad yalnızca giriş yapmış hesaba ayrılır; misafir ayrılmış adı seçemez.
+const SHARED = new Set(['oyuncu', 'misafir', 'player', 'guest']);
+const nameKey = n => clean(n, 14).toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/\s+/g, '');
+const OWN = new Map(); // anahtar → { uid|null, at } — sık okunan sahip bilgisi (Firestore okuma kotası için 5 dk)
+async function ownerOf(name) { if (!ready) return null; const k = nameKey(name); if (!k || SHARED.has(k)) return null;
+  const c = OWN.get(k); if (c && Date.now() - c.at < 300000) return c.uid;
+  const s = await db.collection('names').doc(k).get(), uid = s.exists ? s.data().uid : null; OWN.set(k, { uid, at: Date.now() }); if (OWN.size > 5000) OWN.clear(); return uid; }
+// Adı bu hesaba ayır; eski ayrılmış adı serbest bırak. { ok, name } | { ok:false, code:'taken'|'empty' }
+async function claimName(uid, name) { const n = clean(name, 14), k = nameKey(n); if (!k) return { ok: false, code: 'empty' };
+  const uref = db.collection('users').doc(uid);
+  const r = await db.runTransaction(async tx => { const us = await tx.get(uref), old = us.exists ? us.data().nameKey || '' : '';
+    if (SHARED.has(k)) { if (old && old !== k) tx.delete(db.collection('names').doc(old)); tx.set(uref, { name: n, nameKey: '' }, { merge: true }); return { ok: true, name: n, freed: old }; }
+    const nref = db.collection('names').doc(k), ns = await tx.get(nref);
+    if (ns.exists && ns.data().uid !== uid) return { ok: false, code: 'taken' };
+    tx.set(nref, { uid, name: n, at: Date.now() }); if (old && old !== k) tx.delete(db.collection('names').doc(old));
+    tx.set(uref, { name: n, nameKey: k }, { merge: true }); return { ok: true, name: n, freed: old !== k ? old : '' }; });
+  if (r.ok) { if (!SHARED.has(k)) OWN.set(k, { uid, at: Date.now() }); if (r.freed) OWN.delete(r.freed); }
+  return r; }
+
 // kullanıcı kaydı (ilk girişte oluşur); league varsayılan açık
 // keep=true (WebSocket bağlantısı): kayıt varsa adı/karakteri ezme — ad, istemcinin HTTP 'hello' isteğinden gelir
+// v12.3: hello'daki ad da ayrılır; ad başkasınınsa kayıttaki ad korunur ve nameTaken döner
 async function touchUser(uid, name, sp, keep) { const ref = db.collection('users').doc(uid), s = await ref.get();
-  const o = { seen: Date.now() }; if (!s.exists || !keep) { o.name = clean(name, 14) || 'Oyuncu'; o.sp = clean(sp, 12) || 'monkey'; } if (!s.exists) { o.league = true; o.created = Date.now(); }
-  await ref.set(o, { merge: true }); return s.exists ? s.data().league !== false : true; }
+  const o = { seen: Date.now() }; let taken = false;
+  if (!s.exists || !keep) { o.sp = clean(sp, 12) || 'monkey'; const c = await claimName(uid, clean(name, 14) || 'Oyuncu'); if (!c.ok) { taken = true; if (!s.exists) o.name = 'Oyuncu'; } }
+  if (!s.exists) { o.league = true; o.created = Date.now(); }
+  await ref.set(o, { merge: true }); const league = s.exists ? s.data().league !== false : true; return keep ? league : { league, nameTaken: taken }; }
 
 // ---- maç sonucu (oda sahibinin 'result' mesajından) ----
 // players: [{uid, name, sp, seat, league}] — yalnızca giriş yapmış oyuncular; st: [{seat, dd, k, won}]
@@ -100,7 +125,9 @@ async function claim(me, id) { const ref = db.collection('rewards').doc(clean(id
   return db.runTransaction(async tx => { const s = await tx.get(ref); if (!s.exists || s.data().uid !== me.uid || s.data().claimed) return null; tx.update(ref, { claimed: true, claimedAt: Date.now() }); const d = s.data(); return { gems: d.gems, gold: d.gold, rank: d.rank, month: d.month }; }); }
 async function setOpt(me, on) { await db.collection('users').doc(me.uid).set({ league: !!on }, { merge: true }); if (!on) { await db.collection('league').doc(month()).collection('players').doc(me.uid).delete(); CACHE.clear(); } return { ok: true, league: !!on }; }
 // Hesap silme (Google Play kuralı): kullanıcı kaydı, bu ayın ve geçen ayın lig satırı, ödülleri ve Firebase hesabı silinir.
-async function deleteAccount(me) { const b = db.batch(); b.delete(db.collection('users').doc(me.uid));
+async function deleteAccount(me) { const b = db.batch(), us = await db.collection('users').doc(me.uid).get(), nk = us.exists ? us.data().nameKey || '' : '';
+  if (nk) { const ns = await db.collection('names').doc(nk).get(); if (ns.exists && ns.data().uid === me.uid) b.delete(ns.ref); OWN.delete(nk); } // v12.3: ayrılmış ad serbest kalır
+  b.delete(db.collection('users').doc(me.uid));
   for (const m of [month(), prevMonth()]) b.delete(db.collection('league').doc(m).collection('players').doc(me.uid));
   (await db.collection('rewards').where('uid', '==', me.uid).get()).forEach(d => b.delete(d.ref)); await b.commit(); CACHE.clear();
   try { await auth.deleteUser(me.uid); } catch (e) {} return { ok: true }; }
@@ -111,8 +138,11 @@ function handle(req, res, u, out, body) {
   if (!ready) { out(200, { ok: false, code: 'not_configured' }); return true; }
   (async () => { const me = await userOf(req);
     if (u.pathname === '/api/league' && req.method === 'GET') return out(200, await board(u.searchParams.get('tab'), me));
+    // v12.3: ad uygun mu? (misafir de sorar) → { ok, free }. Kendi adın her zaman uygundur.
+    if (u.pathname === '/api/account/name' && req.method === 'GET') { const n = u.searchParams.get('n') || '', o = await ownerOf(n); return out(200, { ok: true, free: !o || !!(me && o === me.uid) }); }
     if (!me) return out(401, { ok: false, code: 'auth' });
-    if (u.pathname === '/api/account/hello' && req.method === 'POST') { const j = await body(); return out(200, { ok: true, league: await touchUser(me.uid, j && j.name || me.name, j && j.sp) }); }
+    if (u.pathname === '/api/account/name' && req.method === 'POST') { const j = await body(), r = await claimName(me.uid, j && j.name); return out(r.ok ? 200 : 409, r); }
+    if (u.pathname === '/api/account/hello' && req.method === 'POST') { const j = await body(), t = await touchUser(me.uid, j && j.name || me.name, j && j.sp); return out(200, { ok: true, league: t.league, nameTaken: t.nameTaken }); }
     if (u.pathname === '/api/league/rewards' && req.method === 'GET') return out(200, { ok: true, list: await rewards(me) });
     if (u.pathname === '/api/league/claim' && req.method === 'POST') { const j = await body(), g = await claim(me, j && j.id); return out(g ? 200 : 409, g ? { ok: true, grant: g } : { ok: false, code: 'claimed' }); }
     if (u.pathname === '/api/league/opt' && req.method === 'POST') { const j = await body(); return out(200, await setOpt(me, j && j.on)); }
@@ -121,4 +151,4 @@ function handle(req, res, u, out, body) {
   })().catch(e => { console.error('LİG API hatası', e.message); out(500, { ok: false, code: 'error' }); });
   return true;
 }
-module.exports = { configured, verify, touchUser, recordMatch, handle, month, TIERS, _finalizePrev: finalizePrev };
+module.exports = { configured, verify, touchUser, recordMatch, handle, month, TIERS, ownerOf, claimName, nameKey, _finalizePrev: finalizePrev, _setDb: d => { db = d; ready = !!d; } }; // _setDb: yalnızca birim testi

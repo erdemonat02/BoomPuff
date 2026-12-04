@@ -1,6 +1,6 @@
 {
   "name": "boompuff-server",
-  "version": "12.2.6",
+  "version": "12.3.0",
   "private": true,
   "license": "UNLICENSED",
   "description": "BOOMPUFF online oda sunucusu (WebSocket) + statik oyun dosyaları",
