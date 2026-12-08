@@ -14,11 +14,35 @@
       },
       "oauth_client": [
         {
+          "client_id": "1073844255284-5aelgjp6sqt8113p1iv3e158k6orauif.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.boompuff.game",
+            "certificate_hash": "23c384648beddd976ecf502f32f52d4f53509c65"
+          }
+        },
+        {
+          "client_id": "1073844255284-94gmh2c29igk6apu5uoa3iohahfoloe1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.boompuff.game",
+            "certificate_hash": "f35ace0c04c12892ae66550a368f874fcb47ea08"
+          }
+        },
+        {
           "client_id": "1073844255284-bltj18nah72il649889431jp0suco05e.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.boompuff.game",
             "certificate_hash": "db3cf34fdbad20236479f82bb173f6bf26a5a6ee"
+          }
+        },
+        {
+          "client_id": "1073844255284-f32e12nlhfa22kc6j15r733k3dgmn47j.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.boompuff.game",
+            "certificate_hash": "f6c756887af03d292e68d56a3a63f9c162d72e43"
           }
         },
         {

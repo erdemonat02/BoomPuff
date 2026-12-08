@@ -7,7 +7,7 @@ android {
         applicationId "com.boompuff.game"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 24         // her Play yüklemesinde artırın
+        versionCode 26        // her Play yüklemesinde artırın
         versionName "12.2.6"    // package.json → version ile aynı tutun
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
