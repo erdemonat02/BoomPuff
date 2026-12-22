@@ -1,5 +1,14 @@
 # BOOMPUFF 11.0.0 — Yeni ana menü, karakter ilerlemesi, mağaza, sohbet, 200 HP, skorbord
 
+## 12.3.1 — Kapalı test güncellemesi: hata düzeltmeleri
+- **Android geri tuşu:** Çark, Lig, Arkadaşlarınla Oyna, satın alma onayı, oyuncu kartı, davet, yasal metin, lig ödülü ve seviye atlama pencereleri listede yoktu; geri tuşu "Oyundan çık?" diyordu. Artık en üstteki pencere kapanıyor.
+- **Online: sonsuz bekleme.** Yeniden bağlanınca sunucu 3 sn içinde odayı bildirmezse (oturum düşmüş / sunucu yeniden başlamış) maçtan çıkılıp uyarı gösteriliyor (`NET.checkRoom`). Kısa kopmada maça dönüş aynen sürüyor. `NET.lost` yalnızca online maçtan menüye atıyor.
+- **Online: oda sahibi beklemesi.** 3 sn veri gelmezse "Oda sahibinden veri gelmiyor", oda sahibi uygulamayı arka plana alınca "Oda sahibi uygulamadan çıktı" yazısı (`watchHost`, `ev:{k:'bg'}`). Sunucu değişikliği gerekmez. Maç, oda sahibi dönene kadar yine durur.
+- **Sonuç ekranı:** maç bitince hemen menüye dönülürse artık menünün üstüne açılmıyor.
+- **Titreşim:** `AndroidManifest.xml`'e `VIBRATE` izni eklendi (12.3.0'daki titreşim izinsiz çalışmazdı).
+- `APP_VER` 12.3.1, service worker `boompuff-v12.3.1`, Android versionCode 26, versionName 12.3.1.
+- Test: geri tuşu, sonuç ekranı, veri kesintisi, kısa kopma ve oturum kaybı tarayıcıda denendi. **Gerçek telefonda ve iki cihazla denenmedi.**
+
 ## 12.3.0 — Castle Busters referansından ilk 4 madde (docs/REFERANS-CASTLE-BUSTERS.md)
 - **Büyük sıra duyurusu:** her tur başında ekran ortasında "SIRA SENDE!" (yeşil), "RAKİBİN SIRASI" (kırmızı), "TAKIM ARKADAŞIN" (mavi, online takım) veya yerel oyunda "SIRA: OYUNCU 2". Alt satırda karakter adı ve tur notu (sis, kum fırtınası…). Online istemcide de görünür (`ui.turnCall`, `applySnap`). Eğitimde eski küçük afiş kaldı.
 - **Ani ölüm geri sayımı:** son 3 turda ekran kararır, "3 TUR KALDI / 2 TUR KALDI / SON TUR!" ve ani ölüm başlarken "ANİ ÖLÜM!" çıkar. Duyurular sırayla gösterilir (`ui.call` kuyruğu). Sayacın altında "TUR 5/20" rozeti var; son 3 turda kırmızı ve nabız gibi atıyor.

@@ -56,7 +56,7 @@ Online maçlar, lig ve arkadaş sistemi için internet bağlantısı gerekir. He
 Oyun → **Strateji** (alternatif: Gündelik). Etiketler: Topçu, Sıra tabanlı, Çok oyunculu, Gündelik.
 
 ## İletişim bilgileri (Mağaza ayarları)
-- E-posta: erdemonat01@gmail.com
+- E-posta: boompuffgame@gmail.com
 - Web sitesi (isteğe bağlı): https://boompuff.onrender.com
 - Gizlilik politikası: https://boompuff.onrender.com/gizlilik.html
 

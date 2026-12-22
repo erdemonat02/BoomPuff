@@ -123,4 +123,41 @@ public class BpMediaPlugin extends Plugin {
             call.reject("share: " + e.getMessage());
         }
     }
+
+    /** v12.4 — Ayarlar › Oyunu Değerlendir: Play Store uygulamasında oyunun sayfasını açar (yoksa tarayıcıda). */
+    @PluginMethod
+    public void openStore(PluginCall call) {
+        String pkg = getContext().getPackageName();
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + pkg));
+            i.setPackage("com.android.vending");
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getActivity().startActivity(i);
+            call.resolve();
+        } catch (Exception e) {
+            try {
+                Intent w = new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + pkg));
+                w.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                getActivity().startActivity(w);
+                call.resolve();
+            } catch (Exception e2) {
+                call.reject("openStore: " + e2.getMessage());
+            }
+        }
+    }
+
+    /** v12.4 — Ayarlar › Arkadaşına Gönder: oyunun bağlantısını Android paylaşım penceresiyle gönderir. */
+    @PluginMethod
+    public void shareText(PluginCall call) {
+        try {
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType("text/plain");
+            i.putExtra(Intent.EXTRA_SUBJECT, call.getString("title", "BOOMPUFF"));
+            i.putExtra(Intent.EXTRA_TEXT, call.getString("text", ""));
+            getActivity().startActivity(Intent.createChooser(i, call.getString("title", "Paylaş")));
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("shareText: " + e.getMessage());
+        }
+    }
 }

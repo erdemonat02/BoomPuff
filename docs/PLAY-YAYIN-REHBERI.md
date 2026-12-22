@@ -65,7 +65,7 @@ Ayrıntılı adımlar: **`docs/HESAP-LIG-KURULUM.md`** (yaklaşık 30–40 dk). 
 2. Web uygulaması ekle → çıkan `apiKey / authDomain / projectId` ve Google **Web istemci kimliği** değerlerini Claude'a verin. Bunlar gizli değildir; Claude `www/firebase-config.js`'e yazar.
 3. Hizmet hesabı anahtarı (.json) → **Render › Environment › `FIREBASE_SA_JSON`**. Bu **gizlidir**: Claude'a vermeyin, doğrudan Render'a siz yapıştırın.
 4. Android uygulaması ekle: paket adı `com.boompuff.game`, SHA-1 = 1.4'teki değer → `google-services.json`'u indirip `boompuff-v10\android\app\` içine koyun. Claude `tools/enable-google-android.ps1`'i çalıştırır.
-5. Google Cloud Console › OAuth onay ekranı: uygulama adı BOOMPUFF, e-posta erdemonat01@gmail.com, gizlilik adresi → **In production**.
+5. Google Cloud Console › OAuth onay ekranı: uygulama adı BOOMPUFF, e-posta boompuffgame@gmail.com, gizlilik adresi → **In production**.
 6. Play'e ilk yüklemeden sonra: Play Console › Uygulama imzalama › "Uygulama imzalama anahtarı" SHA-1'ini de Firebase Android uygulamasına ekleyin. Bu yapılmazsa **mağazadan inen sürümde Google ile giriş çalışmaz**.
 
 ---

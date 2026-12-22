@@ -18,7 +18,7 @@ Play Console › sol menü **Uygulamanızı yapılandırın** (Uygulama içeriğ
 **Hayır, uygulamamda reklam yok.**
 
 ## 4. İçerik derecelendirmesi (IARC anketi)
-- E-posta: erdemonat01@gmail.com · Kategori: **Oyun**
+- E-posta: boompuffgame@gmail.com · Kategori: **Oyun**
 
 | Soru | Yanıt | Not |
 |---|---|---|
@@ -76,5 +76,5 @@ Toplanmayanlar: konum, kişiler, fotoğraf/video (en iyi atış videosu yalnızc
 
 ## 8. Mağaza ayarları
 - Uygulama mı oyun mu: **Oyun** · Kategori: **Strateji**
-- E-posta: erdemonat01@gmail.com
+- E-posta: boompuffgame@gmail.com
 - Metinler ve görseller: `store/play-store-listing.md`
