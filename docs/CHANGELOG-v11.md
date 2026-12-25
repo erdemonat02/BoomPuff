@@ -1,5 +1,12 @@
 # BOOMPUFF 11.0.0 — Yeni ana menü, karakter ilerlemesi, mağaza, sohbet, 200 HP, skorbord
 
+## 12.6.0 — Yeni menüler, güç kartları, STRIKE, şikâyet/engelleme (25.12.2026)
+- **12.4.0–12.6.0 arası:** yeni karakter çizimleri, 2.5D Orman Adası, Seri Füze, güç kartları, STRIKE, boss dalgası, çıkartma albümü, yeni ana menü, Oyuna Katıl, Ayarlar ve Arkadaşlarınla Oyna ekranları, arkadaşlık isteği (karşı taraf onaylar).
+- **Nişan iptali:** çekerken ✕ İPTAL düğmesi; düğmede ya da başlangıç halkasında bırakınca, sağ tıkla veya Esc ile iptal.
+- **Seviye rozeti** her yerde defneli kalkan (`--lvw`, menu3.css); profil fotoğrafı ana menüdeki halkayla aynı; mağaza sekme ve kartları küçüldü.
+- **Şikâyet ve engelleme (Google Play kullanıcı içeriği kuralı):** sohbette mesaja ya da odada oyuncuya dokun → oyuncu kartı → Şikâyet et / Engelle. Engel listesi cihazda (`META.p.blk`), Arkadaşlarım sekmesinin altında. Şikâyetler Firestore `reports` koleksiyonuna yazılır (neden, taraflar, en fazla 10 son mesaj), 90 günden eskiler yeni şikâyet geldikçe silinir; hesap silinince o hesabınkiler de silinir.
+- Gizlilik politikası ve Hizmet Şartları güncellendi. Mağaza görüntüleri: `tools/store-shots.mjs`. Android versionCode 27.
+
 ## 12.3.1 — Kapalı test güncellemesi: hata düzeltmeleri
 - **Android geri tuşu:** Çark, Lig, Arkadaşlarınla Oyna, satın alma onayı, oyuncu kartı, davet, yasal metin, lig ödülü ve seviye atlama pencereleri listede yoktu; geri tuşu "Oyundan çık?" diyordu. Artık en üstteki pencere kapanıyor.
 - **Online: sonsuz bekleme.** Yeniden bağlanınca sunucu 3 sn içinde odayı bildirmezse (oturum düşmüş / sunucu yeniden başlamış) maçtan çıkılıp uyarı gösteriliyor (`NET.checkRoom`). Kısa kopmada maça dönüş aynen sürüyor. `NET.lost` yalnızca online maçtan menüye atıyor.

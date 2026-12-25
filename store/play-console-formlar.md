@@ -1,4 +1,4 @@
-# BOOMPUFF — Play Console formları için yanıtlar (12.2.4, 01.12.2026)
+# BOOMPUFF — Play Console formları için yanıtlar (12.6.0, 25.12.2026)
 
 > İlk sürüm için: **hesaplar açık (Firebase)**, **gerçek parayla satın alma kapalı**, **reklam yok**, **hedef kitle 13+**.
 > Ödemeler açıldığında 4. ve 5. bölümdeki "IAP açılınca" maddelerini güncelleyin.
@@ -29,7 +29,7 @@ Play Console › sol menü **Uygulamanızı yapılandırın** (Uygulama içeriğ
 | Kumar (gerçek para) | Hayır | |
 | Simüle kumar | **Hayır** | Şans çarkı yalnızca oyun içinde kazanılan elmasla çevriliyor. Gerçek parayla elmas satılmıyor. ⚠️ IAP açılınca yeniden değerlendirin. |
 | Kullanıcılar etkileşime giriyor / iletişim kuruyor | **Evet** | Online maçta sohbet ve arkadaş daveti |
-| Kullanıcı içerik paylaşabiliyor | **Evet** (yalnızca metin sohbet) | Küfür filtresi var |
+| Kullanıcı içerik paylaşabiliyor | **Evet** (yalnızca metin sohbet) | Küfür filtresi, oyuncu şikâyet etme ve engelleme var (12.6.0) |
 | Kullanıcı konumu paylaşılıyor | Hayır | |
 | Dijital ürün satın alma | **Hayır** | ⚠️ IAP açılınca **Evet** |
 | Rastgele öğeler (loot box) satın alma | **Hayır** | ⚠️ IAP açılınca şans çarkı için oranlar gösterilmeli |
@@ -57,7 +57,7 @@ Beklenen sonuç: PEGI 7 / ESRB Everyone 10+ civarı, "Kullanıcılar etkileşimd
 | Kişisel bilgiler › **E-posta adresi** | Evet | İsteğe bağlı | Hesap yönetimi | Yalnızca hesap açan |
 | Kişisel bilgiler › **Ad** | Evet | İsteğe bağlı | Uygulama işlevi, Hesap yönetimi | Oyuncu adı / Google adı |
 | Kişisel bilgiler › **Kullanıcı kimlikleri** | Evet | İsteğe bağlı | Hesap yönetimi | Firebase kullanıcı kimliği |
-| Mesajlar › **Diğer uygulama içi mesajlar** | Evet, **geçici işleniyor** | İsteğe bağlı | Uygulama işlevi | Sohbet sunucuda saklanmaz, odaya iletilir |
+| Mesajlar › **Diğer uygulama içi mesajlar** | Evet (⚠️ 12.6.0 ile değişti: artık "geçici işleniyor" **seçilmez**) | İsteğe bağlı | Uygulama işlevi, Dolandırıcılık önleme/güvenlik | Sohbet odaya iletilir; bir oyuncu şikâyet edilirse son en fazla 10 mesajı 90 gün saklanır |
 | Uygulama etkinliği › **Uygulama içi işlemler** | Evet | İsteğe bağlı | Uygulama işlevi | Lig istatistikleri (galibiyet, hasar) |
 | Cihaz veya diğer kimlikler | Evet | Zorunlu | Uygulama işlevi | Online için rastgele oyuncu/arkadaş kodu |
 

@@ -1,4 +1,4 @@
-# BOOMPUFF — Google Play mağaza metinleri (12.2.4, 01.12.2026)
+# BOOMPUFF — Google Play mağaza metinleri (12.6.0, 25.12.2026)
 
 > Yalnızca oyunda **gerçekten bulunan** özellikler yazıldı (kaynak: `www/index.html`). Gerçek parayla satın alma ilk sürümde **kapalı**, metinde geçmiyor; ödemeler açılınca "Uygulama içi satın alma" cümlesi eklenecek.
 > Play Console › Büyüme › Mağaza varlığı › Ana mağaza girişi alanlarına kopyalayın.
@@ -20,8 +20,8 @@ Karakterinden geriye çek ve bırak. Güç, açı ve rüzgâr tek bakışta gör
 🌐 ARKADAŞLARINLA ONLINE
 • Oda kur, 6 haneli kodu arkadaşına gönder ya da açık odalara katıl
 • 2–8 oyunculu Klasik maç, 1v1 Ölüm Maçı ve 2v2 / 3v3 Takım Savaşı
-• Arkadaş kodu ile arkadaş ekle, kimin çevrimiçi olduğunu gör, tek dokunuşla davet et
-• Bekleme odasında ve maç içinde sohbet (küfür filtresi ile)
+• Arkadaş kodu ile arkadaş ekle, istek gönder, kimin çevrimiçi olduğunu gör, tek dokunuşla davet et
+• Bekleme odasında ve maç içinde sohbet (küfür filtresi, oyuncu şikâyet etme ve engelleme ile)
 
 🏆 AYLIK LİG
 Hesabınla online maçlarda puan topla, Genel, Hasar ve Galibiyet Serisi sıralamalarında yüksel. Ay sonunda ilk 20'ye elmas ve altın ödülü!
@@ -29,20 +29,23 @@ Hesabınla online maçlarda puan topla, Genel, Hasar ve Galibiyet Serisi sırala
 🐒 10 SAVAŞÇI
 Maymun, Arı, Tavşan, Tilki, Ayı, Kaplan, Baykuş, Yılan, Boğa ve Ejderha. Her birinin kendine özgü yeteneği var. Seviye atladıkça yeni karakterlerin kilidi açılır.
 
-💥 11 SİLAH VE ULTİ GÜÇLERİ
-Roket, El Bombası, Ağır Füze, Çoklu Roket, Hava Saldırısı, İtici Bomba, Yapışkan Bomba, Buz Bombası, Kara Mayını, Sekmeli Bomba ve Şimşek. ULTİ dolunca Meteor, Şifa, Işınlanma, Mega Atış ya da Pus Bulutu'nu kullan. +50 HP ve Enerji Kalkanı da yanında.
+💥 12 SİLAH VE ULTİ GÜÇLERİ
+Roket, El Bombası, Ağır Füze, Çoklu Roket, 5 füzelik Seri Füze, Hava Saldırısı, İtici Bomba, Yapışkan Bomba, Buz Bombası, Kara Mayını, Sekmeli Bomba ve Şimşek. ULTİ dolunca Meteor, Şifa, Işınlanma, Mega Atış ya da Pus Bulutu'nu kullan. +50 HP ve Enerji Kalkanı da yanında.
+
+🃏 GÜÇ KARTLARI VE STRIKE
+Hedefi vurdukça 3 karttan birini seç, gücüne güç kat. Rakibini başka bir rakibe çarptır, STRIKE yap, ek hasar ver!
 
 🗺️ 6 HARİTA, GİZLİ TÜNELLER, HARİTA OLAYLARI
 Orman Adası, Volkan, Neon Şehir, Buzul Adası, Kayıp Çöl ve Lanetli Liman. Tünellere saklan, portallardan geç, paraşütle inen ikmal sandıklarını kap. Hindistan cevizi yağmuru, asit yağmuru, düşen sarkıtlar, kaya çığı ve dev dalgalara dikkat! Günün haritasında XP ve altın ×2.
 
 🤖 TEK BAŞINA DA EĞLENCELİ
 • Bilgisayara karşı (Kolay / Normal / Zor), 2–6 taraf
-• Hayatta Kalma: dalga dalga zorlaşan düşmanlar
+• Hayatta Kalma: dalga dalga zorlaşan düşmanlar ve her 5 dalgada bir alevler içinde dev bir BOSS
 • Yerel çok oyunculu: aynı cihazda sırayla, internetsiz
 • Eğitim: adım adım öğretici
 
 🎁 İLERLEME VE ÖDÜLLER
-XP ve seviye, altın ve elmas, 14 görev, 25 başarım, günlük şans çarkı ve 37 parçalık gardırop: şapka, kask, gözlük, kostüm, desen ve zafer efektleri. Profil çerçeveleriyle tarzını göster.
+XP ve seviye, altın ve elmas, günlük ve haftalık görevler, 29 başarım, günlük şans çarkı ve 37 parçalık gardırop: şapka, kask, gözlük, kostüm, desen ve zafer efektleri. Profil çerçeveleriyle tarzını göster.
 
 🎬 EN İYİ ATIŞ
 Maç sonunda en iyi atışını ağır çekimde izle, videosunu galerine kaydet ve arkadaşlarınla paylaş.
@@ -65,7 +68,7 @@ Oyun → **Strateji** (alternatif: Gündelik). Etiketler: Topçu, Sıra tabanlı
 |---|---|---|
 | Uygulama simgesi 512×512 | `store/graphics/play-icon-512.png` | |
 | Öne çıkan grafik 1024×500 | `store/graphics/feature-graphic-1024x500.png` | 12.2.4: oyunun kendi çizimiyle (Ejderha, Kaplan, MVP taçlı Maymun, Baykuş, Tavşan) + menü arka planı + oyun logosu. 24 bit PNG, alfa yok. |
-| Telefon ekran görüntüleri | `store/screenshots/play-*.png` | 12.2.4 sürümünden, 1920×1080 yatay |
+| Telefon ekran görüntüleri | `store/screenshots/play-*.png` (7 adet) | 12.6.0 sürümünden, 1920×1080 yatay. Yeniden çekmek: `node tools/store-shots.mjs` |
 
 > **Yüklemeyin:**
 > - `store/screenshots/tanitim-0*.png` (Gemini): oyun ekranı gibi görünüyor ama gerçek oyun değil. Karakter çizimleri farklı, oyunda olmayan hayalet/kardan adam var, yazı hataları var ("Yamun", "Fgot"). Google ekran görüntülerinin uygulamayı doğru göstermesini istiyor.

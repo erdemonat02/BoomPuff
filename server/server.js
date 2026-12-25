@@ -79,6 +79,17 @@ function fstate(f, asker) {
     return o; }
   return s ? { id: f, name: s.name, sp: s.sp, fr: s.fr, st: 'off', ago: Date.now() - s.t } : { id: f, st: 'off' };
 }
+// v12.6: arkadaşlık isteği — istek ve cevap karşı tarafa iletilir; o an bağlı değilse bellekte bekler ve bağlanınca verilir.
+// Sunucu yeniden başlarsa bekleyenler silinir: istemci cevaplanmamış isteklerini her bağlanışta yeniden gönderir ('freq').
+const frWait = new Map(); // alıcı fid → Map(tür+gönderen → mesaj)
+const card = p => ({ id: p.fid, name: p.name, sp: p.sp, fr: p.fr || '' });
+function frSend(to, o) { const q = byFid.get(to), k = (o.t === 'freq' ? 'q' : 'a') + o.from.id;
+  if (q && q.ws) { // eski sürüm istek bilmez: ona "seni ekledi" bildirimi gider, o da eklerse kabul sayılır
+    if (q.fv >= 2) send(q.ws, o); else if (o.t === 'freq') send(q.ws, { t: 'fadd', from: o.from }); return; }
+  let m = frWait.get(to); if (!m) { if (frWait.size >= 5000) frWait.delete(frWait.keys().next().value); frWait.set(to, m = new Map()); }
+  if (o.t === 'frans' && o.a === 'cx') m.delete('q' + o.from.id);
+  m.delete(k); m.set(k, o); if (m.size > 40) m.delete(m.keys().next().value); }
+function frFlush(p) { const m = p.fid && byFid.get(p.fid) === p && frWait.get(p.fid); if (!m) return; frWait.delete(p.fid); for (const o of m.values()) frSend(p.fid, o); }
 const rate = (p, k, n, ms) => { const now = Date.now(); p[k] = (p[k] || []).filter(t => now - t < ms); if (p[k].length >= n) return false; p[k].push(now); return true; };
 const bcast = (r, o, except) => { for (const p of r.players) if (p.ws && p !== except) send(p.ws, o); };
 const roomInfo = r => bcast(r, { t: 'room', room: pub(r) });
@@ -114,13 +125,22 @@ function onMessage(ws, p, m) {
       p.fr = clean(m.fr, 12);
       p.lv = Math.max(0, Math.min(999, Math.floor(+m.lv) || 0)); // v12.3: VS ekranı için oyuncu seviyesi (yalnızca gösterim)
       if (typeof m.fid === 'string' && FID_RE.test(m.fid)) { if (p.fid && p.fid !== m.fid && byFid.get(p.fid) === p) byFid.delete(p.fid); const old = byFid.get(m.fid); if (!old || old === p || !old.ws) { p.fid = m.fid; byFid.set(m.fid, p); } }
-      touchSeen(p); if (r) roomInfo(r); break;
+      p.fv = m.fv === 2 ? 2 : 1; touchSeen(p); frFlush(p); if (r) roomInfo(r); break;
     // v12.2: arkadaşlar — durum sorgusu (liste istemcide), kodla bulma, ekleme bildirimi, odaya davet
     case 'fstat': { const ids = Array.isArray(m.ids) ? m.ids.filter(x => typeof x === 'string' && FID_RE.test(x)).slice(0, 100) : []; p.flist = new Set(ids);
       send(ws, { t: 'fstat', list: ids.map(f => fstate(f, p)) }); break; }
     case 'flook': { const f = String(m.id || '').toUpperCase(); if (!rate(p, 'lookQ', 10, 60000)) return send(ws, { t: 'flook', id: f, ok: false, why: 'rate' });
       const o = FID_RE.test(f) && f !== p.fid ? fstate(f, p) : null; send(ws, { t: 'flook', id: f, ok: !!(o && o.name), why: f === p.fid ? 'self' : 'nf', f: o && o.name ? o : null }); break; }
     case 'fadd': { const q = byFid.get(String(m.id || '')); if (q && q.ws && q !== p && p.fid && rate(p, 'addQ', 10, 60000)) send(q.ws, { t: 'fadd', from: { id: p.fid, name: p.name, sp: p.sp, fr: p.fr || '' } }); break; }
+    case 'freq': { if (!p.fid || !Array.isArray(m.list) || !rate(p, 'frqQ', 20, 60000)) break;
+      const done = new Set(); for (const x of m.list.slice(0, 30)) if (x && typeof x.id === 'string' && FID_RE.test(x.id) && x.id !== p.fid && !done.has(x.id)) { done.add(x.id); frSend(x.id, { t: 'freq', from: card(p), at: Math.floor(+x.at) || 0 }); } break; }
+    case 'frans': { const to = String(m.id || ''); if (p.fid && FID_RE.test(to) && to !== p.fid && ['yes', 'no', 'cx'].includes(m.a) && rate(p, 'fraQ', 60, 60000)) frSend(to, { t: 'frans', from: card(p), a: m.a }); break; }
+    // v12.6: oyuncu şikâyeti (Google Play kullanıcı içeriği kuralı) — neden + aynı odadaysa son mesajları kaydedilir
+    case 'report': { const id = String(m.id || ''), why = ['abuse', 'harass', 'name', 'cheat', 'other'].includes(m.why) ? m.why : 'other';
+      if (!FID_RE.test(id) || id === p.fid || !rate(p, 'repQ', 5, 600000)) return send(ws, { t: 'err', code: 'report', msg: 'Şikâyet gönderilemedi; biraz sonra yeniden dene.' });
+      const q = byFid.get(id), s = seen.get(id) || {}, said = ((r && r.chat) || []).filter(x => x.fid === id && x.text).slice(-10).map(x => x.text);
+      LEAGUE.report({ why, target: { fid: id, uid: (q && q.uid) || '', name: (q && q.name) || s.name || '' }, from: { fid: p.fid || '', uid: p.uid || '' }, chat: said })
+        .then(() => send(ws, { t: 'reported', id }), e => { console.error('ŞİKÂYET kaydedilemedi', e.message); send(ws, { t: 'err', code: 'report', msg: 'Şikâyet gönderilemedi; biraz sonra yeniden dene.' }); }); break; }
     case 'finv': { const q = byFid.get(String(m.id || ''));
       if (!r || r.state !== 'lobby') return send(ws, { t: 'err', code: 'inv', msg: 'Davet için önce bir odada olmalısın.' });
       if (!q || !q.ws) return send(ws, { t: 'err', code: 'inv', msg: 'Arkadaşın şu an çevrimiçi değil.' });
@@ -138,7 +158,7 @@ function onMessage(ws, p, m) {
     // v11: sohbet — bekleme odası ve maç içi. Metin sunucuda da filtrelenir; hız sınırı: 5 sn'de en fazla 5 mesaj.
     case 'chat': {
       if (!r) return; const now = Date.now(); p.chatQ = (p.chatQ || []).filter(t => now - t < 5000); if (p.chatQ.length >= 5) return send(ws, { t: 'err', code: 'chatrate', msg: 'Çok hızlı yazıyorsun; biraz bekle.' }); p.chatQ.push(now);
-      const o = { t: 'chat', id: p.id, name: p.name, sp: p.sp, fr: p.fr || '', at: now };
+      const o = { t: 'chat', id: p.id, fid: p.fid || '', name: p.name, sp: p.sp, fr: p.fr || '', at: now };
       if (typeof m.e === 'string' && EMOJI.includes(m.e)) o.e = m.e;
       else if (typeof m.q === 'string' && QUICK.includes(m.q)) o.q = m.q;
       else { const tx = CHATF.censor(String(m.text || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 120)); if (!tx) return; o.text = tx; }

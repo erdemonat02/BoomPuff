@@ -5,6 +5,7 @@
 //     league/{YYYY-MM}                    { finalized }
 //     league/{YYYY-MM}/players/{uid}      { name, sp, pts, dmg, wins, games, streak, best, last }
 //     rewards/{uid}_{YYYY-MM}             { uid, month, rank, gems, gold, claimed }
+//     reports/{otomatik}                  { why, target{fid,uid,name}, from{fid,uid}, chat[], at } — v12.6: oyuncu şikâyetleri (90 gün sonra silinir)
 //     names/{anahtar}                     { uid, name, at } — v12.3: tekil oyuncu adı (hesaplılara ayrılır; ilk gelen alır)
 // • Puan (Genel): galibiyet +30, mağlubiyet +5 (katılım), seri bonusu (2. galibiyetten itibaren +5/galibiyet, en fazla +25),
 //   hasar puanı = verilen hasar / 10 (en fazla +30). Sekmeler: Genel (pts), Hasar (dmg toplamı), Seri (ayın en uzun galibiyet serisi).
@@ -124,12 +125,18 @@ async function rewards(me) { const q = await db.collection('rewards').where('uid
 async function claim(me, id) { const ref = db.collection('rewards').doc(clean(id, 60));
   return db.runTransaction(async tx => { const s = await tx.get(ref); if (!s.exists || s.data().uid !== me.uid || s.data().claimed) return null; tx.update(ref, { claimed: true, claimedAt: Date.now() }); const d = s.data(); return { gems: d.gems, gold: d.gold, rank: d.rank, month: d.month }; }); }
 async function setOpt(me, on) { await db.collection('users').doc(me.uid).set({ league: !!on }, { merge: true }); if (!on) { await db.collection('league').doc(month()).collection('players').doc(me.uid).delete(); CACHE.clear(); } return { ok: true, league: !!on }; }
+// v12.6: oyuncu şikâyeti. Firebase konsolu › Firestore › reports koleksiyonundan incelenir; 90 günden eskiler yeni şikâyet geldikçe silinir.
+async function report(o) { console.log('ŞİKÂYET', o.why, o.target.fid); if (!ready) return;
+  const col = db.collection('reports'); await col.add({ ...o, at: Date.now() });
+  col.where('at', '<', Date.now() - 90 * 864e5).limit(50).get().then(s => { if (s.empty) return; const b = db.batch(); s.forEach(d => b.delete(d.ref)); return b.commit(); }).catch(e => console.error('ŞİKÂYET temizliği', e.message)); }
 // Hesap silme (Google Play kuralı): kullanıcı kaydı, bu ayın ve geçen ayın lig satırı, ödülleri ve Firebase hesabı silinir.
 async function deleteAccount(me) { const b = db.batch(), us = await db.collection('users').doc(me.uid).get(), nk = us.exists ? us.data().nameKey || '' : '';
   if (nk) { const ns = await db.collection('names').doc(nk).get(); if (ns.exists && ns.data().uid === me.uid) b.delete(ns.ref); OWN.delete(nk); } // v12.3: ayrılmış ad serbest kalır
   b.delete(db.collection('users').doc(me.uid));
   for (const m of [month(), prevMonth()]) b.delete(db.collection('league').doc(m).collection('players').doc(me.uid));
-  (await db.collection('rewards').where('uid', '==', me.uid).get()).forEach(d => b.delete(d.ref)); await b.commit(); CACHE.clear();
+  (await db.collection('rewards').where('uid', '==', me.uid).get()).forEach(d => b.delete(d.ref));
+  const rep = new Map(); for (const k of ['target.uid', 'from.uid']) (await db.collection('reports').where(k, '==', me.uid).limit(200).get()).forEach(d => rep.set(d.id, d.ref)); rep.forEach(x => b.delete(x)); // v12.6
+  await b.commit(); CACHE.clear();
   try { await auth.deleteUser(me.uid); } catch (e) {} return { ok: true }; }
 
 // ---- HTTP uçları (/api/league…, /api/account…) ----
@@ -151,4 +158,4 @@ function handle(req, res, u, out, body) {
   })().catch(e => { console.error('LİG API hatası', e.message); out(500, { ok: false, code: 'error' }); });
   return true;
 }
-module.exports = { configured, verify, touchUser, recordMatch, handle, month, TIERS, ownerOf, claimName, nameKey, _finalizePrev: finalizePrev, _setDb: d => { db = d; ready = !!d; } }; // _setDb: yalnızca birim testi
+module.exports = { configured, report, verify, touchUser, recordMatch, handle, month, TIERS, ownerOf, claimName, nameKey, _finalizePrev: finalizePrev, _setDb: d => { db = d; ready = !!d; } }; // _setDb: yalnızca birim testi
