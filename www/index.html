@@ -11,7 +11,7 @@
 <meta name="description" content="Yıkılabilir adalarda sevimli hayvanların sıra tabanlı topçu düellosu.">
 <meta name="theme-color" content="#16388a">
 <link rel="manifest" href="manifest.webmanifest">
-<script src="net-config.js"></script>
+<script src="net-config.js"></script><script src="ads-config.js"></script>
 <script src="firebase-config.js"></script><script src="auth.js"></script><!-- v12: hesaplar (Firebase Auth, REST) -->
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -1532,6 +1532,7 @@ document.getElementById('bootSkip').onclick=function(){window.__bootDone=1;var b
         <div class="whst" id="whSt"></div>
         <button class="whgo" id="whGo" type="button"></button>
         <div class="whinv" id="whInv"></div>
+        <details class="whod"><summary>Ödüller ve olasılıklar</summary><ul id="whOdds"></ul></details>
         <small class="whnote">Silah, iksir ve kalkan ödülleri bir sonraki maçında otomatik kullanılır (her türden maç başına +1). Eğitim ve yerel çok oyunculu modda harcanmaz.</small>
       </div>
     </div>
@@ -1704,6 +1705,7 @@ document.getElementById('bootSkip').onclick=function(){window.__bootDone=1;var b
     <details class="lgtiers"><summary>🎁 Aylık ödüller (Genel sıralama)</summary><div id="lgTiers"></div><small>Yalnızca online maçlar sayılır · ay sonunda sıfırlanır · ödül bir sonraki girişte alınır.</small></details>
   </div>
 </div>
+<div id="cldAsk" class="hidden" role="dialog" aria-modal="true"><div class="lgrc"><b>Hangi kayıtla devam edelim?</b><p>Hesabında ve bu cihazda iki farklı ilerleme var. Seçmediğin kaydın yerine seçtiğin geçer.</p><button type="button" class="cldc" id="cldA"></button><button type="button" class="cldc" id="cldB"></button></div></div>
 <div id="lgRew" class="hidden" role="dialog" aria-modal="true"><div class="lgrc"><div class="lgrt">🏆</div><b id="lgRewT">Lig ödülü!</b><p id="lgRewS"></p><button type="button" class="aumain" id="lgRewGo">ÖDÜLÜ AL</button></div></div>
 <div id="profile" class="overlay mbg hidden">
   <div class="mcard tpc pcard">
@@ -4678,8 +4680,8 @@ const VSSCR={tm:0,esc(s){return String(s==null?'':s).replace(/[<>&"]/g,'')},
 
 // ================= v8: PROFİL, İLERLEME, ALTIN, KOSTÜM, GÖREV, BAŞARIM =================
 // v9: kayıt şeması v2 (v8 = v1). Anahtar adı aynı kaldı → eski kayıtlar korunur. Yedek: bp_profile_bak
-// Not: localStorage yalnızca bu cihaz/tarayıcıda saklanır; cihazlar arası senkronizasyon veya bulut kaydı YOKTUR.
-const SAVE_KEY='bp_profile',SAVE_BAK='bp_profile_bak',SAVE_VER=3,APP_VER='12.7.1';
+// v12.8: giriş yapan oyuncunun kaydı ayrıca hesabında tutulur (CLOUD). Misafir kaydı yalnızca bu cihazdadır.
+const SAVE_KEY='bp_profile',SAVE_BAK='bp_profile_bak',SAVE_VER=3,APP_VER='12.8.1';
 const STORE_URL='https://play.google.com/store/apps/details?id=com.boompuff.game'; // v12.4: Değerlendir / Paylaş
 // v12.2: profil çerçevesi — avatar yuvası + şeffaf çerçeve görseli (assets/shop/fr_*.png). 'none' = ince pembe kenar.
 function frameId(fr){return['gold','tropic','fire','ice','royal'].includes(fr)?fr:'none'}
@@ -4784,7 +4786,7 @@ const META={p:null,
  // anında yaz (arka plana alma / kapatma). Önceki geçerli kayıt yedeğe kopyalanır.
  flush(){clearTimeout(this.st);if(!this.p)return;try{const s=JSON.stringify(this.p),cur=localStorage.getItem(SAVE_KEY);
   if(cur&&cur!==s){let ok=false;try{const o=JSON.parse(cur);ok=!!o&&typeof o==='object'}catch(e){}if(ok)localStorage.setItem(SAVE_BAK,cur)}
-  localStorage.setItem(SAVE_KEY,s);this.saveErr=false}catch(e){this.saveErr=true}},
+  localStorage.setItem(SAVE_KEY,s);this.saveErr=false}catch(e){this.saveErr=true}if(this.onFlush)this.onFlush()}, // v12.8: onFlush → CLOUD
  // v11: yumuşatılmış eğri — Sv 30 ≈ 11.000 XP (≈130 maç + görevler). Eski eğri (100+75/sv) Sv 30 için ≈33.000 XP istiyordu.
  need(l){return 100+(l-1)*20},
  // v11: karakter kilitleri — başlangıç karakteri Sv 1, diğer başlangıç karakteri Sv 2, kalanlar UNLOCK tablosuna göre (Sv 30'da hepsi açık)
@@ -5403,14 +5405,14 @@ const ACC={
   if(!quiet){SFX.heal();TOAST.show('👋 Hoş geldin',META.p.name,'#7cff6b')}
   try{const r=await api('/api/account/hello',{body:{name:META.p.name,sp:MENU.species}});this.league=r&&r.ok?r.league:null;
    if(r&&r.nameTaken)setTimeout(()=>TOAST.show('Adın başka bir oyuncuya ait',`"${String(META.p.name).replace(/[<>&"]/g,'')}" alınmış. Profil → Oyuncu adı bölümünden yeni bir ad seç.`,'#ffb84d'),1200)}catch(e){}
-  NET.sendAuth();this.renderProfile();LIG.rewards()},
+  NET.sendAuth();this.renderProfile();LIG.rewards();await CLOUD.sync();IAP.retry()},
  renderProfile(){const el=$('pfAcc');if(!el||!window.AUTH)return;const u=AUTH.user();
   el.innerHTML=u?`<h4>🔐 Hesap</h4><div class="pfacc"><span class="who">${u.provider==='google'?'Google':'E-posta'} · ${String(u.email||'').replace(/[<>&]/g,'')}</span><div class="row"><button class="tpbtn" type="button" id="accOut">ÇIKIŞ YAP</button><button class="tpbtn red" type="button" id="accDel">HESABI SİL</button></div></div>`
-   :`<h4>🔐 Hesap</h4><div class="pfacc"><span class="who">Misafir olarak oynuyorsun — lig için giriş yap.</span><div class="row"><button class="tpbtn green" type="button" id="accIn">GİRİŞ YAP / HESAP OLUŞTUR</button></div></div>`;
+   :`<h4>🔐 Hesap</h4><div class="pfacc"><span class="who">Misafir olarak oynuyorsun — lig ve ilerlemeni hesabında saklamak için giriş yap.</span><div class="row"><button class="tpbtn green" type="button" id="accIn">GİRİŞ YAP / HESAP OLUŞTUR</button></div></div>`;
   const o=$('accOut'),d=$('accDel'),i=$('accIn');
-  if(o)o.onclick=async()=>{await AUTH.signOut();TOAST.show('👋 Çıkış yapıldı','Misafir olarak devam ediyorsun','#9be7ff')};
-  if(d)d.onclick=async()=>{if(!confirm('Hesabın ve lig kayıtların kalıcı olarak silinecek. Bu cihazdaki oyun ilerlemen (seviye, altın, elmas) kalır. Emin misin?'))return;
-   const r=await api('/api/account/delete',{body:{}}).catch(()=>null);if(r&&r.ok){AUTH._forget();TOAST.show('🗑️ Hesap silindi','Lig kayıtların da silindi','#ff8a8a')}else TOAST.show('Hesap silinemedi','İnternet bağlantını kontrol edip tekrar dene','#ff8a8a')};
+  if(o)o.onclick=async()=>{o.disabled=true;await CLOUD.leave();await AUTH.signOut();TOAST.show('👋 Çıkış yapıldı','Misafir olarak devam ediyorsun','#9be7ff')};
+  if(d)d.onclick=async()=>{if(!confirm('Hesabın, hesabındaki oyun kaydı ve lig kayıtların kalıcı olarak silinecek. Bu cihazdaki oyun ilerlemen (seviye, altın, elmas) kalır. Emin misin?'))return;
+   const r=await api('/api/account/delete',{body:{}}).catch(()=>null);if(r&&r.ok){CLOUD.on=false;CLOUD.put(null);AUTH._forget();TOAST.show('🗑️ Hesap silindi','Lig kayıtların da silindi','#ff8a8a')}else TOAST.show('Hesap silinemedi','İnternet bağlantını kontrol edip tekrar dene','#ff8a8a')};
   if(i)i.onclick=()=>{$('profile').classList.add('hidden');this.show()}}};
 // ================= v12: LİG EKRANI + aylık ödül =================
 const LIG={tab:'pts',
@@ -5437,7 +5439,7 @@ const LIG={tab:'pts',
    if(c&&c.ok){META.addGems(c.grant.gems);META.addGold(c.grant.gold);META.save();MENUPROF.render();SFX.win();TOAST.show('🏆 Lig ödülü alındı',`${GEM}${c.grant.gems} + 🪙 ${c.grant.gold}`,'#ffd23f');setTimeout(()=>this.rewards(),800)}}}};
 $('bLeague').onclick=()=>LIG.open();$('lgClose').onclick=()=>{$('league').classList.add('hidden');SFX.ui()};
 $('lgTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;LIG.tab=b.dataset.t;$('lgTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));SFX.ui();LIG.load()};
-ACC.init();window.ACCBOOT=()=>ACC.boot();
+ACC.init();window.ACCBOOT=()=>{ACC.boot();if(window.Capacitor)setTimeout(()=>IAP.load(),2500)}; // v12.8: yarım kalan satın almalar açılışta tamamlanır
 $('bHead').onclick=e=>{e.stopPropagation();SFX.init();game.headbutt()}; // v11.10
 $('bBest').onclick=()=>{SFX.ui();BESTVID.play(false)};$('bShare').onclick=()=>{SFX.ui();BESTVID.share()}; // v11.10
 $('bMute').onclick=()=>game.ui.toggleMute();const musBtn=()=>{$('bMusic').style.opacity=MUSIC.on?1:.4};$('bMusic').onclick=()=>{MUSIC.toggle();musBtn()};musBtn();addEventListener('keydown',e=>{if(e.code==='KeyN'&&!(e.target&&e.target.tagName==='INPUT')){MUSIC.toggle();musBtn()}});$('bZi').onclick=()=>game.input.zoom(1.2);$('bZo').onclick=()=>game.input.zoom(1/1.2);
@@ -5950,32 +5952,108 @@ const CHAT={list:[],open:false,
   $('bChat').onclick=$('bChatF').onclick=()=>{SFX.init();SFX.ui();this.toggle()};$('mcClose').onclick=()=>{SFX.ui();this.toggle(false)};addEventListener('resize',()=>{if(this.open)this.topH()})}};
 CHAT.init();
 
-// ================= v11: ÖDEME (Google Play Billing) — sunucu doğrulamalı =================
-// Fiyat/içerik sunucudaki merkezi katalogdan (server/catalog.js) gelir. Bakiye YALNIZCA sunucunun doğruladığı ödeme yanıtıyla artar.
-// Uygulamada cordova-plugin-purchase (window.CdvPurchase) kurulu değilse ya da sunucuda Google Play yapılandırılmamışsa satın alma düğmeleri kapalı kalır.
-const IAP={cat:null,state:'',ready:false,
- base(){try{const u=new URL(NET.url());return(u.protocol==='wss:'?'https:':'http:')+'//'+u.host}catch(e){return''}},
- async load(){if(this.cat&&this.cat.length)return this.cat;try{const r=await fetch(this.base()+'/api/catalog',{cache:'no-store'});const j=await r.json();this.cat=Array.isArray(j.products)?j.products:[];this.state=j.payments||'';this.init()}catch(e){this.cat=[];this.state='offline'}return this.cat},
+// ================= v12.8: BULUT KAYDI — ilerleme hesaba bağlı =================
+// Giriş yapan oyuncunun profili (META.p) sunucuda da tutulur (saves/{uid}). Telefon değişince ya da uygulama silinince aynı hesapla geri gelir.
+// bp_cloud = {uid, rev, sig}: bu cihazdaki kaydın ait olduğu hesap, son eşitlenen sürüm ve o andaki özet.
+const CLOUD={K:'bp_cloud',on:false,busy:false,pushing:null,t:0,at:0,
+ st(){try{return JSON.parse(localStorage.getItem(this.K)||'null')||{}}catch(e){return{}}},
+ put(o){try{o?localStorage.setItem(this.K,JSON.stringify(o)):localStorage.removeItem(this.K)}catch(e){}},
+ // eşitleme gerektiren değişikliklerin özeti (günlük sıfırlama gibi önemsiz farklar sayılmaz)
+ sig(){const p=META.p;return[p.level,p.xp,p.gold,p.gems,p.name,p.stats.matches||0,Object.keys(p.owned).length,Object.values(p.inv).join('.'),Object.keys(p.iap).length,p.frame,p.avatar,p.starter,(p.friends||[]).length,Object.keys(p.unc).length].join('|')},
+ blank(p){return p.level<=1&&!(p.stats&&p.stats.matches)&&!(p.gems>0)&&!Object.keys(p.iap||{}).length},
+ soon(){if(!this.on||this.t)return;this.t=setTimeout(()=>{this.t=0;this.push()},Math.max(5000,120000-(Date.now()-this.at)))},
+ // sunucuya yaz; başka cihaz araya girmişse (409) eşitleme yeniden yapılır
+ async push(){if(this.pushing)await this.pushing;if(!this.on)return false;const u=AUTH.user(),s=this.st();if(!u||s.uid!==u.uid)return false;const sig=this.sig();if(s.sig===sig)return true;
+  this.pushing=(async()=>{let r;try{r=await api('/api/account/save',{body:{data:JSON.stringify(META.p),base:s.rev||0}})}catch(e){r=null}this.at=Date.now();
+   if(r&&r.ok){this.put({uid:u.uid,rev:r.rev,sig});return true}if(r&&r.code==='conflict'){this.on=false;setTimeout(()=>this.sync(),50)}return false})();
+  try{return await this.pushing}finally{this.pushing=null}},
+ async sync(){const u=AUTH.user();if(!u||this.busy)return;this.busy=true;this.on=false;
+  try{const r=await api('/api/account/save');if(!r||!r.ok||!AUTH.user()||AUTH.user().uid!==u.uid)return;const s=this.st(),mine=s.uid===u.uid,foreign=!!s.uid&&!mine,c=r.save;
+   if(game.state!=='menu'||NET.inMatch||NET.room){setTimeout(()=>this.sync(),20000);return} // maçta/odada kayıt değiştirilmez
+   if(!c){if(foreign)return this.load(JSON.stringify(META.fresh()),0,u.uid);this.put({uid:u.uid,rev:0,sig:''});this.on=true;this.push();return}
+   if(mine&&s.rev===c.rev){this.on=true;this.push();return}
+   const same=mine&&s.sig===this.sig();
+   if(foreign||same||this.blank(META.p))return this.load(c.data,c.rev,u.uid);
+   this.ask(c,u.uid)}catch(e){console.warn('CLOUD',e)}finally{this.busy=false}},
+ // sunucudaki kaydı bu cihaza yükle; eldeki kayıt yedekte kalır (bp_save_old)
+ load(data,rev,uid){let o;try{o=JSON.parse(data)}catch(e){return}if(!o||typeof o!=='object')return;try{localStorage.setItem('bp_save_old',JSON.stringify({uid:this.st().uid||'',at:Date.now(),data:JSON.stringify(META.p)}))}catch(e){}
+  const keep=META.p.settings;o=META.migrate(o);META.sanitize(o);if(keep&&rev)o.settings=keep;META.p=o;this.put({uid,rev,sig:rev?this.sig():''});META.flush();this.on=false;location.reload()},
+ ask(c,uid){let o;try{o=META.sanitize(META.migrate(JSON.parse(c.data)))}catch(e){return}const el=$('cldAsk'),f=n=>(+n||0).toLocaleString('tr-TR'),row=p=>`<span>Seviye ${f(p.level)}</span><span><img src="assets/ui/i_gem.png" alt="">${f(p.gems)}</span><span><img src="assets/ui/i_gold.png" alt="">${f(p.gold)}</span>`;
+  $('cldA').innerHTML='<b>Hesabındaki kayıt</b>'+row(o);$('cldB').innerHTML='<b>Bu cihazdaki kayıt</b>'+row(META.p);el.classList.remove('hidden');SFX.ui();
+  $('cldA').onclick=()=>{el.classList.add('hidden');this.load(c.data,c.rev,uid)};
+  $('cldB').onclick=()=>{el.classList.add('hidden');this.put({uid,rev:c.rev,sig:''});this.on=true;this.push()}},
+ async leave(){if(this.on)await Promise.race([this.push(),new Promise(r=>setTimeout(r,4000))]);this.on=false;clearTimeout(this.t);this.t=0}};
+META.onFlush=()=>CLOUD.soon();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&CLOUD.on)CLOUD.push()});
+
+// ================= v12.8: ÖDEME (Google Play Billing) — hesaba bağlı, sunucu doğrulamalı =================
+// Fiyat/içerik sunucudaki katalogdan (server/catalog.js) gelir; görünen fiyat Google Play'in o ülke için verdiği fiyattır.
+// Sıra: Google Play ödemesi → sunucu doğrulaması → içerik eklenir → hesaba kaydedilir → "teslim edildi" → satın alma tüketilir (finish).
+// Araya kopma girerse satın alma açık kalır; uygulama açılınca aynı yoldan tamamlanır (META.p.iap aynı ödemenin iki kez eklenmesini önler).
+const IAP={cat:null,state:'',ready:false,q:Promise.resolve(),
+ base(){return apiBase()},
+ async load(){if(this.cat&&this.cat.length)return this.cat;try{const r=await fetch(this.base()+'/api/catalog',{cache:'no-store'});const j=await r.json();this.cat=Array.isArray(j.products)?j.products:[];this.state=j.payments||'';if(this.state==='google_play')this.init()}catch(e){this.cat=[];this.state='offline'}return this.cat},
  avail(){return!!(window.CdvPurchase&&window.CdvPurchase.store)},
  enabled(){return this.state==='google_play'&&this.avail()},
  // Ödeme açılana kadar gerçek para ürünleri oyunculara gösterilmez; yalnızca bilgisayardaki denemede (localhost, uygulama değil) görünür.
- shown(){return this.enabled()||!window.Capacitor&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)},
- init(){if(!this.avail()||this.ready||!this.cat||!this.cat.length)return;try{const{store,ProductType,Platform}=CdvPurchase;store.register(this.cat.map(p=>({id:p.id,type:ProductType.CONSUMABLE,platform:Platform.GOOGLE_PLAY})));
-  store.when().approved(tr=>this.approved(tr));const r=store.initialize([Platform.GOOGLE_PLAY]);if(r&&r.catch)r.catch(()=>{});this.ready=true}catch(e){console.warn('IAP',e)}},
- price(p){try{if(this.avail()){const sp=CdvPurchase.store.get(p.id),pr=sp&&sp.pricing;if(pr&&pr.price)return pr.price}}catch(e){}return p.price},
- buy(id){if(!this.enabled()){TOAST.show('Ödeme henüz açık değil','Google Play ödemeleri yapılandırıldığında etkinleşecek','#ffd23f');SFX.tick();return}
-  try{const p=CdvPurchase.store.get(id),o=p&&p.getOffer&&p.getOffer();if(!o){TOAST.show('Ürün bulunamadı','Google Play ürün listesi yüklenemedi','#ff8a8a');return}o.order()}catch(e){TOAST.show('Satın alma başlatılamadı',String(e&&e.message||e),'#ff8a8a')}},
- async approved(tr){const pid=tr.products&&tr.products[0]&&tr.products[0].id,tok=tr.purchaseId||(tr.nativePurchase&&tr.nativePurchase.purchaseToken);if(!pid||!tok)return;const key=String(tok).slice(-32);
-  if(META.p.iap[key]){try{tr.finish()}catch(e){}return}
-  try{const r=await fetch(this.base()+'/api/iap/verify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({productId:pid,purchaseToken:tok})}),j=await r.json();
-   if(j.ok&&j.grant){META.p.iap[key]=Date.now();this.grant(j.grant,pid);try{tr.finish()}catch(e){}}
-   else if(j.code==='already'){META.p.iap[key]=Date.now();META.save();try{tr.finish()}catch(e){}}
-   else TOAST.show('Ödeme doğrulanamadı',j.msg||'Lütfen daha sonra tekrar deneyin.','#ff8a8a')}catch(e){TOAST.show('Doğrulama bekliyor','İnternet bağlantısı gelince uygulama yeniden dener.','#ffd23f')}},
- grant(g,pid){const p=META.p;if(g.gems)META.addGems(g.gems);if(g.gold)META.addGold(g.gold);if(g.frame)p.owned['frame:'+g.frame]=1;if(g.boost)p.inv.ammo+=g.boost;if(pid==='starter_pack')p.owned['iap:starter']=1;META.flush();MENUPROF.render();SHOP.render();SFX.win();
+ dev(){return!window.Capacitor&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)},
+ shown(){return this.enabled()||this.dev()},
+ offer(id){try{const p=CdvPurchase.store.get(id,CdvPurchase.Platform.GOOGLE_PLAY);return p&&p.getOffer&&p.getOffer()||null}catch(e){return null}},
+ has(p){return this.enabled()?!!this.offer(p.id):this.dev()}, // Play Console'da etkin olmayan ürün listelenmez
+ init(){if(!this.avail()||this.ready||!this.cat||!this.cat.length)return;this.ready=true;try{const{store,ProductType,Platform}=CdvPurchase;store.obfuscator='disabled'; // hesap kodunu kendimiz karıştırıyoruz (acct)
+  store.register(this.cat.map(p=>({id:p.id,type:ProductType.CONSUMABLE,platform:Platform.GOOGLE_PLAY})));let rt=0;
+  store.when().approved(tr=>this.approved(tr)).pending(()=>TOAST.show('⏳ Ödeme bekleniyor','Google Play ödemeyi onaylayınca ürün hesabına eklenir.','#ffd23f')).productUpdated(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!$('shop').classList.contains('hidden')&&SHOP.tab==='chest'){const y=$('shList').scrollTop;SHOP.render();$('shList').scrollTop=y}},300)});
+  const r=store.initialize([Platform.GOOGLE_PLAY]);if(r&&r.catch)r.catch(e=>console.warn('IAP',e))}catch(e){this.ready=false;console.warn('IAP',e)}},
+ price(p){try{const o=this.avail()&&CdvPurchase.store.get(p.id),pr=o&&o.pricing;if(pr&&pr.price)return pr.price}catch(e){}return p.price},
+ async acct(uid){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('bp:'+uid));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')},
+ async buy(id){if(!this.enabled()){TOAST.show('Ödeme henüz açık değil','Google Play ödemeleri yapılandırıldığında etkinleşecek','#ffd23f');SFX.tick();return}
+  const u=AUTH.user();if(!u){SHOP.close();ACC.show();TOAST.show('Önce giriş yap','Satın aldıkların hesabına kaydedilir; telefon değiştirsen de kaybolmaz.','#ffd23f');return}
+  if(!CLOUD.on){CLOUD.sync();TOAST.show('Hesabın eşitleniyor','Birkaç saniye sonra tekrar dene.','#ffd23f');return}
+  if(this.buying)return;this.buying=true;
+  try{const o=this.offer(id);if(!o){TOAST.show('Ürün bulunamadı','Google Play ürün listesi yüklenemedi','#ff8a8a');return}const e=await o.order({applicationUsername:await this.acct(u.uid)});
+   if(e&&e.code!==CdvPurchase.ErrorCode.PAYMENT_CANCELLED)TOAST.show('Satın alma tamamlanamadı',String(e.message||'').replace(/[<>&]/g,''),'#ff8a8a')}
+  catch(e){TOAST.show('Satın alma başlatılamadı',String(e&&e.message||e).replace(/[<>&]/g,''),'#ff8a8a')}finally{this.buying=false}},
+ approved(tr){this.q=this.q.then(()=>this.deliver(tr)).catch(e=>console.warn('IAP',e));return this.q},
+ // yarım kalan satın almalar: girişten / bağlantı gelince yeniden denenir
+ retry(){if(!this.ready)return;try{for(const tr of CdvPurchase.store.localTransactions)if(tr.state===CdvPurchase.TransactionState.APPROVED)this.approved(tr)}catch(e){}},
+ async deliver(tr){const pid=tr.products&&tr.products[0]&&tr.products[0].id,tok=(tr.nativePurchase&&tr.nativePurchase.purchaseToken)||tr.purchaseId;if(!pid||!tok)return;const key=String(tok).slice(-32);
+  if(tr.state===CdvPurchase.TransactionState.FINISHED)return;
+  if(!AUTH.user()){TOAST.show('Satın alman bekliyor','Hesabına eklenmesi için giriş yap.','#ffd23f');return}
+  if(!CLOUD.on){await CLOUD.sync();if(!CLOUD.on){setTimeout(()=>this.retry(),20000);return}}
+  if(!META.p.iap[key]){let j;try{j=await api('/api/iap/verify',{body:{productId:pid,purchaseToken:tok}})}catch(e){TOAST.show('Doğrulama bekliyor','İnternet bağlantısı gelince yeniden denenir.','#ffd23f');setTimeout(()=>this.retry(),30000);return}
+   if(j.ok&&j.grant){META.p.iap[key]=Date.now();this.grant(j.grant,pid)}
+   else if(j.code==='already'){try{await tr.finish()}catch(e){}return}
+   else{TOAST.show(j.code==='pending'?'⏳ Ödeme bekleniyor':'Ödeme doğrulanamadı',j.msg||'Lütfen daha sonra tekrar deneyin.',j.code==='pending'?'#ffd23f':'#ff8a8a');if(['upstream','error','busy'].includes(j.code))setTimeout(()=>this.retry(),30000);return}}
+  // hesaba yazılmadan teslim edildi sayılmaz
+  if(!await CLOUD.push()){setTimeout(()=>this.retry(),30000);return}
+  let a;try{a=await api('/api/iap/ack',{body:{purchaseToken:tok}})}catch(e){}if(!a||!a.ok){setTimeout(()=>this.retry(),30000);return}
+  try{await tr.finish()}catch(e){}},
+ grant(g,pid){const p=META.p;if(g.gems)META.addGems(g.gems);if(g.gold)META.addGold(g.gold);if(g.frame)p.owned['frame:'+g.frame]=1;if(g.boost)p.inv.ammo+=g.boost;if(pid==='starter_pack')p.owned['iap:starter']=1;META.flush();MENUPROF.render();if(!$('shop').classList.contains('hidden'))SHOP.render();SFX.win();
   TOAST.show('🎁 Satın alma tamamlandı',[g.gems?GEM+'+'+g.gems:'',g.gold?'🪙 +'+g.gold:'',g.boost?'🎯 +'+g.boost:'',g.frame?'🖼️ çerçeve':''].filter(Boolean).join(' · '),'#7cff6b')}};
 
+// ================= v12.8: ÖDÜLLÜ REKLAM (AdMob) — yalnızca Şans Çarkı =================
+// Reklam yalnızca oyuncu düğmeye basınca açılır; ödül reklam tamamlanınca verilir. Kişiselleştirilmiş reklam İSTENMEZ (npa, 13–17 yaş da oynuyor).
+// Kimlikler: www/ads-config.js (reklam birimi) ve android/app/src/main/res/values/admob.xml (uygulama kimliği). Boşsa düğme hiç görünmez.
+const ADS={ok:false,busy:false,ev:false,
+ cfg(){return window.BOOMPUFF_ADS||{}},
+ P(){return window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.AdMob||null},
+ fake(){return IAP.dev()&&window.__adTest===1}, // yalnızca bilgisayarda deneme
+ avail(){return this.fake()||!!(this.P()&&this.cfg().rewarded)},
+ async init(){if(this.ok)return;const P=this.P();let c=await P.requestConsentInfo({tagForUnderAgeOfConsent:true});if(!c.canRequestAds&&c.isConsentFormAvailable)c=await P.showConsentForm();if(!c.canRequestAds)throw new Error('consent');
+  await P.initialize({tagForUnderAgeOfConsent:true,maxAdContentRating:'Teen'});this.ok=true},
+ // true = reklam sonuna kadar izlendi
+ async watch(){if(this.busy)return false;this.busy=true;const hs=[];
+  try{if(this.fake()){await new Promise(r=>setTimeout(r,500));return true}
+   const P=this.P();await this.init();await P.prepareRewardVideoAd({adId:this.cfg().rewarded,isTesting:!!this.cfg().test,npa:true,immersiveMode:true});
+   // 12.8.1: uygulama içindeki köprüde addListener söz (Promise) değil, doğrudan nesne döndürür; .then kullanılırsa ödül kaybolur
+   const on=async(e,f)=>{hs.push(await P.addListener(e,f))};let won=false,end,fail;const done=new Promise((ok,no)=>{end=ok;fail=no});done.catch(()=>{});await on('onRewardedVideoAdFailedToShow',e=>fail(new Error(e&&e.message||'show')));
+   await on('onRewardedVideoAdReward',()=>{won=true});await on('onRewardedVideoAdDismissed',()=>setTimeout(()=>end(won),250));
+   P.showRewardVideoAd().then(()=>{won=true},()=>{});return await done}
+  finally{this.busy=false;for(const h of hs)try{h.remove()}catch(e){}}}};
+
 // ================= v11: MAĞAZA =================
-// Altın/elmasla alınan ürünler cihazdaki profile yazılır (hesap/veritabanı yok — bkz. rapor). Gerçek para ürünleri yalnızca sunucu doğrulamasıyla.
+// Altın/elmasla alınan ürünler profile yazılır; girişliyse hesaba da kaydedilir (CLOUD). Gerçek para ürünleri yalnızca sunucu doğrulamasıyla.
+// v12.8: çark hakkı SATILMAZ — elmas gerçek parayla alınabildiği için paralı rastgele ödül (loot box) sayılırdı. Ek hak yalnızca ödüllü reklamla.
 const FRAMES=[{id:'none',name:'Çerçevesiz',price:0},{id:'gold',name:'Altın Çerçeve',price:1500},{id:'tropic',name:'Tropik Çerçeve',gem:60},{id:'fire',name:'Alev Çerçeve',gem:90,rar:'rare'},{id:'ice',name:'Kış Sezonu Çerçevesi',gem:90,rar:'rare',season:'2027-03-01'},{id:'royal',name:'Kraliyet Çerçevesi',gem:200,rar:'leg'}];
 // v12.7: avantajlar. give: ammo/air/heal/shield = sonraki maçta +1 (her türden maç başına en fazla 1), xpb/gb = XP/altın ×2 maç sayısı, spin = çark hakkı
 const AI={ammo:'assets/shop/ic_target.png',air:'assets/weapons/v2/icons/air.png',heal:'assets/ui/p_health.png',shield:'assets/ui/p_shield.png',xpb:'assets/shop/ic_bolt.png',gb:'assets/ui/i_gold.png'};
@@ -5986,8 +6064,6 @@ const BOOSTS=[['Tek kullanımlık',[
   {name:'Cephane Paketi ×5',desc:'5 maç için +1 Ağır Füze',k:'ammo',x:5,gem:120,give:{ammo:5},tag:'%20 İNDİRİM'},{name:'Can İksiri ×5',desc:'5 maç için +50 can',k:'heal',x:5,gem:100,give:{heal:5},tag:'%20 İNDİRİM'},{name:'Enerji Kalkanı ×5',desc:'5 maç için +1 kalkan',k:'shield',x:5,gem:100,give:{shield:5},tag:'%20 İNDİRİM'},{name:'Hava Saldırısı ×5',desc:'5 maç için +1 hava saldırısı',k:'air',x:5,gem:120,give:{air:5},tag:'%20 İNDİRİM'}]],
  ['Kazanç desteği',[
   {name:'XP Desteği',desc:'3 maçta XP ×2',k:'xpb',x:3,gem:40,give:{xpb:3}},{name:'XP Desteği ×10',desc:'10 maçta XP ×2',k:'xpb',x:10,gem:110,give:{xpb:10},tag:'%17 İNDİRİM'},{name:'Altın Desteği',desc:'3 maçta altın ×2',k:'gb',x:3,gem:20,give:{gb:3}},{name:'Altın Desteği ×10',desc:'10 maçta altın ×2',k:'gb',x:10,gem:55,give:{gb:10},tag:'%17 İNDİRİM'}]],
- ['Şans çarkı hakları',[
-  {name:'5 Çevirme',desc:'Süresi dolmaz',k:'spin',x:5,gem:22,give:{spin:5}},{name:'12 Çevirme',desc:'Süresi dolmaz',k:'spin',x:12,gem:48,give:{spin:12},tag:'%20 İNDİRİM'}]],
  ['Hazır setler',[
   {name:'Savaş Seti',desc:'Füze, iksir, kalkan ve hava saldırısı: 1’er adet',set:['ammo','heal','shield','air'],gem:85,rar:'rare',give:{ammo:1,heal:1,shield:1,air:1},tag:'%22 İNDİRİM'},{name:'Dev Savaş Seti',desc:'Füze, iksir, kalkan ve hava saldırısı: 5’er adet',set:['ammo','heal','shield','air'],x:5,gem:350,rar:'leg',give:{ammo:5,heal:5,shield:5,air:5},tag:'EN AVANTAJLI'},{name:'Gelişim Seti',desc:'5 maçta XP ×2 ve altın ×2',set:['xpb','gb'],x:5,gem:80,rar:'rare',give:{xpb:5,gb:5}}]]];
 // v12.7: HAZİNE — içerik sabittir (şans yok). Elmas→altın en iyi oran 26, altın→elmas en iyi oran 40: ileri geri çevirerek kazanç olmaz.
@@ -6021,7 +6097,7 @@ const SHOP={tab:'daily',
  render(){const p=META.p,fmt=n=>(+n).toLocaleString('tr-TR');$('shGold').textContent=fmt(p.gold);$('shGem').textContent=fmt(p.gems);
   let jump='';if(this.tab==='gem'||this.tab==='gold'){jump=this.tab;this.tab='chest'} // (+) düğmeleri Hazine sekmesinde ilgili bölüme götürür
   for(const b of $('shTabs').querySelectorAll('button')){b.classList.toggle('on',b.dataset.t===this.tab)}
-  const L=[],act={};let note='Altın ve elmasla yapılan alışverişler bu cihazdaki profile kaydedilir.';const add=(o,fn)=>{o.a='a'+L.length;act[o.a]=fn;L.push(this.card(o))};
+  const L=[],act={};let note=AUTH.user()?'Alışverişlerin hesabına kaydedilir.':'Altın ve elmasla yapılan alışverişler bu cihazdaki profile kaydedilir.';const add=(o,fn)=>{o.a='a'+L.length;act[o.a]=fn;L.push(this.card(o))};
   const mi=s=>`<img src="${s}" alt="" style="width:16px;height:16px;vertical-align:-3px">`,G=mi('assets/ui/i_gold.png');
   if(this.tab==='daily'){for(const o of this.daily()){const own=META.unlocked(o.k,o.it),got=p.daily.got[o.k+':'+o.it.id];add({name:o.it.name,desc:`Bugüne özel · ${G} ${o.it.price} yerine`,tag:'%30 İNDİRİM',vis:`<img class="av" src="${this.cosImg(o.k,o.it.id)}" alt="">`,btn:own||got?'✔ Sahipsin':this.coin(o.price),cls:own||got?'own':'gld',dis:own||got},()=>this.ask(o.it.name,`<img class="cfi" src="${this.cosImg(o.k,o.it.id)}" alt="">`,{price:o.price},()=>{p.owned[o.k+':'+o.it.id]=1;p.daily.got[o.k+':'+o.it.id]=1;META.stat('bought',1);this.done(o.it.name)}))}
    const ice=FRAMES.find(f=>f.id==='ice'),left=Math.ceil((new Date(ice.season)-Date.now())/864e5);if(left>0){const own=p.owned['frame:ice'];add({name:ice.name,desc:`Sınırlı süre · ${left} gün kaldı`,tag:'SEZON',season:1,img:'assets/shop/ic_snow.png',btn:own?'✔ Sahipsin':this.gemp(ice.gem),cls:own?'own':'gem',dis:!!own},()=>this.buyFrame(ice))}
@@ -6030,10 +6106,10 @@ const SHOP={tab:'daily',
    for(const[n,l]of BOOSTS){L.push(this.sec(n));for(const b of l){const v=vis(b);add({name:b.name,desc:b.desc,vis:v,tag:b.tag,rar:b.rar,btn:b.gem?this.gemp(b.gem):this.coin(fmt(b.price)),cls:b.gem?'gem':'gld'},()=>this.ask(b.name,b.k==='spin'?`<img class="cfi" src="${this.wimg()}" alt="">`:v,b,()=>{for(const k in b.give)p.inv[k]+=b.give[k];if(b.give.ammo)p.useBoost=true;this.done(b.name)}))}}
    const iv=[['ammo','Ağır Füze'],['heal','Can İksiri'],['shield','Kalkan'],['air','Hava Saldırısı'],['xpb','XP Desteği'],['gb','Altın Desteği'],['spin','Çark hakkı']].filter(([k])=>p.inv[k]>0);
    note=(iv.length?'<span>Envanterin:</span> '+iv.map(([k,n])=>`<span>${n} ×${p.inv[k]}</span>`).join(' · ')+'<br>':'')+'Aldıkların sonraki maçlarında otomatik kullanılır; her türden maç başına en fazla 1.'}
-  else if(this.tab==='chest'){const mon=k=>{const it=(IAP.cat||[]).filter(x=>k==='gem'?x.grant.gems&&!x.grant.gold:k==='gold'?x.grant.gold&&!x.grant.gems:x.grant.gold&&x.grant.gems);if(!IAP.shown()||!it.length)return;L.push(this.sec(k==='set'?'Özel paketler':k==='gem'?'Elmas satın al':'Altın satın al'));
-    it.forEach((x,i)=>{const once=x.once&&p.owned['iap:starter'],g=x.grant;add({name:x.title,desc:[g.gems?GEM+fmt(g.gems):'',g.gold?G+' '+fmt(g.gold):'',g.boost?g.boost+' Cephane Paketi':'',g.frame?'Tropik Çerçeve':''].filter(Boolean).join(' · '),tag:x.tag||'',rar:k==='set'?'leg':'',vis:k==='set'?this.stk([['assets/shop/ic_goldchest.png',-8,8,64],['assets/shop/ic_gemchest.png',44,8,64]]):this.tre(k,Math.min(5,i+(it.length<6&&i?1:0))),btn:once?'Alındı':IAP.price(x),cls:'money',dis:!!once},()=>IAP.buy(x.id))})};
+  else if(this.tab==='chest'){const mon=k=>{const it=(IAP.cat||[]).filter(x=>k==='gem'?x.grant.gems&&!x.grant.gold:k==='gold'?x.grant.gold&&!x.grant.gems:x.grant.gold&&x.grant.gems);const lst=it.filter(x=>IAP.has(x));if(!IAP.shown()||!lst.length)return;L.push(this.sec(k==='set'?'Özel paketler':k==='gem'?'Elmas satın al':'Altın satın al'));
+    it.forEach((x,i)=>{if(!IAP.has(x))return;const once=x.once&&p.owned['iap:starter'],g=x.grant;add({name:x.title,desc:[g.gems?GEM+fmt(g.gems):'',g.gold?G+' '+fmt(g.gold):'',g.boost?g.boost+' Cephane Paketi':'',g.frame?'Tropik Çerçeve':''].filter(Boolean).join(' · '),tag:x.tag||'',rar:k==='set'?'leg':'',vis:k==='set'?this.stk([['assets/shop/ic_goldchest.png',-8,8,64],['assets/shop/ic_gemchest.png',44,8,64]]):this.tre(k,Math.min(5,i+(it.length<6&&i?1:0))),btn:once?'Alındı':IAP.price(x),cls:'money',dis:!!once},()=>IAP.buy(x.id))})};
    const sw=(k,t)=>{L.push(`<div class="shsec" id="shs_${k}"><i></i><span>${t}</span><i></i></div>`);CHESTS[k].forEach(([n,c,g,tag],i)=>{const v=this.tre(k,i),o=k==='gold'?{gem:c}:{price:c};add({name:n,desc:`${k==='gold'?G:mi('assets/ui/i_gem.png')} <strong>${fmt(g)}</strong>`,vis:v,tag,rar:i===5?'leg':i>2?'rare':'',btn:k==='gold'?this.gemp(fmt(c)):this.coin(fmt(c)),cls:k==='gold'?'gem':'gld'},()=>this.ask(n,v,o,()=>{k==='gold'?META.addGold(g):META.addGems(g);this.done(n)}))})};
-   mon('set');sw('gold','Altın hazineleri');mon('gold');sw('gem','Elmas hazineleri');mon('gem');note='Sandıklarda sürpriz yok: üzerinde ne yazıyorsa tam olarak onu alırsın.'}
+   mon('set');sw('gold','Altın hazineleri');mon('gold');sw('gem','Elmas hazineleri');mon('gem');note='Sandıklarda sürpriz yok: üzerinde ne yazıyorsa tam olarak onu alırsın.'+(IAP.shown()?' Ödeme Google Play üzerinden alınır, ürünler hesabına eklenir.':'')}
   else if(this.tab==='cos'){add({name:'Gardırop',desc:'Aldıklarını dene, birleştir, kuşan',img:'assets/shop/ic_dress.png',btn:'AÇ',wide:1},()=>{this.close();WARD.open()});
    for(const k of['pattern','outfit','hat','helmet','glasses','neck','fx']){const l=COS[k].filter(i=>i.gem||i.price>0);l.sort((a,b)=>(b.gem||0)-(a.gem||0)||b.price-a.price);L.push(this.sec(COSCAT.find(c=>c[0]===k)[1]));
     for(const it of l){const own=META.unlocked(k,it),eq=own&&META.outfitFor(MENU.species)[k]===it.id;add({name:it.name,desc:it.rar==='leg'?'Efsanevi':it.rar==='rare'?'Nadir':'Klasik',rar:it.rar,tag:NEWCOS.has(k+':'+it.id)&&!own?'YENİ':'',vis:`<img class="av" data-ck="${k}" data-ci="${it.id}" alt="">`,btn:eq?'✔ Takılı':own?'KUŞAN':it.gem?this.gemp(it.gem):this.coin(fmt(it.price)),cls:eq?'own':own?'':it.gem?'gem':'gld',dis:eq},
@@ -6072,9 +6148,9 @@ for(const b of document.querySelectorAll('.shadd'))b.onclick=()=>{SHOP.tab=b.dat
 $('shClose').onclick=()=>SHOP.close();$('bShop').onclick=()=>SHOP.open();for(const b of document.querySelectorAll('.tplus[data-shop]'))b.onclick=()=>SHOP.open(b.dataset.shop); // v12.1.2: profildeki (+) butonlarını ezmesin
 
 // ================= v12.1: GÜNLÜK ŞANS ÇARKI =================
-// Günde 1 ücretsiz çevirme (gün yerel saatle değişir); sonraki çevirmeler 💎 5. "TEKRAR" dilimi 1 ücretsiz hak daha verir.
+// Günde 1 ücretsiz çevirme (gün yerel saatle değişir); v12.8: sonrası 2 ödüllü reklam = 1 hak (günde en çok 5 hak), elmasla çevrilmez. "TEKRAR" dilimi 1 ücretsiz hak daha verir.
 // Silah/iksir/kalkan ödülleri envantere girer, sonraki maçta otomatik kullanılır (WHEEL.take / online: profile.bx).
-const WHEEL={COST:5,rot:0,busy:false,imgs:{},
+const WHEEL={ADN:2,ADMAX:5,rot:0,busy:false,imgs:{},
  P:[{k:'gold',n:50,w:22,img:'assets/ui/i_gold.png',t:'50',c:'#ffb52e'},{k:'gem',n:2,w:14,img:'assets/ui/i_gem.png',t:'2',c:'#a45cff'},
   {k:'air',w:10,img:'assets/weapons/v2/icons/air.png',t:'HAVA',c:'#3d8bff'},{k:'heal',w:10,img:'assets/ui/p_health.png',t:'İKSİR',c:'#2fbf62'},
   {k:'again',w:11,t:'TEKRAR',c:'#ff4d5a'},{k:'gold',n:150,w:10,img:'assets/ui/i_gold.png',t:'150',c:'#ff8a1f'},
@@ -6082,8 +6158,14 @@ const WHEEL={COST:5,rot:0,busy:false,imgs:{},
   {k:'gem',n:10,w:3,img:'assets/ui/i_gem.png',t:'10',c:'#ff4fa0'}],
  NAME:{air:'+1 Hava Saldırısı',heal:'+1 Can İksiri (+50 HP)',shield:'+1 Enerji Kalkanı',ammo:'+1 Ağır Füze'},
  desc(o){return o.k==='gold'?`🪙 ${o.n} Altın`:o.k==='gem'?`${GEM}${o.n} Elmas`:o.k==='again'?'1 çevirme hakkı daha!':this.NAME[o.k]},
- day(){const p=META.p,d=SHOP.today();if(p.wheel.d!==d){p.wheel={d,free:1,n:0};META.save()}return p.wheel},
- freeLeft(){return this.day().free+META.p.inv.spin}, // v12.7: mağazadan alınan çevirme hakları gün değişince silinmez
+ day(){const p=META.p,d=SHOP.today();if(p.wheel.d!==d){p.wheel={d,free:1,n:0,ad:Math.min(1,p.wheel.ad|0),adn:0};META.save()}return p.wheel},
+ freeLeft(){return this.day().free+META.p.inv.spin}, // inv.spin: reklamla kazanılan (ve eskiden mağazadan alınan) haklar; gün değişince silinmez
+ adLeft(){return ADS.avail()?Math.max(0,this.ADMAX-(this.day().adn|0)):0},
+ odds(){const n=this.P.reduce((a,o)=>a+o.w,0);return this.P.map(o=>`<li><span>${this.desc(o)}</span><b>%${Math.round(o.w/n*100)}</b></li>`).join('')},
+ // reklam izle: her 2 reklamda 1 hak. İzlenen reklam sayısı kaydedilir, yarım kalan ilerleme kaybolmaz.
+ async ad(){if(this.busy||ADS.busy||this.adLeft()<=0)return;SFX.ui();const w=this.day();this.render('Reklam yükleniyor…');let ok=false;
+  try{ok=await ADS.watch()}catch(e){console.warn('ADS',e);TOAST.show('Reklam şu an yok','Biraz sonra tekrar dene.','#ffd23f')}
+  if(ok){w.ad=(w.ad|0)+1;if(w.ad>=this.ADN){w.ad=0;w.adn=(w.adn|0)+1;META.p.inv.spin++;SFX.heal();TOAST.show('🎡 1 çevirme hakkı kazandın','Çarkı çevirebilirsin!','#7cff6b')}else TOAST.show('1 reklam kaldı','Bir reklam daha izle, çevirme hakkını al.','#9be7ff');META.flush()}this.render()},
  pending(){const i=META.p.inv;return['air','heal','shield'].filter(k=>i[k]>0)},
  consume(b){const i=META.p.inv;for(const k of b)if(i[k]>0)i[k]--;META.save()},
  take(){const b=this.pending();if(b.length){this.consume(b);try{TOAST.show('🎡 Çark avantajı','Bu maçta: '+b.map(k=>this.NAME[k]).join(' · '),'#ffd23f')}catch(e){}}return b},
@@ -6097,13 +6179,13 @@ const WHEEL={COST:5,rot:0,busy:false,imgs:{},
    c.font=`400 ${R*(o.t.length>4?.075:o.t.length>3?.09:.115)}px "Lilita One","Baloo 2",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineWidth=6;c.strokeStyle='rgba(30,20,60,.75)';c.lineJoin='round';c.strokeText(o.t,0,-R*.52);c.fillStyle='#fff';c.fillText(o.t,0,-R*.52);c.restore()});
   for(let i=0;i<n;i++){const a=-Math.PI/2+i*s;c.fillStyle='#fff6c8';c.beginPath();c.arc(Math.cos(a)*(R-1),Math.sin(a)*(R-1),7,0,7);c.fill();c.strokeStyle='#b8860b';c.lineWidth=2;c.stroke()}
   c.restore()},
- render(){const f=this.freeLeft(),g=$('whGo'),p=META.p;$('whSt').innerHTML=this.day().free>0?`<b>Ücretsiz hakkın var!</b><small>Günde 1 ücretsiz çevirme</small>`:f>0?`<b>Çevirme hakkın: ${f}</b><small>Mağazadan aldığın haklar</small>`:`<b>Bugünkü ücretsiz hakkını kullandın</b><small>Yeni hak: ${$('dailyT').textContent} sonra · Bakiye ${GEM}${p.gems}</small>`;
-  g.innerHTML=this.day().free>0?'ÇEVİR · ÜCRETSİZ':f>0?`ÇEVİR · ${f} HAK`:`TEKRAR ÇEVİR · ${GEM}${this.COST}`;g.classList.toggle('gem',f<=0);g.disabled=this.busy;$('whHub').disabled=this.busy;
+ render(wait){const f=this.freeLeft(),g=$('whGo'),p=META.p,al=this.adLeft(),w=this.day().ad|0;$('whOdds').innerHTML=this.odds();$('whSt').innerHTML=this.day().free>0?`<b>Ücretsiz hakkın var!</b><small>Günde 1 ücretsiz çevirme</small>`:f>0?`<b>Çevirme hakkın: ${f}</b><small>Biriken hakların süresi dolmaz</small>`:al>0?`<b>${this.ADN} reklam izle, 1 çevirme hakkı kazan</b><small>İzlenen: ${w}/${this.ADN} · Bugün kalan: ${al} hak</small>`:`<b>Bugünkü ücretsiz hakkını kullandın</b><small>Yeni hak: ${$('dailyT').textContent} sonra</small>`;
+  g.innerHTML=this.day().free>0?'ÇEVİR · ÜCRETSİZ':f>0?`ÇEVİR · ${f} HAK`:wait||(al>0?`📺 REKLAM İZLE · ${w}/${this.ADN}`:'YARIN TEKRAR GEL');g.classList.toggle('gem',f<=0);g.disabled=this.busy||!!wait||(f<=0&&al<=0);$('whHub').disabled=this.busy||f<=0;
   const b=['ammo','air','heal','shield'].filter(k=>p.inv[k]>0);$('whInv').innerHTML=b.length?'<b>Envanterin</b>'+b.map(k=>`<span>${{ammo:'🎯',air:'✈️',heal:'🧪',shield:'🛡️'}[k]} ${this.NAME[k].slice(3)} ×${p.inv[k]}</span>`).join(''):''},
  open(){SFX.init();SFX.ui();this.load();this.day();$('wheel').classList.remove('hidden');$('whPop').classList.add('hidden');this.draw();this.render()},
  close(){if(this.busy)return;$('wheel').classList.add('hidden');MENUPROF.render()},
  spin(){if(this.busy)return;const w=this.day(),p=META.p;
-  if(w.free>0)w.free--;else if(p.inv.spin>0)p.inv.spin--;else{if(p.gems<this.COST){TOAST.show('Yetersiz elmas',`${GEM}${this.COST} gerekli (sende ${p.gems})`,'#ff8a8a');SFX.tick();return}p.gems-=this.COST}
+  if(w.free>0)w.free--;else if(p.inv.spin>0)p.inv.spin--;else return;
   w.n++;META.flush();MENUPROF.render();
   let r=Math.random()*this.P.reduce((a,o)=>a+o.w,0),i=0;for(;i<this.P.length;i++){r-=this.P[i].w;if(r<0)break}i=Math.min(i,this.P.length-1);
   const n=this.P.length,s=360/n,cur=((this.rot%360)+360)%360,want=(360-(i*s+s/2)+(Math.random()-.5)*s*.5+360)%360;
@@ -6114,7 +6196,7 @@ const WHEEL={COST:5,rot:0,busy:false,imgs:{},
   META.stat('wheelSpins',1);META.flush();MENUPROF.render();this.render();try{if(NET.ws&&NET.ws.readyState===1)NET.profile()}catch(e){}
   $('whPi').innerHTML=o.img?`<img src="${o.img}" alt="">`:'<b>↻</b>';$('whPt').textContent=o.k==='again'?'Bir şans daha!':'Tebrikler!';$('whPs').textContent=this.desc(o)+(['air','heal','shield','ammo'].includes(o.k)?' — sonraki maçında kullanılır':'');
   $('whPop').classList.remove('hidden');o.k==='again'||o.n>=10?SFX.win():SFX.heal()},
- init(){$('bWheel').onclick=()=>this.open();$('whClose').onclick=()=>this.close();$('whGo').onclick=()=>this.spin();$('whHub').onclick=()=>this.spin();$('whOk').onclick=()=>{$('whPop').classList.add('hidden');SFX.ui()}}};
+ init(){$('bWheel').onclick=()=>this.open();$('whClose').onclick=()=>this.close();$('whGo').onclick=()=>this.freeLeft()>0?this.spin():this.ad();$('whHub').onclick=()=>this.spin();$('whOk').onclick=()=>{$('whPop').classList.add('hidden');SFX.ui()}}};
 WHEEL.init();
 
 // ================= v11: AYARLAR (joystick sağ/sol, müzik, ses, sohbet) =================
@@ -6182,7 +6264,7 @@ const STARTER={need(){return!META.p.starter&&!META.p.legacy},
 const NETDOT={tick(){const e=$('mNet');if(!e)return;const on=navigator.onLine!==false,ws=window.NET&&NET.ws&&NET.ws.readyState===1;e.className='tnet'+(!on?' off':ws?' ok':'');e.title=!on?'İnternet bağlantısı yok':ws?'Sunucuya bağlı':'İnternet var · sunucuya bağlı değil'}};
 setInterval(()=>NETDOT.tick(),2000);addEventListener('online',()=>NETDOT.tick());addEventListener('offline',()=>NETDOT.tick());NETDOT.tick();
 SETTINGS.init();if(STARTER.need())STARTER.open();
-window.__v11={ONB,CARDS,CARDUI,cardOffer,again,CHAT,SHOP,IAP,SETTINGS,STARTER,CHSEL,scoreHtml,META,PROF,openQuests,LOAD,get game(){return game}}; // test/debug kancası (oynanışı etkilemez)
+window.__v11={CLOUD,ADS,WHEEL,ONB,CARDS,CARDUI,cardOffer,again,CHAT,SHOP,IAP,SETTINGS,STARTER,CHSEL,scoreHtml,META,PROF,openQuests,LOAD,get game(){return game}}; // test/debug kancası (oynanışı etkilemez)
 window.__m2api={SFX,MBG,portraitFull}; // ana menü düzeni: menu2.js + menu2.css
 window.ONUI=ONUI;window.__WARD=WARD;$('bOnline').onclick=()=>ONUI.open();$('onClose').onclick=()=>{$('online').classList.add('hidden');if(NET.room&&!NET.inMatch){/* lobide kalmaya devam: arka planda oda korunur */}};
 $('onCreateBtn').onclick=()=>{ONUI.show('create');$('ocCap').innerHTML=[2,3,4,5,6,7,8].map(c=>`<button data-v="${c}"${c===4?' class="on"':''}>${c}</button>`).join('');ONUI.createMap=ONUI.createMap||'random';$('ocMapN').textContent=MAPNAME[ONUI.createMap];MAPCAR.build($('ocMapCar'),ONUI.createMap,id=>{ONUI.createMap=id;$('ocMapN').textContent=MAPNAME[id]})};

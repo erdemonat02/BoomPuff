@@ -338,3 +338,13 @@ body.placing #turn,body.placing #timer{visibility:hidden}
 @media (orientation:landscape) and (max-height:520px){.albm .qsum .qsn{width:54px;height:54px}.albm .qsum .qsn small{font-size:8.5px}.albm .qsum .qsn b{font-size:17px}}
 /* rozet rakamı: yüzde boşluk üst kutunun genişliğine göre hesaplanıp rakamı kaydırıyordu; kalkanın ortasına göre hizalanır */
 .lvw>b{position:relative;top:-2.4%}#xpbox b.lvw{padding-bottom:2px}
+
+/* v12.8: bulut kaydı seçimi + çark olasılıkları */
+#cldAsk{position:fixed;inset:0;z-index:63;background:rgba(10,14,40,.72);display:flex;align-items:center;justify-content:center;padding:12px}#cldAsk.hidden{display:none}
+#cldAsk .lgrc{width:100%;max-width:420px;max-height:96dvh;overflow:auto;background:#fff;border-radius:24px;padding:18px;text-align:center;color:#1d2433;display:flex;flex-direction:column;gap:10px}
+#cldAsk .lgrc>b{font:400 21px/1.15 "Lilita One","Baloo 2",sans-serif;color:#1f4fa8}#cldAsk p{margin:0;font:600 13.5px/1.35 "Baloo 2",sans-serif;color:#4a5670}
+.cldc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;padding:11px 12px;border-radius:16px;border:3px solid #cfe0ff;background:linear-gradient(#f7fbff,#e3eeff);color:#22355c;font:800 15px "Baloo 2",sans-serif;box-shadow:0 4px 0 #b3c8ee}
+.cldc b{width:100%;font:400 17px "Lilita One","Baloo 2",sans-serif;color:#1f4fa8}.cldc span{display:inline-flex;align-items:center;gap:4px}.cldc img{width:19px;height:19px}.cldc:active{transform:translateY(3px);box-shadow:0 1px 0 #b3c8ee}
+.whod{background:#fff;border-radius:12px;padding:6px 11px;color:#2b3a5a;box-shadow:0 3px 0 rgba(0,0,0,.08)}.whod summary{cursor:pointer;font:800 13.5px "Baloo 2",sans-serif}.whod ul{list-style:none;margin:5px 0 2px;padding:0}.whod li{display:flex;justify-content:space-between;gap:8px;font:700 12.5px/1.5 "Baloo 2",sans-serif}
+.whgo:disabled{filter:grayscale(.75);opacity:.75}
+@media (orientation:landscape) and (max-height:520px){#wheel .whbody{overflow:hidden}#wheel .whside{max-height:calc(100dvh - 112px);overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 6px 2px;gap:8px}#wheel .whside>*{flex:none}}

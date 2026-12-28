@@ -1,6 +1,6 @@
-# BOOMPUFF — Google Play mağaza metinleri (12.6.0, 25.12.2026)
+# BOOMPUFF — Google Play mağaza metinleri (12.8.0, 28.12.2026)
 
-> Yalnızca oyunda **gerçekten bulunan** özellikler yazıldı (kaynak: `www/index.html`). Gerçek parayla satın alma ilk sürümde **kapalı**, metinde geçmiyor; ödemeler açılınca "Uygulama içi satın alma" cümlesi eklenecek.
+> Yalnızca oyunda **gerçekten bulunan** özellikler yazıldı (kaynak: `www/index.html`). 12.8.0: uygulama içi satın alma ve isteğe bağlı ödüllü reklam metne eklendi; "Reklam yok" cümlesi kaldırıldı.
 > Play Console › Büyüme › Mağaza varlığı › Ana mağaza girişi alanlarına kopyalayın.
 
 ## Uygulama adı (≤ 30)
@@ -51,9 +51,12 @@ XP ve seviye, altın ve elmas, günlük ve haftalık görevler, 29 başarım, g�
 Maç sonunda en iyi atışını ağır çekimde izle, videosunu galerine kaydet ve arkadaşlarınla paylaş.
 
 📱 MOBİL İÇİN TASARLANDI
-Kolay ◀ ▶ ZIPLA kontrolü, sağ veya sol el düzeni. Reklam yok.
+Kolay ◀ ▶ ZIPLA kontrolü, sağ veya sol el düzeni.
 
-Online maçlar, lig ve arkadaş sistemi için internet bağlantısı gerekir. Hesap açmak isteğe bağlıdır; misafir olarak da oynayabilirsin.
+☁️ İLERLEMEN HESABINDA
+Giriş yaparsan seviyen, altının, elmasın ve kostümlerin hesabına kaydedilir; telefon değiştirsen de kaybolmaz.
+
+Online maçlar, lig ve arkadaş sistemi için internet bağlantısı gerekir. Hesap açmak isteğe bağlıdır; misafir olarak da oynayabilirsin. Oyun ücretsizdir ve isteğe bağlı uygulama içi satın alma içerir. Reklam yalnızca sen istersen gösterilir: 2 reklam izleyerek Şans Çarkı'nı bir kez daha çevirebilirsin.
 
 ## Kategori
 Oyun → **Strateji** (alternatif: Gündelik). Etiketler: Topçu, Sıra tabanlı, Çok oyunculu, Gündelik.
@@ -68,7 +71,7 @@ Oyun → **Strateji** (alternatif: Gündelik). Etiketler: Topçu, Sıra tabanlı
 |---|---|---|
 | Uygulama simgesi 512×512 | `store/graphics/play-icon-512.png` | |
 | Öne çıkan grafik 1024×500 | `store/graphics/feature-graphic-1024x500.png` | 12.2.4: oyunun kendi çizimiyle (Ejderha, Kaplan, MVP taçlı Maymun, Baykuş, Tavşan) + menü arka planı + oyun logosu. 24 bit PNG, alfa yok. |
-| Telefon ekran görüntüleri | `store/screenshots/play-*.png` (7 adet) | 12.6.0 sürümünden, 1920×1080 yatay. Yeniden çekmek: `node tools/store-shots.mjs` |
+| Telefon ekran görüntüleri | `store/screenshots/play-*.png` (8 adet) | 12.8.0 sürümünden, 1920×1080 yatay. Yeniden çekmek: `node tools/store-shots.mjs` |
 
 > **Yüklemeyin:**
 > - `store/screenshots/tanitim-0*.png` (Gemini): oyun ekranı gibi görünüyor ama gerçek oyun değil. Karakter çizimleri farklı, oyunda olmayan hayalet/kardan adam var, yazı hataları var ("Yamun", "Fgot"). Google ekran görüntülerinin uygulamayı doğru göstermesini istiyor.

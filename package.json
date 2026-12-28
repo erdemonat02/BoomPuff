@@ -1,6 +1,6 @@
 {
   "name": "boompuff",
-  "version": "12.7.1",
+  "version": "12.8.1",
   "private": true,
   "license": "UNLICENSED",
   "description": "BOOMPUFF — HTML5 Canvas topçu düellosu; Capacitor ile Android paketlemesi",
@@ -15,12 +15,14 @@
     "android:release": "npx cap sync android && cd android && gradlew bundleRelease"
   },
   "dependencies": {
+    "@capacitor-community/admob": "8.2.1",
     "@capacitor-firebase/authentication": "^8.6.0",
     "@capacitor/android": "^8.6.0",
     "@capacitor/app": "^8.0.0",
     "@capacitor/core": "^8.6.0",
     "@capacitor/splash-screen": "^8.0.0",
-    "@capacitor/status-bar": "^8.0.0"
+    "@capacitor/status-bar": "^8.0.0",
+    "cordova-plugin-purchase": "^13.20.1"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.6.0"

@@ -6,6 +6,8 @@
 //     league/{YYYY-MM}/players/{uid}      { name, sp, pts, dmg, wins, games, streak, best, last }
 //     rewards/{uid}_{YYYY-MM}             { uid, month, rank, gems, gold, claimed }
 //     reports/{otomatik}                  { why, target{fid,uid,name}, from{fid,uid}, chat[], at } — v12.6: oyuncu şikâyetleri (90 gün sonra silinir)
+//     saves/{uid}                         { data (oyun profili JSON'u), rev, at, lv } — v12.8: hesaba bağlı kayıt (telefon değişince ilerleme ve elmas kaybolmaz)
+//     purchases/{sha256(token)}           { uid, p, grant, order, at, delivered } — v12.8: doğrulanmış satın almalar (iap.js)
 //     names/{anahtar}                     { uid, name, at } — v12.3: tekil oyuncu adı (hesaplılara ayrılır; ilk gelen alır)
 // • Puan (Genel): galibiyet +30, mağlubiyet +5 (katılım), seri bonusu (2. galibiyetten itibaren +5/galibiyet, en fazla +25),
 //   hasar puanı = verilen hasar / 10 (en fazla +30). Sekmeler: Genel (pts), Hasar (dmg toplamı), Seri (ayın en uzun galibiyet serisi).
@@ -132,12 +134,24 @@ async function report(o) { console.log('ŞİKÂYET', o.why, o.target.fid); if (!
 // Hesap silme (Google Play kuralı): kullanıcı kaydı, bu ayın ve geçen ayın lig satırı, ödülleri ve Firebase hesabı silinir.
 async function deleteAccount(me) { const b = db.batch(), us = await db.collection('users').doc(me.uid).get(), nk = us.exists ? us.data().nameKey || '' : '';
   if (nk) { const ns = await db.collection('names').doc(nk).get(); if (ns.exists && ns.data().uid === me.uid) b.delete(ns.ref); OWN.delete(nk); } // v12.3: ayrılmış ad serbest kalır
-  b.delete(db.collection('users').doc(me.uid));
+  b.delete(db.collection('users').doc(me.uid)); b.delete(db.collection('saves').doc(me.uid));
+  (await db.collection('purchases').where('uid', '==', me.uid).get()).forEach(d => b.update(d.ref, { uid: 'silindi' })); // ödeme kaydı hesapla ilişkisi koparılarak kalır (aynı ödeme yeniden kullanılamasın)
   for (const m of [month(), prevMonth()]) b.delete(db.collection('league').doc(m).collection('players').doc(me.uid));
   (await db.collection('rewards').where('uid', '==', me.uid).get()).forEach(d => b.delete(d.ref));
   const rep = new Map(); for (const k of ['target.uid', 'from.uid']) (await db.collection('reports').where(k, '==', me.uid).limit(200).get()).forEach(d => rep.set(d.id, d.ref)); rep.forEach(x => b.delete(x)); // v12.6
   await b.commit(); CACHE.clear();
   try { await auth.deleteUser(me.uid); } catch (e) {} return { ok: true }; }
+
+// ---- v12.8: hesaba bağlı oyun kaydı ----
+// İstemci son bildiği sürümü (base) gönderir. Kayıt başka cihazda ilerlemişse ezilmez: 409 + sunucudaki sürüm döner, oyuncu hangisini kullanacağını seçer.
+const SAVE_MAX = 200 * 1024;
+async function getSave(me) { const s = await db.collection('saves').doc(me.uid).get(); return s.exists ? { data: s.data().data, rev: s.data().rev, at: s.data().at } : null; }
+async function putSave(me, j) { const data = j && typeof j.data === 'string' ? j.data : ''; if (!data || Buffer.byteLength(data) > SAVE_MAX) return [400, { ok: false, code: 'bad' }];
+  let o; try { o = JSON.parse(data); } catch (e) { return [400, { ok: false, code: 'bad' }]; } if (!o || typeof o !== 'object' || Array.isArray(o)) return [400, { ok: false, code: 'bad' }];
+  const ref = db.collection('saves').doc(me.uid);
+  return db.runTransaction(async tx => { const s = await tx.get(ref), cur = s.exists ? s.data().rev : 0;
+    if (cur !== (+j.base || 0) && !j.force) return [409, { ok: false, code: 'conflict', rev: cur }];
+    const rev = cur + 1; tx.set(ref, { data, rev, at: Date.now(), lv: Math.max(1, Math.floor(+o.level || 1)) }); return [200, { ok: true, rev }]; }); }
 
 // ---- HTTP uçları (/api/league…, /api/account…) ----
 function handle(req, res, u, out, body) {
@@ -153,9 +167,11 @@ function handle(req, res, u, out, body) {
     if (u.pathname === '/api/league/rewards' && req.method === 'GET') return out(200, { ok: true, list: await rewards(me) });
     if (u.pathname === '/api/league/claim' && req.method === 'POST') { const j = await body(), g = await claim(me, j && j.id); return out(g ? 200 : 409, g ? { ok: true, grant: g } : { ok: false, code: 'claimed' }); }
     if (u.pathname === '/api/league/opt' && req.method === 'POST') { const j = await body(); return out(200, await setOpt(me, j && j.on)); }
+    if (u.pathname === '/api/account/save' && req.method === 'GET') return out(200, { ok: true, save: await getSave(me) });
+    if (u.pathname === '/api/account/save' && req.method === 'POST') { const [c, o] = await putSave(me, await body(SAVE_MAX * 2)); return out(c, o); }
     if (u.pathname === '/api/account/delete' && req.method === 'POST') return out(200, await deleteAccount(me));
     out(404, { ok: false });
   })().catch(e => { console.error('LİG API hatası', e.message); out(500, { ok: false, code: 'error' }); });
   return true;
 }
-module.exports = { configured, report, verify, touchUser, recordMatch, handle, month, TIERS, ownerOf, claimName, nameKey, _finalizePrev: finalizePrev, _setDb: d => { db = d; ready = !!d; } }; // _setDb: yalnızca birim testi
+module.exports = { configured, db: () => ready ? db : null, userOf, report, verify, touchUser, recordMatch, handle, month, TIERS, ownerOf, claimName, nameKey, _finalizePrev: finalizePrev, _setDb: d => { db = d; ready = !!d; }, _setAuth: a => { auth = a; } }; // _setDb: yalnızca birim testi

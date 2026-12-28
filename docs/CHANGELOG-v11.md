@@ -1,5 +1,17 @@
 # BOOMPUFF 11.0.0 — Yeni ana menü, karakter ilerlemesi, mağaza, sohbet, 200 HP, skorbord
 
+## 12.8.1 (28.12.2026): reklam ödülü düzeltmesi
+
+- Çarkta reklam izlenince çevirme hakkı yazılmıyordu. Uygulama içindeki Capacitor köprüsünde `addListener` söz (Promise) değil nesne döndürüyor; `.then` hata verip reklamı "gösterilemedi" saydırıyordu. Dinleyiciler artık `await` ile kuruluyor (`ADS.watch`).
+- versionCode 33. 12.8.0 Play'e yüklenmedi.
+## 12.8.0 (28.12.2026): yayına hazırlık
+
+- **Satın alma:** `cordova-plugin-purchase` 13.20.1 (Play Billing 9). Hesap girişi zorunlu; sunucu doğrular, `purchases/{sha256(token)}` kaydı açılır, içerik hesaba yazılınca `/api/iap/ack` ve tüketme. Yarım kalan ödeme açılışta tamamlanır, aynı ödeme iki kez verilmez. Ödemeyi `GOOGLE_PLAY_PACKAGE` ortam değişkeni açar.
+- **Bulut kaydı (`CLOUD`):** girişli oyuncunun profili `saves/{uid}`. Sürüm numarasıyla çakışma denetimi; iki farklı ilerleme varsa oyuncu seçer. Başka hesaba geçince önceki hesabın bakiyesi taşınmaz.
+- **Şans Çarkı:** elmasla çevirme ve çevirme paketleri kalktı (paralı rastgele ödül sayılmasın). 2 ödüllü reklam = 1 hak, günde en çok 5. Olasılıklar ekranda. AdMob eklentisi **8.2.1'e sabit**: 8.3+ sürümleri `io.github.webview-native-ui` kütüphanesini sabitlenmemiş sürümle çekiyor.
+- Kişiselleştirilmiş reklam yok; reklam kimliği izinleri manifestten kaldırıldı.
+- Gizlilik politikası, şartlar, hesap silme sayfası, Play form cevapları ve mağaza metni güncellendi; 8 yeni ekran görüntüsü ve yeni karakterlerle öne çıkan grafik.
+- Kalan adımlar: `docs/YAYINA-CIKIS-ADIMLARI.md`.
 ## 12.7.1 — Konumlandırma duyurusu (28.12.2026)
 - Maç başında "ÖNCE KONUMUNU BELİRLE" duyurusu, sıra duyurusuyla aynı animasyonla çıkar (yerel, bilgisayara karşı ve online iki tarafta).
 - Android versionCode 31.

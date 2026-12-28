@@ -34,12 +34,12 @@ const server = http.createServer((req, res) => {
     const out = (c, o) => { res.writeHead(c, H); res.end(JSON.stringify(o)); };
     if (req.method === 'OPTIONS') { res.writeHead(204, H); return res.end(); }
     if (u.pathname === '/api/catalog' && req.method === 'GET') return out(200, { products: CATALOG.PRODUCTS.map(p => ({ id: p.id, title: p.title, price: p.price, grant: p.grant, tag: p.tag || null, once: !!p.once })), payments: IAP.configured() ? 'google_play' : 'not_configured' });
-    if (u.pathname === '/api/iap/verify' && req.method === 'POST') {
-      let b = ''; req.on('data', d => { b += d; if (b.length > 8192) req.destroy(); });
-      req.on('end', () => { let j = null; try { j = JSON.parse(b); } catch (e) {} IAP.verify(j).then(([c, o]) => out(c, o), () => out(500, { ok: false, code: 'error' })); });
+    // gövde: parçalar bayt olarak birleştirilir (Türkçe harfler parça sınırında bozulmasın); sınır aşılırsa bağlantı kesilir
+    const body = (max = 8192) => new Promise(ok => { const a = []; let n = 0; req.on('data', d => { n += d.length; if (n > max) return req.destroy(); a.push(d); }); req.on('end', () => { try { ok(JSON.parse(Buffer.concat(a).toString('utf8') || '{}')); } catch (e) { ok(null); } }); });
+    if ((u.pathname === '/api/iap/verify' || u.pathname === '/api/iap/ack') && req.method === 'POST') {
+      (async () => { const j = await body(), me = await LEAGUE.userOf(req); const [c, o] = await (u.pathname.endsWith('ack') ? IAP.ack : IAP.verify)(me, j); out(c, o); })().catch(e => { console.error('ÖDEME API hatası', e.message); out(500, { ok: false, code: 'error' }); });
       return;
     }
-    const body = () => new Promise(ok => { let b = ''; req.on('data', d => { b += d; if (b.length > 8192) req.destroy(); }); req.on('end', () => { try { ok(JSON.parse(b || '{}')); } catch (e) { ok(null); } }); });
     if (LEAGUE.handle(req, res, u, out, body)) return; // v12: /api/league…, /api/account…
     return out(404, { ok: false });
   }
