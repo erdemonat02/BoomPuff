@@ -23,21 +23,13 @@
   menu.querySelector('.tcol.tr').append($('bDaily'));
   $('bLeague').querySelector('b').textContent = 'LİG / SEZON';
 
-  // OYUNA KATIL! + Hızlı Maç / Online Maç seçici
+  // OYUNA KATIL!: Oyuna Katıl ekranını açar (online oynamak isteyen oradaki ARKADAŞLARINLA OYNA kartından girer)
   const wrap = menu.querySelector('.tplayw'), go = $('bQuick'), box = el('div', 'm2go');
   go.querySelector('span').lastChild.textContent = 'OYUNA KATIL!';
   const sw = go.querySelector('.tgoi').cloneNode(true); sw.classList.add('r'); go.querySelector('span').append(sw);
-  const mode = el('button', 'm2mode'); mode.type = 'button';
-  const ar = d => `<svg viewBox="0 0 20 12" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
-  const sel = el('div', 'm2sel', `<button type="button" aria-label="Önceki mod">${ar('M10 0 20 12H0z')}</button><button type="button" aria-label="Sonraki mod">${ar('M0 0h20L10 12z')}</button>`);
-  wrap.append(box, sel); box.append(go, mode);
-  const M = [['hizli', 'Hızlı Maç'], ['online', 'Online Maç']]; let cur = 0;
-  try { cur = localStorage.getItem('bp_menu2') === 'online' ? 1 : 0; } catch (e) {}
-  const show = () => { mode.textContent = M[cur][1]; };
-  const swap = () => { cur = 1 - cur; try { localStorage.setItem('bp_menu2', M[cur][0]); } catch (e) {} show(); mode.classList.remove('sw'); void mode.offsetWidth; mode.classList.add('sw'); SFX.init(); SFX.ui(); };
-  mode.onclick = swap; for (const b of sel.children) b.onclick = swap; show();
-  // Hızlı Maç: Oyuna Katıl ekranı (harita, mod, ayarlar). Online Maç: oda kur / katıl ekranı.
-  go.onclick = () => { SFX.init(); SFX.ui(); $(cur ? 'bOnline' : 'bPlay').onclick(); };
+  wrap.append(box); box.append(go);
+  go.onclick = () => { SFX.init(); SFX.ui(); $('bPlay').onclick(); };
+  try { localStorage.removeItem('bp_menu2'); } catch (e) {}
 
   // kavisli logo
   const L = el('canvas', 'tlogo'); L.id = 'm2logo'; L.setAttribute('aria-hidden', 'true'); $('logoCv').after(L);

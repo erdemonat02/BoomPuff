@@ -1,5 +1,38 @@
 # BOOMPUFF 11.0.0 — Yeni ana menü, karakter ilerlemesi, mağaza, sohbet, 200 HP, skorbord
 
+## 12.7.0 — Zengin mağaza ve hazineler (28.12.2026)
+
+- **Mağaza:** yeni **Hazine** sekmesi (6 elmas→altın, 6 altın→elmas sandığı; içerik sabit, sürpriz yok). Oran döngüsü yok: elmastan en fazla 26 altın, altından elmas en az 40 altın.
+- **Avantaj** 19 ürün: tekli, 5'li, XP ve altın desteği, çark hakkı, hazır setler. Envantere `gb` (altın ×2) ve `spin` (satın alınan çark hakkı) eklendi.
+- **Kostüm & Efekt** 44 ürün: 22 yeni kostüm, desen ve zafer efekti. Görseller sırayla çizilir (`SHOP.lazy`).
+- Her satın almada onay penceresi. Başlıklardaki emojiler kalktı. Profil fotoğrafı ve çerçeve kartları düzeltildi.
+- **Gerçek para ürünleri** (`server/catalog.js`, 15 ürün) yalnızca ödeme etkinse görünür (`IAP.shown`); uygulamada ödeme eklentisi henüz yok.
+- Oyuna Katıl harita şeridi: fare ile sürükleme, tekerlek, ‹ › okları (`hScroll`). Çark'ta ÜCRETSİZ yazının altında. Gardırop başlığı dar ekranda taşmıyor.
+- **Konum seçme:** büyük duyuru ve kutu yerine, sıra kutusunun yerinde tek ince şerit (`body.placing`).
+- **Rüzgâr:** sayı yerine tulum, "Hafif/Orta/Sert rüzgâr" ve esen yöne akan oklar; dokununca (ilk 5 turda kendiliğinden) açıklama; haritada esen çizgiler (`windUI`, `drawWind`). Maç saati tur rozetine taşındı.
+- **Can kartları:** takım rengi portre halkasında, tek ve kenardan ayrık can çubuğu.
+- **Yeni üye karşılaması:** hesapla (Google / e-posta) giren, hiç maç oynamamış oyuncu karakterini seçince eğitime yönlendirilir; karşılamada ve eğitimde sağ üstte ATLA (`ONB`, `META.p.tut`). Misafire sorulmaz.
+- **Yeni harita — Ay Üssü (`moon`):** düşük yerçekimi (`grav:.62`), rüzgâr yok, dev kraterler, kristal mağarası, uzay üssü/roket/rover siperleri, göktaşı yağmuru olayı, kendi müziği. Online: istemci `mv` (harita sayısı) gönderir; eski sürüm olan odada Ay seçilemez, rastgeleye girmez. Harita görevleri 7'ye çıktı.
+- **Eğitim haritası sabit** (seed 167); kukla oyuncunun yakınına konur (önceden rastgele haritaların yarısında bulunduğu yerden vurulamıyordu).
+- **Görev çıkartmaları:** mağaza `.stk` stiliyle ad çakışması giderildi (mağaza artık `.shk`); ilerleme pizza dilimleriyle gösterilir (12'den büyük hedeflerde 10 dilim).
+- Online'da odaya katılan oyuncuda maç süresi 00:00'da kalıyordu; düzeltildi.
+- Android versionCode 30.
+
+## 12.6.2 — Ana menü sadeleşti (28.12.2026)
+
+- OYUNA KATIL! yanındaki oklar ve "Hızlı Maç / Online Maç" etiketi kalktı; düğme her zaman Oyuna Katıl ekranını açar, online oradaki ARKADAŞLARINLA OYNA kartından.
+- Yatay telefonda Çark ve Fırsatlar tıklanmıyordu: OYUNA KATIL satırının (`.tplayw`) görünmeyen kutusu üstlerini örtüyordu (`pointer-events`).
+- Android versionCode 29.
+
+## 12.6.1 — Gerçek telefon denemesinin düzeltmeleri (25.12.2026)
+- **Yatay telefon:** harita tüm ekranı kaplar; üst/alt menüler haritanın üstünde küçük kutular (menu3.css, `max-height:520px`). Android'de saat/pil çubuğu ve gezinme tuşları gizli (`MainActivity.hideBars`).
+- **Tuşlar:** yön tuşları bir köşede, ZIPLA karşı köşede (Ayarlar › Joystick konumu yönleri belirler).
+- **Tam boyut:** `MAPFULL` — yalnızca harita + "Tam boyuttan çık"; Android geri tuşu da çıkarır.
+- **Kamera:** sıra odağı ekrandaki gerçek büyüklüğe göre (yatayda da yakınlaşır). Online'da katılan oyuncunun kamerası konumlandırma uzaklığında (0,62) kalıyordu ve elle kaydırma yeni turda sıfırlanmıyordu; düzeltildi.
+- **Maç sonu (yatay):** XP üstte, solda büyük podyum, sağda tablo + küçük ödül çipleri, dengeli butonlar.
+- Sohbet: yalnızca balon + okunmamış sayısı. Elmas her yerde mor görsel (`GEM`). GÖREVLER sayısı = alınmayı bekleyen ödül.
+- Android versionCode 28.
+
 ## 12.6.0 — Yeni menüler, güç kartları, STRIKE, şikâyet/engelleme (25.12.2026)
 - **12.4.0–12.6.0 arası:** yeni karakter çizimleri, 2.5D Orman Adası, Seri Füze, güç kartları, STRIKE, boss dalgası, çıkartma albümü, yeni ana menü, Oyuna Katıl, Ayarlar ve Arkadaşlarınla Oyna ekranları, arkadaşlık isteği (karşı taraf onaylar).
 - **Nişan iptali:** çekerken ✕ İPTAL düğmesi; düğmede ya da başlangıç halkasında bırakınca, sağ tıkla veya Esc ile iptal.

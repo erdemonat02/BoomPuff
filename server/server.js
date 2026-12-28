@@ -57,7 +57,9 @@ const sessions = new Map();   // token → player
 const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode = () => { for (;;) { let c = ''; for (let i = 0; i < 6; i++) c += ALPH[crypto.randomInt(ALPH.length)]; if (!rooms.has(c)) return c; } };
 const clean = (s, n) => String(s || '').replace(/[<>&"'`\u0000-\u001f]/g, '').trim().slice(0, n);
-const SPECIES = ['rabbit', 'monkey', 'bear', 'bee', 'tiger', 'fox', 'owl', 'snake', 'bull', 'dragon'], MAPS = ['jungle', 'volcano', 'city', 'ice', 'desert', 'harbor', 'random'];
+const SPECIES = ['rabbit', 'monkey', 'bear', 'bee', 'tiger', 'fox', 'owl', 'snake', 'bull', 'dragon'], MAPS = ['jungle', 'volcano', 'city', 'ice', 'desert', 'harbor', 'moon', 'random'];
+// v12.7: Ay Üssü'nü (7. harita) yalnızca mv >= 7 gönderen sürümler tanır; odada eski sürüm varsa seçilemez ve rastgeleye girmez
+const mapsFor = r => r.players.every(q => q.mv >= 7) ? 7 : 6;
 const DM_DUR = [90, 120, 180]; // v10.4: Ölüm Maçı süre seçenekleri (sn)
 const send = (ws, o) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); };
 const pub = r => ({ code: r.code, host: r.host, cap: r.cap, map: r.map, turn: r.turn, pub: r.pub, state: r.state, mode: r.mode || 'classic', dur: r.dur || 120,
@@ -125,7 +127,7 @@ function onMessage(ws, p, m) {
       p.fr = clean(m.fr, 12);
       p.lv = Math.max(0, Math.min(999, Math.floor(+m.lv) || 0)); // v12.3: VS ekranı için oyuncu seviyesi (yalnızca gösterim)
       if (typeof m.fid === 'string' && FID_RE.test(m.fid)) { if (p.fid && p.fid !== m.fid && byFid.get(p.fid) === p) byFid.delete(p.fid); const old = byFid.get(m.fid); if (!old || old === p || !old.ws) { p.fid = m.fid; byFid.set(m.fid, p); } }
-      p.fv = m.fv === 2 ? 2 : 1; touchSeen(p); frFlush(p); if (r) roomInfo(r); break;
+      p.fv = m.fv === 2 ? 2 : 1; p.mv = Math.max(6, Math.min(99, m.mv | 0)); touchSeen(p); frFlush(p); if (r) roomInfo(r); break;
     // v12.2: arkadaşlar — durum sorgusu (liste istemcide), kodla bulma, ekleme bildirimi, odaya davet
     case 'fstat': { const ids = Array.isArray(m.ids) ? m.ids.filter(x => typeof x === 'string' && FID_RE.test(x)).slice(0, 100) : []; p.flist = new Set(ids);
       send(ws, { t: 'fstat', list: ids.map(f => fstate(f, p)) }); break; }
@@ -196,8 +198,9 @@ function onMessage(ws, p, m) {
       if (r.mode === 'dm' && r.players.length !== 2) return send(ws, { t: 'err', code: 'dmcap', msg: '1v1 Ölüm Maçı tam 2 oyuncuyla oynanır.' });
       if (r.mode === 'team' && ![4, 6].includes(r.players.length)) return send(ws, { t: 'err', code: 'tmcap', msg: 'Takım Savaşı 4 (2v2) ya da 6 (3v3) oyuncuyla başlar.' });
       if (r.players.some(q => q.id !== r.host && !q.ready)) return send(ws, { t: 'err', code: 'ready', msg: 'Herkes hazır değil.' });
+      if (r.map === 'moon' && mapsFor(r) < 7) return send(ws, { t: 'err', code: 'oldmap', msg: 'Odadaki bir oyuncunun sürümü Ay Üssü haritasını desteklemiyor. Başka bir harita seç ya da oyunu güncellesin.' });
       r.state = 'playing'; r.startedAt = Date.now(); r.seed = crypto.randomInt(1e9); r.players.forEach((q, i) => q.seat = i);
-      r.startMsg = { t: 'start', seed: r.seed, map: r.map === 'random' ? MAPS[crypto.randomInt(6)] : r.map, turn: r.turn, mode: r.mode || 'classic', dur: r.dur || 120, hostSeat: hostOf(r).seat, seats: r.players.map(q => ({ seat: q.seat, id: q.id, name: q.name, sp: q.sp, cos: q.cos, bo: q.bo || null, bx: q.bx || [], fr: q.fr || '', lv: q.lv || 0 })) };
+      r.startMsg = { t: 'start', seed: r.seed, map: r.map === 'random' ? MAPS[crypto.randomInt(mapsFor(r))] : r.map, turn: r.turn, mode: r.mode || 'classic', dur: r.dur || 120, hostSeat: hostOf(r).seat, seats: r.players.map(q => ({ seat: q.seat, id: q.id, name: q.name, sp: q.sp, cos: q.cos, bo: q.bo || null, bx: q.bx || [], fr: q.fr || '', lv: q.lv || 0 })) };
       bcast(r, r.startMsg); roomInfo(r); break; }
     // ---- maç trafiği ----
     case 'in': { // oyuncu → oda sahibi (koltuk sunucu tarafından damgalanır; başkası adına girdi gönderilemez)

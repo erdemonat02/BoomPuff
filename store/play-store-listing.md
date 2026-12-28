@@ -35,8 +35,8 @@ Roket, El Bombası, Ağır Füze, Çoklu Roket, 5 füzelik Seri Füze, Hava Sald
 🃏 GÜÇ KARTLARI VE STRIKE
 Hedefi vurdukça 3 karttan birini seç, gücüne güç kat. Rakibini başka bir rakibe çarptır, STRIKE yap, ek hasar ver!
 
-🗺️ 6 HARİTA, GİZLİ TÜNELLER, HARİTA OLAYLARI
-Orman Adası, Volkan, Neon Şehir, Buzul Adası, Kayıp Çöl ve Lanetli Liman. Tünellere saklan, portallardan geç, paraşütle inen ikmal sandıklarını kap. Hindistan cevizi yağmuru, asit yağmuru, düşen sarkıtlar, kaya çığı ve dev dalgalara dikkat! Günün haritasında XP ve altın ×2.
+🗺️ 7 HARİTA, GİZLİ TÜNELLER, HARİTA OLAYLARI
+Orman Adası, Volkan, Neon Şehir, Buzul Adası, Kayıp Çöl, Lanetli Liman ve düşük yerçekimli Ay Üssü. Tünellere saklan, portallardan geç, paraşütle inen ikmal sandıklarını kap. Hindistan cevizi yağmuru, asit yağmuru, düşen sarkıtlar, kaya çığı, dev dalgalar ve göktaşı yağmuruna dikkat! Günün haritasında XP ve altın ×2.
 
 🤖 TEK BAŞINA DA EĞLENCELİ
 • Bilgisayara karşı (Kolay / Normal / Zor), 2–6 taraf

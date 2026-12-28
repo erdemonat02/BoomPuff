@@ -48,8 +48,8 @@
 .tmenu.mbgx.m2 .tleague .tii{background:conic-gradient(from 210deg,#6a3413,#c9824c 14%,#ffd9b4 30%,#c9824c 46%,#6a3413 62%,#c9824c 78%,#f7c79c 88%,#6a3413)!important}
 .tmenu.mbgx.m2 .tleague .tii .uico{filter:sepia(.75) saturate(1.5) hue-rotate(-18deg) brightness(.84) drop-shadow(0 3px 2px rgba(0,0,0,.4))}
 .tmenu.mbgx.m2 .twheel .wcv{width:80%!important;height:80%!important}
-.tmenu.mbgx.m2 .twheel .wfree{position:absolute!important;left:50%;z-index:3;top:auto;bottom:-25px;transform:translateX(-50%);border-radius:9px;padding:1px 9px;background:linear-gradient(#6fdd62,#239436);box-shadow:0 0 0 2px #12551e;font:400 11.5px/1.45 "Lilita One",sans-serif;animation:none}
-.m2 .twheel:has(.wfree:not([hidden]):not(.hidden)){margin-bottom:12px}
+.tmenu.mbgx.m2 .twheel .wfree{position:absolute!important;left:50%;z-index:3;top:auto;bottom:-33px;transform:translateX(-50%);border-radius:9px;padding:1px 9px;background:linear-gradient(#6fdd62,#239436);box-shadow:0 0 0 2px #12551e;font:400 11.5px/1.45 "Lilita One",sans-serif;animation:none}
+.m2 .twheel:has(.wfree:not([hidden]):not(.hidden)){margin-bottom:20px}
 .tmenu.mbgx.m2 .tico em{top:-4px;right:6px;min-width:23px;height:23px;border-radius:12px;font:400 13.5px/23px "Lilita One",sans-serif;border:0;padding:0 5px;box-shadow:0 0 0 2px #fff,0 2px 4px rgba(0,0,0,.4)}
 .tmenu.mbgx.m2 .tdaily .ttim{top:-5px;left:50%;right:auto;transform:translateX(-50%);z-index:3;box-shadow:0 0 0 1.5px #f5b936;font-size:10px}
 .m2 .tico:hover .tii{transform:scale(1.06)}.m2 .tico:active .tii{transform:scale(.93)}
@@ -76,20 +76,13 @@
 .m2 .tcust .uico{width:25px;height:25px}
 
 /* ---- oyuna katıl ---- */
-.tmenu.mbgx.m2 .tplayw{grid-area:play!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:9px;padding:2px 0 14px!important;z-index:4}
-.tmenu.mbgx.m2 .tplayw:before{content:"";flex:none;width:42px}
-.m2go{position:relative;filter:drop-shadow(0 6px 7px rgba(60,25,0,.45))}
+.tmenu.mbgx.m2 .tplayw{grid-area:play!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;padding:2px 0 14px!important;z-index:4;pointer-events:none} /* satır ekran boyu uzanır; yanlardaki Çark ve Fırsatlar tıklanabilsin */
+.m2go:active{transform:translateY(2px)}
+.m2go{position:relative;pointer-events:auto;filter:drop-shadow(0 6px 7px rgba(60,25,0,.45))}
 .tmenu.mbgx.m2 .tgo{--ch:22px;display:block;width:clamp(236px,40vw,400px)!important;min-width:0!important;height:clamp(54px,9.4vh,78px)!important;padding:0;border:0;border-radius:0;background:linear-gradient(#fff2b0,#f3b02c 45%,#9a5a0c);box-shadow:none;overflow:hidden;animation:none;clip-path:polygon(var(--ch) 0,calc(100% - var(--ch)) 0,100% 50%,calc(100% - var(--ch)) 100%,var(--ch) 100%,0 50%)}
 .tmenu.mbgx.m2 .tgo:before{content:"";position:absolute;inset:5px 8px;background:linear-gradient(#ffd75a,#fca326 48%,#ee7a12);clip-path:polygon(calc(var(--ch) - 3px) 0,calc(100% - var(--ch) + 3px) 0,100% 50%,calc(100% - var(--ch) + 3px) 100%,calc(var(--ch) - 3px) 100%,0 50%)}
-.tmenu.mbgx.m2 .tgo span{height:100%;padding-bottom:7px;gap:clamp(5px,1vw,11px);font-size:clamp(23px,min(3.4vw,4.4vh),35px)!important;-webkit-text-stroke:5px #7d3503!important;white-space:nowrap}
+.tmenu.mbgx.m2 .tgo span{height:100%;padding-bottom:1px;gap:clamp(5px,1vw,11px);font-size:clamp(23px,min(3.4vw,4.4vh),35px)!important;-webkit-text-stroke:5px #7d3503!important;white-space:nowrap}
 .m2 .tgoi .uico{width:1.35em;height:1.35em}.m2 .tgoi.r{transform:scaleX(-1)}
-.m2mode{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);z-index:2;min-width:132px;height:26px;padding:0 14px;border-radius:13px;background:linear-gradient(#fff4cc,#f2c364);border:2px solid #7d4a0a;color:#5a2f05;font:400 14.5px/1 "Lilita One",sans-serif;white-space:nowrap;box-shadow:inset 0 1px 0 #fff}
-.m2mode.sw{animation:m2sw .28s}@keyframes m2sw{0%{transform:translate(-50%,7px);opacity:.2}}
-.m2sel{display:flex;flex-direction:column;gap:3px;flex:none}
-.m2sel button{border:2px solid #7d4a0a;background:linear-gradient(#ffe9a0,#e39a24);color:#6b3604;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 4px 6px rgba(60,25,0,.35)}
-.m2sel button{width:42px;height:clamp(25px,4.4vh,36px);display:flex;align-items:center;justify-content:center;border-radius:11px 11px 4px 4px}.m2sel button+button{border-radius:4px 4px 11px 11px}
-.m2sel svg{width:19px;height:12px}
-.m2sel button:active,.m2go:active{transform:translateY(2px)}
 
 /* ---- uçuşan yapraklar ---- */
 .m2fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
@@ -110,7 +103,6 @@
  .tmenu.mbgx.m2 .tcol{padding-top:0!important}
  .tmenu.mbgx.m2 .tarr{width:34px!important;height:34px!important}.tmenu.mbgx.m2 #chPrev{left:calc(var(--px) - var(--cw)/2 - 26px)!important}.tmenu.mbgx.m2 #chNext{left:calc(var(--px) + var(--cw)/2 - 8px)!important}
  .tmenu.mbgx.m2 .tplayw{gap:6px}.tmenu.mbgx.m2 .tgo{--ch:16px;width:min(74vw,330px)!important;height:64px!important}.tmenu.mbgx.m2 .tgo span{font-size:clamp(20px,6.8vw,30px)!important;gap:6px}
- .tmenu.mbgx.m2 .tplayw:before{display:none}.m2sel button{width:38px;height:27px}
 }
 /* ---- yatay telefon ---- */
 @media (max-height:500px) and (orientation:landscape){
@@ -122,7 +114,6 @@
  .tmenu.mbgx.m2 .tnamew{flex-direction:row;gap:26px;top:calc(var(--py) + 3px)}.tmenu.mbgx.m2 .tname{min-height:28px}.tmenu.mbgx.m2 .tname b{font-size:16px}.tmenu.mbgx.m2 .tshield{width:60px;height:50px;font-size:18px;margin-left:-60px}
  .tmenu.mbgx.m2 .tcust{min-height:28px;font-size:14px;padding:0 13px;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 0 0 1.5px #3b1580,0 0 0 3.5px #f5b936,0 0 0 5px #6b3d06}.m2 .tcust .uico{width:18px;height:18px}
  .tmenu.mbgx.m2 .tplayw{padding:0 0 11px!important}.tmenu.mbgx.m2 .tgo{width:250px!important;height:50px!important;--ch:17px}.tmenu.mbgx.m2 .tgo span{font-size:23px!important}
- .m2mode{height:21px;font-size:12px;min-width:104px;bottom:-9px}.m2sel button{height:23px;width:36px}
  .tmenu.mbgx.m2 .tarr{width:36px!important;height:36px!important}
 }
 

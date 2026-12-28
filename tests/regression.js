@@ -38,11 +38,11 @@ R.weapons=async()=>{const G=await toMyTurn({mode:'ai',diff:'easy',count:1,player
 R.save=async()=>{const M=window.__meta,keep=localStorage.getItem('bp_profile'),keepB=localStorage.getItem('bp_profile_bak'),out={};
  try{const v8={v:1,name:'Eski',level:7,xp:55,gold:1234,stats:{wins:9,kills:30},maps:{jungle:1},owned:{'hat:crown':1},outfits:{bear:{hat:'party'}},ach:{win1:1},mis:{q_win:1},species:'bear'};
   localStorage.setItem('bp_profile',JSON.stringify(v8));localStorage.removeItem('bp_profile_bak');M.load();const p=M.p;
-  out.migrate={v:p.v,level:p.level,gold:p.gold,wins:p.stats.wins,name:p.name,owned:!!p.owned['hat:crown'],settings:typeof p.settings,ok:p.v===2&&p.level===7&&p.gold===1234&&p.stats.wins===9&&p.name==='Eski'};
+  out.migrate={v:p.v,level:p.level,gold:p.gold,wins:p.stats.wins,name:p.name,owned:!!p.owned['hat:crown'],settings:typeof p.settings,ok:p.v>=2&&p.level===7&&p.gold===1234&&p.stats.wins===9&&p.name==='Eski'};
   M.flush();p.gold=2000;M.flush(); // ana = 2000, yedek = 1234
   localStorage.setItem('bp_profile','{bozuk json');M.load();out.recover={gold:M.p.gold,recovered:M.recovered,ok:M.recovered&&M.p.gold===1234};
   localStorage.setItem('bp_profile','{x');localStorage.setItem('bp_profile_bak','[1,2');M.load();out.bothCorrupt={level:M.p.level,gold:M.p.gold,ok:M.p.level===1};
-  localStorage.setItem('bp_profile',JSON.stringify({v:2,level:'abc',gold:-5,xp:NaN,stats:{wins:'x',kills:3},species:'dragon',outfits:{x:1}}));M.load();out.sanitize={level:M.p.level,gold:M.p.gold,xp:M.p.xp,kills:M.p.stats.kills,wins:M.p.stats.wins,species:M.p.species,ok:M.p.level===1&&M.p.gold===100&&M.p.stats.kills===3&&M.p.species==='monkey'};
+  localStorage.setItem('bp_profile',JSON.stringify({v:2,level:'abc',gold:-5,xp:NaN,stats:{wins:'x',kills:3},species:'yok',outfits:{x:1}}));M.load();out.sanitize={level:M.p.level,gold:M.p.gold,xp:M.p.xp,kills:M.p.stats.kills,wins:M.p.stats.wins,species:M.p.species,ok:M.p.level===1&&M.p.gold===100&&M.p.stats.kills===3&&M.p.species==='monkey'};
  }finally{if(keep===null)localStorage.removeItem('bp_profile');else localStorage.setItem('bp_profile',keep);if(keepB===null)localStorage.removeItem('bp_profile_bak');else localStorage.setItem('bp_profile_bak',keepB);M.load()}
  return out};
 // 5) Maç sonu ödülü + yeni maçta profilin korunması + kostüm satın alma/kuşanma
@@ -58,7 +58,7 @@ R.progress=async()=>{const M=window.__meta,keep=localStorage.getItem('bp_profile
  return out};
 // 6) Eğitim baştan sona (adımların koşulları gerçek oyun eylemleriyle sağlanır)
 R.tutorial=async()=>{const M=window.__meta,keep=localStorage.getItem('bp_profile'),T=window.__tut,log=[];
- try{const G=g();window.__start({mode:'train',diff:'easy',count:1,players:2,map:'jungle',species:'monkey',assist:'full'});
+ try{const G=g();window.__start({mode:'train',diff:'easy',count:1,players:2,map:'jungle',seed:167,species:window.__trSp||'monkey',assist:'full'});
   for(let i=0;i<600&&G.state==='loading';i++){if(window.__load.ready&&!window.__load.done)window.__load.tick();await sleep(20)}
   for(let i=0;i<600&&G.state!=='aim';i++){G.step(1/60);if(G.state==='cine')G.skipCine()}
   const p=G.teams[0].chars[0],d=G.teams[1].chars[0];const run=n=>{for(let i=0;i<n;i++){G.step(1/60);G.ui.frame(1/60)}};
