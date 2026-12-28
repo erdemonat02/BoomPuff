@@ -1,5 +1,9 @@
 # BOOMPUFF 11.0.0 — Yeni ana menü, karakter ilerlemesi, mağaza, sohbet, 200 HP, skorbord
 
+## 12.7.1 — Konumlandırma duyurusu (28.12.2026)
+- Maç başında "ÖNCE KONUMUNU BELİRLE" duyurusu, sıra duyurusuyla aynı animasyonla çıkar (yerel, bilgisayara karşı ve online iki tarafta).
+- Android versionCode 31.
+
 ## 12.7.0 — Zengin mağaza ve hazineler (28.12.2026)
 
 - **Mağaza:** yeni **Hazine** sekmesi (6 elmas→altın, 6 altın→elmas sandığı; içerik sabit, sürpriz yok). Oran döngüsü yok: elmastan en fazla 26 altın, altından elmas en az 40 altın.

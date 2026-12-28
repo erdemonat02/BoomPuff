@@ -2744,7 +2744,7 @@ class Game{
   // v9: tünel odaları da aday konum (yapay zekâ korunaklı noktaları puanlarken tünelleri de değerlendirir)
   if(this.tun)for(const s of this.tun.spots)cands.push({x:s.x,y:s.y});
   for(const c of this.chars){c.placed=false;c.placeAt=c.team.ai?.5+Math.random()*2.6:-1}
-  /* v12.7: talimat yalnızca üstteki ince şeritte (#placeBox) */}
+  this.ui.placeCall()}
  // Konum geçerliliği: harita içi, sıvı/boşluk değil, karakterlere mesafeli, sağlam zemin, baş üstü açık
  placeCheck(x,y,self){const T=this.terrain,r=CFG.R;x=Math.round(x);if(x<60||x>CFG.W-60)return{ok:false,x,y,why:'Harita dışı'};
   let yy=Math.max(20,Math.round(y)-50);if(collides(T,x,yy,r)){let k=0;while(k<140&&collides(T,x,yy,r)){yy-=2;k+=2}if(collides(T,x,yy,r))return{ok:false,x,y,why:'Arazinin içi'}}
@@ -3574,6 +3574,8 @@ class UI{
   el.style.setProperty('--c',it.c);el.style.setProperty('--d',it.d+'s');el.innerHTML=`<b>${it.t}</b>${it.s?`<small>${it.s}</small>`:''}`;el.classList.remove('tcgo');void el.offsetWidth;el.classList.add('tcgo');
   if(it.dim&&dm){dm.style.setProperty('--d',it.d+'s');dm.classList.remove('tcgo');void dm.offsetWidth;dm.classList.add('tcgo')}
   clearTimeout(this.ct);this.ct=setTimeout(()=>this.nextCall(),it.d*1000)}
+ // v12.7.1: maç başı konumlandırma duyurusu ("RAKİBİN SIRASI" ile aynı animasyon); oda sahibi/yerel beginPlace'ten, online istemci applySnap'ten çağırır
+ placeCall(){this.clearCalls();this.call('<span style="font-size:.78em">ÖNCE KONUMUNU BELİRLE</span>',`Karakterini sürükle, uygun yere bırak · ${PLACE_T} sn`,'#7cff6b',{d:2.2})}
  clearCalls(){this.cq=[];clearTimeout(this.ct);this.cBusy=false;for(const id of['turnCall','callDim']){const e=this.$(id);if(e)e.classList.remove('tcgo')}}
  // tur başında: ani ölüm geri sayımı + kimin sırası (oda sahibi/yerel startTurn'den, online istemci applySnap'ten çağırır)
  turnCall(g,act,mine,note){if(!act)return;const mode=g.opts&&g.opts.mode,sd=CFG.SD_TURN<9999,left=CFG.SD_TURN-g.turnNo;
@@ -4677,7 +4679,7 @@ const VSSCR={tm:0,esc(s){return String(s==null?'':s).replace(/[<>&"]/g,'')},
 // ================= v8: PROFİL, İLERLEME, ALTIN, KOSTÜM, GÖREV, BAŞARIM =================
 // v9: kayıt şeması v2 (v8 = v1). Anahtar adı aynı kaldı → eski kayıtlar korunur. Yedek: bp_profile_bak
 // Not: localStorage yalnızca bu cihaz/tarayıcıda saklanır; cihazlar arası senkronizasyon veya bulut kaydı YOKTUR.
-const SAVE_KEY='bp_profile',SAVE_BAK='bp_profile_bak',SAVE_VER=3,APP_VER='12.7.0';
+const SAVE_KEY='bp_profile',SAVE_BAK='bp_profile_bak',SAVE_VER=3,APP_VER='12.7.1';
 const STORE_URL='https://play.google.com/store/apps/details?id=com.boompuff.game'; // v12.4: Değerlendir / Paylaş
 // v12.2: profil çerçevesi — avatar yuvası + şeffaf çerçeve görseli (assets/shop/fr_*.png). 'none' = ince pembe kenar.
 function frameId(fr){return['gold','tropic','fire','ice','royal'].includes(fr)?fr:'none'}
@@ -5738,7 +5740,7 @@ const NET={ws:null,id:null,token:null,room:null,seat:-1,host:false,inMatch:false
  applySnap(g,s){const prevState=g.state,ui=g.ui;
   if(prevState==='place'&&s.s!=='place'){g.cam.user=1;g.cam.manual=false;g.focus=null} // v12.6: katılan oyuncuda kamera konumlandırma uzaklığında kalıyordu
   if(s.s==='place'&&prevState!=='place'){g.cam.user=s.rs?.7:.62;g.cam.manual=false;g.placeDrag=null;g.aiming=false;g.input.cancel();
-   if(s.rs){const mine=s.rs.some(i=>g.chars[i]&&g.seatOf(g.chars[i])===this.seat);ui.banner(mine?'YENİDEN DOĞ!':'RAKİP YENİDEN DOĞUYOR',mine?`Karakterini sürükle, uygun yere bırak · ${RESPAWN_T} sn`:'Konumunu seçiyor…','#7cff6b')}
+   if(s.rs){const mine=s.rs.some(i=>g.chars[i]&&g.seatOf(g.chars[i])===this.seat);ui.banner(mine?'YENİDEN DOĞ!':'RAKİP YENİDEN DOĞUYOR',mine?`Karakterini sürükle, uygun yere bırak · ${RESPAWN_T} sn`:'Konumunu seçiyor…','#7cff6b')}else ui.placeCall();
    }
   const myAim=g.humanTurn()&&g.state==='aim'&&(g.aiming||g.input.drag);
   if(s.s!=='over'&&s.s!=='loading'&&s.s!=='cine'&&!(prevState==='flight'&&s.s==='aim'&&s.tn===g.turnNo))g.state=s.s;g.timer=s.tm;if(s.el!=null&&Math.abs(g.elapsed-s.el)>1.5)g.elapsed=s.el;g.wind=s.w;g.placeT=s.pt;g.mega=!!s.mg;CFG.LIQ=s.lq;g.targeting=s.tg||null;g.retreatT=+s.rt||0;if(g.storm)g.storm.turns=s.st;if(s.fg!=null)g.fogTarget=s.fg;
