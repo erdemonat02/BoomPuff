@@ -11,6 +11,10 @@
     "androidScheme": "https"
   },
   "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": ["google.com"]
+    },
     "SplashScreen": {
       "launchShowDuration": 900,
       "launchAutoHide": true,

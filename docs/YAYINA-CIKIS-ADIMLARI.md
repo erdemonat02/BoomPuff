@@ -1,17 +1,17 @@
-# BOOMPUFF: Google Play'e çıkış adımları (12.8.1, 28.12.2026)
+# BOOMPUFF: Google Play'e çıkış adımları (12.8.2, 28.12.2026)
 
 Sıra önemli. Yanında **(sen)** yazanları yalnızca hesap sahibi yapabilir.
 
 ## 1. Sunucuyu güncelle (sen)
-GitHub Desktop › **Push origin**. Render birkaç dakikada 12.8.1'a geçer. Hesaba kayıt özelliği bundan sonra çalışır.
+GitHub Desktop › **Push origin**. Render birkaç dakikada 12.8.2'a geçer. Hesaba kayıt özelliği bundan sonra çalışır.
 
 ## 2. Telefonda dene (sen)
-- `dist/boompuff-12.8.1-reklam-deneme.apk`: Google'ın deneme reklamlarıyla. Çark › ücretsiz hakkı kullan › REKLAM İZLE ×2 › 1 hak gelmeli. **Play'e yüklenmez.**
-- `dist/boompuff-12.8.1-release.apk`: asıl sürüm; reklam kimlikleri henüz girilmediği için reklam düğmesi yok.
+- `dist/boompuff-12.8.2-reklam-deneme.apk`: Google'ın deneme reklamlarıyla. Çark › ücretsiz hakkı kullan › REKLAM İZLE ×2 › 1 hak gelmeli. **Play'e yüklenmez.**
+- `dist/boompuff-12.8.2-release.apk`: asıl sürüm; gerçek reklamlar; **kendi reklamına tıklama**.
 - Hesapla giriş yap, bir maç oyna, uygulamayı silip yeniden kur, aynı hesapla gir: seviye ve altın geri gelmeli.
 
 ## 3. Kapalı teste yükle (sen)
-Play Console › Test ve yayınlama › Kapalı test › yeni sürüm › `dist/boompuff-12.8.1-release.aab`. Satın alma izni bu dosyada var; **ürünler ancak bundan sonra oluşturulabilir.**
+Play Console › Test ve yayınlama › Kapalı test › yeni sürüm › `dist/boompuff-12.8.2-release.aab`. Satın alma izni bu dosyada var; **ürünler ancak bundan sonra oluşturulabilir.**
 
 ## 4. Ödeme profili (sen)
 Play Console › Ayarlar (dişli) › **Ödeme profili** › *Ödeme profili oluştur*: yasal ad ve adres, yetkili kişi, web sitesi (https://boompuff.onrender.com), ürün kategorisi, destek e-postası, kart ekstresinde görünecek ad › **Gönder**. Sonra banka hesabı (IBAN) ve vergi bilgisi. Banka doğrulaması birkaç gün sürebilir.
@@ -53,8 +53,8 @@ Play Console › Ayarlar › Lisans testi: kendi Gmail'ini ekle. Oyunu **Play'de
 ## 8. AdMob (sen açarsın, kimlikleri bana verirsin)
 1. admob.google.com › hesap aç › Uygulamalar › Uygulama ekle › Android › (henüz yayında değil) › BOOMPUFF.
 2. Reklam birimi › **Ödüllü** › ad: `Cark` › ödül miktarı 1.
-3. Bana iki kimlik gönder: **uygulama kimliği** (`ca-app-pub-…~…`) ve **reklam birimi kimliği** (`ca-app-pub-…/…`). Bunlar gizli değildir.
-4. Kimlikleri koyup 12.8.2'i derlerim (versionCode 34) ve `app-ads.txt` dosyasını siteye eklerim.
+3. ✅ Kimlikler alındı ve 12.8.2'ye kondu (29.12.2026).
+4. ✅ `app-ads.txt` siteye eklendi: https://boompuff.onrender.com/app-ads.txt
 5. Yayından sonra AdMob'da uygulamayı mağaza kaydına bağla. Kendi reklamına **asla** tıklama; hesap kapanır.
 
 ## 9. Formlar ve mağaza (sen)
@@ -63,4 +63,4 @@ Play Console › Ayarlar › Lisans testi: kendi Gmail'ini ekle. Oyunu **Play'de
 ## 10. Üretime çıkar (sen)
 Test ve yayınlama › Üretim › ülkeleri seç › 12.8.2'i ekle › kademeli yayın **%20** ile başla › incelemeye gönder. İnceleme genelde birkaç gün sürer.
 
-Acelen varsa ödemeyi beklemeden de çıkabilirsin: 6. adım yapılmadan ürünler görünmez, sonra uygulama güncellemesi gerekmeden açılır. Reklam için ise yeni sürüm (12.8.2) şarttır.
+Acelen varsa ödemeyi beklemeden de çıkabilirsin: 6. adım yapılmadan ürünler görünmez, sonra uygulama güncellemesi gerekmeden açılır. Reklamlar 12.8.2 ile gelir.

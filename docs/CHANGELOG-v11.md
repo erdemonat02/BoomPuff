@@ -1,5 +1,14 @@
 # BOOMPUFF 11.0.0 — Yeni ana menü, karakter ilerlemesi, mağaza, sohbet, 200 HP, skorbord
 
+## 12.8.3 (29.12.2026): Android'de Google ile giriş
+
+- `capacitor.config.json`: `FirebaseAuthentication.providers` içine `google.com` eklendi; bu liste olmadığı için telefonda Google ile giriş ilerlemiyordu.
+- versionCode 35. Üretim incelemesine gönderilen paket budur (12.8.2'nin yerini alır).
+
+## 12.8.2 (29.12.2026): AdMob kimlikleri
+
+- Ödüllü reklam birimi `www/ads-config.js`, uygulama kimliği `res/values/admob.xml` içinde. `www/app-ads.txt` eklendi; sunucu `.txt` dosyalarını düz metin olarak veriyor.
+- versionCode 34. Üretime çıkacak paket budur. `dist/boompuff-12.8.2-reklam-deneme.apk` Google'ın deneme reklamlarını kullanır, Play'e yüklenmez.
 ## 12.8.1 (28.12.2026): reklam ödülü düzeltmesi
 
 - Çarkta reklam izlenince çevirme hakkı yazılmıyordu. Uygulama içindeki Capacitor köprüsünde `addListener` söz (Promise) değil nesne döndürüyor; `.then` hata verip reklamı "gösterilemedi" saydırıyordu. Dinleyiciler artık `await` ile kuruluyor (`ADS.watch`).
